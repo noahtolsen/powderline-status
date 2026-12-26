@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1626">
+  <title>Resort status · Powderline</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --ice: #89dcf4;
+      --snow: #f3f8fc;
+      --line: #354a60;
+      --mono: "IBM Plex Mono", "SFMono-Regular", Consolas, monospace;
+    }
+    * { box-sizing: border-box }
+    body {
+      margin: 0 auto;
+      width: min(100% - 3rem, 48rem);
+      padding-block: clamp(2rem, 8vh, 6rem);
+      background: #0b1626;
+      color: #bccddd;
+      font: 1rem/1.6 "Avenir Next", "Segoe UI", sans-serif;
+    }
+    header, nav a { display: flex; align-items: center; gap: .75rem }
+    header { color: var(--snow); font-weight: 700; font-size: 1.25rem; letter-spacing: -.04em }
+    .ridge { display: block; width: 100%; margin-top: 1.5rem }
+    h1 { margin: 0; color: var(--snow); font: 500 clamp(2.7rem, 8vw, 5rem)/1.1 Georgia, serif; letter-spacing: -.055em }
+    p { margin: .65rem 0 0 }
+    a { color: var(--ice); text-underline-offset: .2em }
+    a:hover { color: var(--snow) }
+    a:focus-visible { outline: 2px solid #ffac8e; outline-offset: 4px }
+    nav { margin-block: 2rem; border-top: 1px solid var(--line) }
+    nav a { padding: 1.25rem 0; border-bottom: 1px solid var(--line); text-decoration: none }
+    nav a::after { content: "↗"; margin-left: auto; font-size: 1.4rem }
+    code { font: 600 1.1rem var(--mono); min-width: 10rem }
+    nav span { color: #bccddd; font-size: .95rem }
+    footer { font-size: .9rem }
+    h2 { font: 600 .78rem var(--mono); text-transform: uppercase; letter-spacing: .12em; color: #ffac8e }
+    @media (max-width: 36rem) {
+      nav a { display: grid; grid-template-columns: 1fr auto; gap: .25rem }
+      nav a::after { grid-area: 1 / 2 / 3 }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <svg aria-hidden="true" width="36" height="28" viewBox="0 0 36 28">
+      <path fill="#89dcf4" d="M0 26 16 2l9 13 4-5 7 16H0Z"/>
+      <path fill="#0b1626" d="m6 26 10-16 3 9 3-2 6 9Z"/>
+      <circle cx="26" cy="5" r="3.5" fill="#ffac8e"/>
+    </svg>
+    Powderline
+  </header>
+  <main>
+    <svg class="ridge" aria-hidden="true" viewBox="0 0 768 120">
+      <circle cx="614" cy="49" r="31" fill="#ffac8e"/>
+      <path fill="#203b54" d="M0 99 104 53l35 11 37-15 50 25 37-9 20 4 66-32 20 16 78 6 19 18 98-29 31 16 55-38 46 27 22-11 50 37v26H0Z"/>
+      <path fill="#11253a" stroke="#89dcf4" stroke-linejoin="round" d="m0 95 80-22 39 9 40-9 23 3 57-31 44 25 30-4 37 15 59-15 35 4 64-47 16 10 24-26 42 43 27 6 40 29 51-21 60 19v22H0"/>
+      <path fill="#c6ebf5" d="m444 70 64-47-25 35 9-20Zm60-27 44-36-12 33-4-8-17 19 2-10-23 21Zm-322 33 57-31-15 19 1-6Z"/>
+      <path fill="#ffac8e" d="m548 7 42 43-21-10-4 3Zm-40 16 16 10-10-1Z"/>
+      <path fill="#0b1626" d="m0 95 113-4 50 5 127-11 96 8 54-4 87-17 44 11 25-2 64 17 108-15v37H0Z"/>
+    </svg>
+    <h1>Resort status</h1>
+    <p>Powderline compiles a snapshot of 196 ski resorts every 30 minutes. Each record shows its
+      source and collection time. Calendar estimates fill gaps when reports are unavailable.</p>
+    <nav aria-label="JSON feeds">
+      <a href="./status.json"><code>status.json</code><span>Open runs, lifts and seasonal closures</span></a>
+      <a href="./health.json"><code>health.json</code><span>Coverage, timing and provider errors</span></a>
+    </nav>
+  </main>
+  <footer>
+    <h2>Data sources</h2>
+    <p>Powderline calculates percentages from reported counts. European reports include
+      <a href="https://liftradar.eu/">LiftRadar (liftradar.eu)</a> under
+      <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> and its
+      <a href="https://liftradar.eu/sources">resort sources</a>. Norwegian reports come from
+      <a href="https://fnugg.no/">Fnugg (fnugg.no)</a>. South Tyrol data comes from
+      <a href="https://opendatahub.com/">South Tyrol Open Data Hub</a>, LTS and Dolomiti Superski.</p>
+    <p>Other sources include <a href="https://www.aspensnowmass.com/">Aspen Snowmass</a>,
+      Vail Resorts, MtnPowder, ReportPal, POWDR, Colorado Ski Country USA, Ski Utah, Ski Vermont,
+      Ski NH, SkiBig3, Resorts of the Canadian Rockies, Yukiyama, individual resort reports and
+      <a href="https://skiapi.com/">SkiAPI</a> for lift counts.</p>
+  </footer>
+</body>
+</html>
