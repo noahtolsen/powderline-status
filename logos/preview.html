@@ -1,0 +1,969 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Powderline · Resort emblems</title>
+<style>
+:root{--ink:#151B22;--snow:#F6F5F1;--blue:#1646A4;--line:#c8cdd0;--mono:Menlo,Consolas,monospace}
+*{box-sizing:border-box}
+body{max-width:1560px;margin:auto;padding:clamp(15px,3vw,44px);background:#e7ebed;color:var(--ink);font:16px/1.42 "Avenir Next",Avenir,"Trebuchet MS",sans-serif}
+header,figcaption,footer,nav{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+header{border-top:6px solid var(--blue);padding-top:12px;color:var(--blue);font:700 13px var(--mono);text-transform:uppercase;letter-spacing:.07em}
+h1,h2{margin:24px 0 12px;letter-spacing:-.045em;line-height:1.05}
+h1{font-size:clamp(34px,5vw,72px)}h2{font-size:30px}
+a{color:inherit;text-decoration-thickness:1px;text-underline-offset:3px}a:hover{color:var(--blue)}
+small,code,span{font:12px/1.5 var(--mono)}small,span{white-space:nowrap}span{display:inline-block;margin-right:14px}
+table{border-collapse:collapse;width:100%;font-size:14px;text-align:left;font-variant-numeric:tabular-nums}
+th,td{padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+thead{background:var(--ink);color:white}thead th:nth-child(2){white-space:nowrap}tbody tr:hover{background:#fff9}
+nav{margin:20px 0 12px;flex-wrap:wrap}nav a{color:var(--blue);font-weight:bold}
+section{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:16px}
+figure{margin:0;break-inside:avoid;background:white;display:flex;flex-direction:column;scroll-margin-top:24px}
+figure:target{outline:3px solid var(--blue)}
+figcaption,footer{padding:10px 12px}figcaption{font-weight:700;margin-bottom:auto}footer{color:#46545e}
+.samples{display:flex}.samples div{display:flex;align-items:center;justify-content:center;gap:16px;width:50%;height:86px}
+.night{background:#0E1215}.day,.light{background:var(--snow)}.dark{background:var(--ink)}
+img{border-radius:50%;outline:1px solid #8c959e88;outline-offset:-1px}.pad{padding:0.1em;font-size:32px}.pad[width="52"]{font-size:52px}
+input,select{padding:9px 12px;border:1px solid #879098;background:white;font:inherit;max-width:100%}
+form{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
+[data-status="Accepted"] td:first-of-type{color:#12613e}
+[data-status="Rejected"] td:first-of-type{color:#983714}
+.scroll{overflow-x:auto}tr[hidden]{display:none}
+@media print{body{padding:0;print-color-adjust:exact}form,nav{display:none}section{grid-template-columns:repeat(2,1fr)}}
+</style></head><body id="top">
+<header><strong>Powderline / Artwork QA</strong><time>2026-12-26 15:55 UTC</time></header>
+<h1>Resort emblems</h1>
+<table aria-label="Harvest summary">
+<thead><tr><th>Result</th><th>Of 196</th><th>Backing or rejection reason</th></tr></thead>
+<tbody><tr><th scope="row">Accepted</th><td><b>104</b></td><td><span>full <b>22</b></span> <span>light <b>53</b></span> <span>dark <b>29</b></span></td></tr><tr><th scope="row">Rejected</th><td><b>92</b></td><td><span>no-icon <b>32</b></span> <span>challenge <b>23</b></span> <span>http-403 <b>7</b></span> <span>too-small <b>7</b></span> <span>network <b>7</b></span> <span>ink-aspect <b>5</b></span> <span>tiny-ink <b>3</b></span> <span>duplicate <b>2</b></span> <span>low-contrast <b>2</b></span> <span>http-404 <b>1</b></span> <span>http-307 <b>1</b></span> <span>not-square <b>1</b></span> <span>http-429 <b>1</b></span></td></tr></tbody></table>
+<nav><b>32 px + 52 px · Night and day</b><a href="#index">All 196 resorts ↓</a></nav>
+<section aria-label="Accepted emblems"><figure id="logo-alta">
+  <figcaption><a href="alta.png">Alta</a><small>dark</small></figcaption>
+  <div class="samples"><div class="night"><img src="alta.png" alt="" width="32" height="32" class="dark"><img src="alta.png" alt="" width="52" height="52" class="dark"></div><div class="day"><img src="alta.png" alt="" width="32" height="32" class="dark"><img src="alta.png" alt="" width="52" height="52" class="dark"></div></div>
+  <footer><code>alta</code><code>b60e053f</code></footer>
+</figure>
+<figure id="logo-snowbird">
+  <figcaption><a href="snowbird.png">Snowbird</a><small>dark + pad</small></figcaption>
+  <div class="samples"><div class="night"><img src="snowbird.png" alt="" width="32" height="32" class="dark pad"><img src="snowbird.png" alt="" width="52" height="52" class="dark pad"></div><div class="day"><img src="snowbird.png" alt="" width="32" height="32" class="dark pad"><img src="snowbird.png" alt="" width="52" height="52" class="dark pad"></div></div>
+  <footer><code>snowbird</code><code>a345596b</code></footer>
+</figure>
+<figure id="logo-solitude">
+  <figcaption><a href="solitude.png">Solitude</a><small>dark + pad</small></figcaption>
+  <div class="samples"><div class="night"><img src="solitude.png" alt="" width="32" height="32" class="dark pad"><img src="solitude.png" alt="" width="52" height="52" class="dark pad"></div><div class="day"><img src="solitude.png" alt="" width="32" height="32" class="dark pad"><img src="solitude.png" alt="" width="52" height="52" class="dark pad"></div></div>
+  <footer><code>solitude</code><code>fc2bfdae</code></footer>
+</figure>
+<figure id="logo-deer-valley">
+  <figcaption><a href="deer-valley.png">Deer Valley</a><small>light + pad</small></figcaption>
+  <div class="samples"><div class="night"><img src="deer-valley.png" alt="" width="32" height="32" class="light pad"><img src="deer-valley.png" alt="" width="52" height="52" class="light pad"></div><div class="day"><img src="deer-valley.png" alt="" width="32" height="32" class="light pad"><img src="deer-valley.png" alt="" width="52" height="52" class="light pad"></div></div>
+  <footer><code>deer-valley</code><code>1b9b8546</code></footer>
+</figure>
+<figure id="logo-sundance">
+  <figcaption><a href="sundance.png">Sundance</a><small>light + pad</small></figcaption>
+  <div class="samples"><div class="night"><img src="sundance.png" alt="" width="32" height="32" class="light pad"><img src="sundance.png" alt="" width="52" height="52" class="light pad"></div><div class="day"><img src="sundance.png" alt="" width="32" height="32" class="light pad"><img src="sundance.png" alt="" width="52" height="52" class="light pad"></div></div>
+  <footer><code>sundance</code><code>3602c180</code></footer>
+</figure>
+<figure id="logo-brian-head">
+  <figcaption><a href="brian-head.png">Brian Head</a><small>full</small></figcaption>
+  <div class="samples"><div class="night"><img src="brian-head.png" alt="" width="32" height="32" class="full"><img src="brian-head.png" alt="" width="52" height="52" class="full"></div><div class="day"><img src="brian-head.png" alt="" width="32" height="32" class="full"><img src="brian-head.png" alt="" width="52" height="52" class="full"></div></div>
+  <footer><code>brian-head</code><code>c29a26a0</code></footer>
+</figure>
+<figure id="logo-aspen-snowmass">
+  <figcaption><a href="aspen-snowmass.png">Aspen Snowmass</a><small>full</small></figcaption>
+  <div class="samples"><div class="night"><img src="aspen-snowmass.png" alt="" width="32" height="32" class="full"><img src="aspen-snowmass.png" alt="" width="52" height="52" class="full"></div><div class="day"><img src="aspen-snowmass.png" alt="" width="32" height="32" class="full"><img src="aspen-snowmass.png" alt="" width="52" height="52" class="full"></div></div>
+  <footer><code>aspen-snowmass</code><code>78c00acd</code></footer>
+</figure>
+<figure id="logo-aspen-highlands">
+  <figcaption><a href="aspen-highlands.png">Aspen Highlands</a><small>full</small></figcaption>
+  <div class="samples"><div class="night"><img src="aspen-highlands.png" alt="" width="32" height="32" class="full"><img src="aspen-highlands.png" alt="" width="52" height="52" class="full"></div><div class="day"><img src="aspen-highlands.png" alt="" width="32" height="32" class="full"><img src="aspen-highlands.png" alt="" width="52" height="52" class="full"></div></div>
+  <footer><code>aspen-highlands</code><code>78c00acd</code></footer>
+</figure>
+<figure id="logo-aspen-mountain">
+  <figcaption><a href="aspen-mountain.png">Aspen Mountain</a><small>full</small></figcaption>
+  <div class="samples"><div class="night"><img src="aspen-mountain.png" alt="" width="32" height="32" class="full"><img src="aspen-mountain.png" alt="" width="52" height="52" class="full"></div><div class="day"><img src="aspen-mountain.png" alt="" width="32" height="32" class="full"><img src="aspen-mountain.png" alt="" width="52" height="52" class="full"></div></div>
+  <footer><code>aspen-mountain</code><code>78c00acd</code></footer>
+</figure>
+<figure id="logo-buttermilk">
+  <figcaption><a href="buttermilk.png">Buttermilk</a><small>full</small></figcaption>
+  <div class="samples"><div class="night"><img src="buttermilk.png" alt="" width="32" height="32" class="full"><img src="buttermilk.png" alt="" width="52" height="52" class="full"></div><div class="day"><img src="buttermilk.png" alt="" width="32" height="32" class="full"><img src="buttermilk.png" alt="" width="52" height="52" class="full"></div></div>
+  <footer><code>buttermilk</code><code>78c00acd</code></footer>
+</figure>
+<figure id="logo-copper-mountain">
+  <figcaption><a href="copper-mountain.png">Copper Mountain</a><small>dark + pad</small></figcaption>
+  <div class="samples"><div class="night"><img src="copper-mountain.png" alt="" width="32" height="32" class="dark pad"><img src="copper-mountain.png" alt="" width="52" height="52" class="dark pad"></div><div class="day"><img src="copper-mountain.png" alt="" width="32" height="32" class="dark pad"><img src="copper-mountain.png" alt="" width="52" height="52" class="dark pad"></div></div>
+  <footer><code>copper-mountain</code><code>0dc42be7</code></footer>
+</figure>
+<figure id="logo-loveland">
+  <figcaption><a href="loveland.png">Loveland</a><small>light + pad</small></figcaption>
+  <div class="samples"><div class="night"><img src="loveland.png" alt="" width="32" height="32" class="light pad"><img src="loveland.png" alt="" width="52" height="52" class="light pad"></div><div class="day"><img src="loveland.png" alt="" width="32" height="32" class="light pad"><img src="loveland.png" alt="" width="52" height="52" class="light pad"></div></div>
+  <footer><code>loveland</code><code>c8f27348</code></footer>
+</figure>
+<figure id="logo-silverton">
+  <figcaption><a href="silverton.png">Silverton Mountain</a><small>light + pad</small></figcaption>
+  <div class="samples"><div class="night"><img src="silverton.png" alt="" width="32" height="32" class="light pad"><img src="silverton.png" alt="" width="52" height="52" class="light pad"></div><div class="day"><img src="silverton.png" alt="" width="32" height="32" class="light pad"><img src="silverton.png" alt="" width="52" height="52" class="light pad"></div></div>
+  <footer><code>silverton</code><code>1810efc2</code></footer>
+</figure>
+<figure id="logo-wolf-creek">
+  <figcaption><a href="wolf-creek.png">Wolf Creek</a><small>dark + pad</small></figcaption>
+  <div class="samples"><div class="night"><img src="wolf-creek.png" alt="" width="32" height="32" class="dark pad"><img src="wolf-creek.png" alt="" width="52" height="52" class="dark pad"></div><div class="day"><img src="wolf-creek.png" alt="" width="32" height="32" class="dark pad"><img src="wolf-creek.png" alt="" width="52" height="52" class="dark pad"></div></div>
+  <footer><code>wolf-creek</code><code>d4f8ee8f</code></footer>
+</figure>
+<figure id="logo-eldora">
+  <figcaption><a href="eldora.png">Eldora</a><small>dark + pad</small></figcaption>
+  <div class="samples"><div class="night"><img src="eldora.png" alt="" width="32" height="32" class="dark pad"><img src="eldora.png" alt="" width="52" height="52" class="dark pad"></div><div class="day"><img src="eldora.png" alt="" width="32" height="32" class="dark pad"><img src="eldora.png" alt="" width="52" height="52" class="dark pad"></div></div>
+  <footer><code>eldora</code><code>364e2381</code></footer>
+</figure>
+<figure id="logo-purgatory">
+  <figcaption><a href="purgatory.png">Purgatory</a><small>light</small></figcaption>
+  <div class="samples"><div class="night"><img src="purgatory.png" alt="" width="32" height="32" class="light"><img src="purgatory.png" alt="" width="52" height="52" class="light"></div><div class="day"><img src="purgatory.png" alt="" width="32" height="32" class="light"><img src="purgatory.png" alt="" width="52" height="52" class="light"></div></div>
+  <footer><code>purgatory</code><code>e5773828</code></footer>
+</figure>
+<figure id="logo-monarch">
+  <figcaption><a href="monarch.png">Monarch Mountain</a><small>light + pad</small></figcaption>
+  <div class="samples"><div class="night"><img src="monarch.png" alt="" width="32" height="32" class="light pad"><img src="monarch.png" alt="" width="52" height="52" class="light pad"></div><div class="day"><img src="monarch.png" alt="" width="32" height="32" class="light pad"><img src="monarch.png" alt="" width="52" height="52" class="light pad"></div></div>
+  <footer><code>monarch</code><code>ee098158</code></footer>
+</figure>
+<figure id="logo-jackson-hole">
+  <figcaption><a href="jackson-hole.png">Jackson Hole</a><small>full</small></figcaption>
+  <div class="samples"><div class="night"><img src="jackson-hole.png" alt="" width="32" height="32" class="full"><img src="jackson-hole.png" alt="" width="52" height="52" class="full"></div><div class="day"><img src="jackson-hole.png" alt="" width="32" height="32" class="full"><img src="jackson-hole.png" alt="" width="52" height="52" class="full"></div></div>
+  <footer><code>jackson-hole</code><code>949c2ede</code></footer>
+</figure>
+<figure id="logo-grand-targhee">
+  <figcaption><a href="grand-targhee.png">Grand Targhee</a><small>light + pad</small></figcaption>
+  <div class="samples"><div class="night"><img src="grand-targhee.png" alt="" width="32" height="32" class="light pad"><img src="grand-targhee.png" alt="" width="52" height="52" class="light pad"></div><div class="day"><img src="grand-targhee.png" alt="" width="32" height="32" class="light pad"><img src="grand-targhee.png" alt="" width="52" height="52" class="light pad"></div></div>
+  <footer><code>grand-targhee</code><code>6b49f7cc</code></footer>
+</figure>
+<figure id="logo-red-lodge">
+  <figcaption><a href="red-lodge.png">Red Lodge Mountain</a><small>light + pad</small></figcaption>
+  <div class="samples"><div class="night"><img src="red-lodge.png" alt="" width="32" height="32" class="light pad"><img src="red-lodge.png" alt="" width="52" height="52" class="light pad"></div><div class="day"><img src="red-lodge.png" alt="" width="32" height="32" class="light pad"><img src="red-lodge.png" alt="" width="52" height="52" class="light pad"></div></div>
+  <footer><code>red-lodge</code><code>52150291</code></footer>
+</figure>
+<figure id="logo-lost-trail">
+  <figcaption><a href="lost-trail.png">Lost Trail Powder Mountain</a><small>dark + pad</small></figcaption>
+  <div class="samples"><div class="night"><img src="lost-trail.png" alt="" width="32" height="32" class="dark pad"><img src="lost-trail.png" alt="" width="52" height="52" class="dark pad"></div><div class="day"><img src="lost-trail.png" alt="" width="32" height="32" class="dark pad"><img src="lost-trail.png" alt="" width="52" height="52" class="dark pad"></div></div>
+  <footer><code>lost-trail</code><code>01b6bf5a</code></footer>
+</figure>
+<figure id="logo-brundage">
+  <figcaption><a href="brundage.png">Brundage Mountain</a><small>light + pad</small></figcaption>
+  <div class="samples"><div class="night"><img src="brundage.png" alt="" width="32" height="32" class="light pad"><img src="brundage.png" alt="" width="52" height="52" class="light pad"></div><div class="day"><img src="brundage.png" alt="" width="32" height="32" class="light pad"><img src="brundage.png" alt="" width="52" height="52" class="light pad"></div></div>
+  <footer><code>brundage</code><code>acc8b8fa</code></footer>
+</figure>
+<figure id="logo-schweitzer">
+  <figcaption><a href="schweitzer.png">Schweitzer</a><small>dark + pad</small></figcaption>
+  <div class="samples"><div class="night"><img src="schweitzer.png" alt="" width="32" height="32" class="dark pad"><img src="schweitzer.png" alt="" width="52" height="52" class="dark pad"></div><div class="day"><img src="schweitzer.png" alt="" width="32" height="32" class="dark pad"><img src="schweitzer.png" alt="" width="52" height="52" class="dark pad"></div></div>
+  <footer><code>schweitzer</code><code>b05df780</code></footer>
+</figure>
+<figure id="logo-silver-mountain">
+  <figcaption><a href="silver-mountain.png">Silver Mountain</a><small>light + pad</small></figcaption>
+  <div class="samples"><div class="night"><img src="silver-mountain.png" alt="" width="32" height="32" class="light pad"><img src="silver-mountain.png" alt="" width="52" height="52" class="light pad"></div><div class="day"><img src="silver-mountain.png" alt="" width="32" height="32" class="light pad"><img src="silver-mountain.png" alt="" width="52" height="52" class="light pad"></div></div>
+  <footer><code>silver-mountain</code><code>cc61c4ab</code></footer>
+</figure>
+<figure id="logo-palisades-tahoe">
+  <figcaption><a href="palisades-tahoe.png">Palisades Tahoe</a><small>dark + pad</small></figcaption>
+  <div class="samples"><div class="night"><img src="palisades-tahoe.png" alt="" width="32" height="32" class="dark pad"><img src="palisades-tahoe.png" alt="" width="52" height="52" class="dark pad"></div><div class="day"><img src="palisades-tahoe.png" alt="" width="32" height="32" class="dark pad"><img src="palisades-tahoe.png" alt="" width="52" height="52" class="dark pad"></div></div>
+  <footer><code>palisades-tahoe</code><code>fd71eeb5</code></footer>
+</figure>
+<figure id="logo-mammoth-mountain">
+  <figcaption><a href="mammoth-mountain.png">Mammoth Mountain</a><small>light + pad</small></figcaption>
+  <div class="samples"><div class="night"><img src="mammoth-mountain.png" alt="" width="32" height="32" class="light pad"><img src="mammoth-mountain.png" alt="" width="52" height="52" class="light pad"></div><div class="day"><img src="mammoth-mountain.png" alt="" width="32" height="32" class="light pad"><img src="mammoth-mountain.png" alt="" width="52" height="52" class="light pad"></div></div>
+  <footer><code>mammoth-mountain</code><code>cee45671</code></footer>
+</figure>
+<figure id="logo-sierra-at-tahoe">
+  <figcaption><a href="sierra-at-tahoe.png">Sierra-at-Tahoe</a><small>light + pad</small></figcaption>
+  <div class="samples"><div class="night"><img src="sierra-at-tahoe.png" alt="" width="32" height="32" class="light pad"><img src="sierra-at-tahoe.png" alt="" width="52" height="52" class="light pad"></div><div class="day"><img src="sierra-at-tahoe.png" alt="" width="32" height="32" class="light pad"><img src="sierra-at-tahoe.png" alt="" width="52" height="52" class="light pad"></div></div>
+  <footer><code>sierra-at-tahoe</code><code>4f86d9d4</code></footer>
+</figure>
+<figure id="logo-june-mountain">
+  <figcaption><a href="june-mountain.png">June Mountain</a><small>dark + pad</small></figcaption>
+  <div class="samples"><div class="night"><img src="june-mountain.png" alt="" width="32" height="32" class="dark pad"><img src="june-mountain.png" alt="" width="52" height="52" class="dark pad"></div><div class="day"><img src="june-mountain.png" alt="" width="32" height="32" class="dark pad"><img src="june-mountain.png" alt="" width="52" height="52" class="dark pad"></div></div>
+  <footer><code>june-mountain</code><code>5dad48db</code></footer>
+</figure>
+<figure id="logo-bear-valley">
+  <figcaption><a href="bear-valley.png">Bear Valley</a><small>light + pad</small></figcaption>
+  <div class="samples"><div class="night"><img src="bear-valley.png" alt="" width="32" height="32" class="light pad"><img src="bear-valley.png" alt="" width="52" height="52" class="light pad"></div><div class="day"><img src="bear-valley.png" alt="" width="32" height="32" class="light pad"><img src="bear-valley.png" alt="" width="52" height="52" class="light pad"></div></div>
+  <footer><code>bear-valley</code><code>96eb748b</code></footer>
+</figure>
+<figure id="logo-timberline">
+  <figcaption><a href="timberline.png">Timberline Lodge</a><small>full</small></figcaption>
+  <div class="samples"><div class="night"><img src="timberline.png" alt="" width="32" height="32" class="full"><img src="timberline.png" alt="" width="52" height="52" class="full"></div><div class="day"><img src="timberline.png" alt="" width="32" height="32" class="full"><img src="timberline.png" alt="" width="52" height="52" class="full"></div></div>
+  <footer><code>timberline</code><code>44530cb2</code></footer>
+</figure>
+<figure id="logo-mt-hood-meadows">
+  <figcaption><a href="mt-hood-meadows.png">Mt. Hood Meadows</a><small>dark + pad</small></figcaption>
+  <div class="samples"><div class="night"><img src="mt-hood-meadows.png" alt="" width="32" height="32" class="dark pad"><img src="mt-hood-meadows.png" alt="" width="52" height="52" class="dark pad"></div><div class="day"><img src="mt-hood-meadows.png" alt="" width="32" height="32" class="dark pad"><img src="mt-hood-meadows.png" alt="" width="52" height="52" class="dark pad"></div></div>
+  <footer><code>mt-hood-meadows</code><code>0c3509c1</code></footer>
+</figure>
+<figure id="logo-hoodoo">
+  <figcaption><a href="hoodoo.png">Hoodoo</a><small>light + pad</small></figcaption>
+  <div class="samples"><div class="night"><img src="hoodoo.png" alt="" width="32" height="32" class="light pad"><img src="hoodoo.png" alt="" width="52" height="52" class="light pad"></div><div class="day"><img src="hoodoo.png" alt="" width="32" height="32" class="light pad"><img src="hoodoo.png" alt="" width="52" height="52" class="light pad"></div></div>
+  <footer><code>hoodoo</code><code>a1487762</code></footer>
+</figure>
+<figure id="logo-mt-baker">
+  <figcaption><a href="mt-baker.png">Mt. Baker</a><small>light + pad</small></figcaption>
+  <div class="samples"><div class="night"><img src="mt-baker.png" alt="" width="32" height="32" class="light pad"><img src="mt-baker.png" alt="" width="52" height="52" class="light pad"></div><div class="day"><img src="mt-baker.png" alt="" width="32" height="32" class="light pad"><img src="mt-baker.png" alt="" width="52" height="52" class="light pad"></div></div>
+  <footer><code>mt-baker</code><code>0831979d</code></footer>
+</figure>
+<figure id="logo-white-pass">
+  <figcaption><a href="white-pass.png">White Pass</a><small>full</small></figcaption>
+  <div class="samples"><div class="night"><img src="white-pass.png" alt="" width="32" height="32" class="full"><img src="white-pass.png" alt="" width="52" height="52" class="full"></div><div class="day"><img src="white-pass.png" alt="" width="32" height="32" class="full"><img src="white-pass.png" alt="" width="52" height="52" class="full"></div></div>
+  <footer><code>white-pass</code><code>1dbaa9a6</code></footer>
+</figure>
+<figure id="logo-arctic-valley">
+  <figcaption><a href="arctic-valley.png">Arctic Valley</a><small>dark + pad</small></figcaption>
+  <div class="samples"><div class="night"><img src="arctic-valley.png" alt="" width="32" height="32" class="dark pad"><img src="arctic-valley.png" alt="" width="52" height="52" class="dark pad"></div><div class="day"><img src="arctic-valley.png" alt="" width="32" height="32" class="dark pad"><img src="arctic-valley.png" alt="" width="52" height="52" class="dark pad"></div></div>
+  <footer><code>arctic-valley</code><code>31291c9a</code></footer>
+</figure>
+<figure id="logo-eaglecrest">
+  <figcaption><a href="eaglecrest.png">Eaglecrest</a><small>light + pad</small></figcaption>
+  <div class="samples"><div class="night"><img src="eaglecrest.png" alt="" width="32" height="32" class="light pad"><img src="eaglecrest.png" alt="" width="52" height="52" class="light pad"></div><div class="day"><img src="eaglecrest.png" alt="" width="32" height="32" class="light pad"><img src="eaglecrest.png" alt="" width="52" height="52" class="light pad"></div></div>
+  <footer><code>eaglecrest</code><code>5d8021a0</code></footer>
+</figure>
+<figure id="logo-ski-santa-fe">
+  <figcaption><a href="ski-santa-fe.png">Ski Santa Fe</a><small>light + pad</small></figcaption>
+  <div class="samples"><div class="night"><img src="ski-santa-fe.png" alt="" width="32" height="32" class="light pad"><img src="ski-santa-fe.png" alt="" width="52" height="52" class="light pad"></div><div class="day"><img src="ski-santa-fe.png" alt="" width="32" height="32" class="light pad"><img src="ski-santa-fe.png" alt="" width="52" height="52" class="light pad"></div></div>
+  <footer><code>ski-santa-fe</code><code>30f37759</code></footer>
+</figure>
+<figure id="logo-angel-fire">
+  <figcaption><a href="angel-fire.png">Angel Fire</a><small>light + pad</small></figcaption>
+  <div class="samples"><div class="night"><img src="angel-fire.png" alt="" width="32" height="32" class="light pad"><img src="angel-fire.png" alt="" width="52" height="52" class="light pad"></div><div class="day"><img src="angel-fire.png" alt="" width="32" height="32" class="light pad"><img src="angel-fire.png" alt="" width="52" height="52" class="light pad"></div></div>
+  <footer><code>angel-fire</code><code>e7aba27b</code></footer>
+</figure>
+<figure id="logo-arizona-snowbowl">
+  <figcaption><a href="arizona-snowbowl.png">Arizona Snowbowl</a><small>light + pad</small></figcaption>
+  <div class="samples"><div class="night"><img src="arizona-snowbowl.png" alt="" width="32" height="32" class="light pad"><img src="arizona-snowbowl.png" alt="" width="52" height="52" class="light pad"></div><div class="day"><img src="arizona-snowbowl.png" alt="" width="32" height="32" class="light pad"><img src="arizona-snowbowl.png" alt="" width="52" height="52" class="light pad"></div></div>
+  <footer><code>arizona-snowbowl</code><code>221fbdd2</code></footer>
+</figure>
+<figure id="logo-jay-peak">
+  <figcaption><a href="jay-peak.png">Jay Peak</a><small>light + pad</small></figcaption>
+  <div class="samples"><div class="night"><img src="jay-peak.png" alt="" width="32" height="32" class="light pad"><img src="jay-peak.png" alt="" width="52" height="52" class="light pad"></div><div class="day"><img src="jay-peak.png" alt="" width="32" height="32" class="light pad"><img src="jay-peak.png" alt="" width="52" height="52" class="light pad"></div></div>
+  <footer><code>jay-peak</code><code>85a7e851</code></footer>
+</figure>
+<figure id="logo-killington">
+  <figcaption><a href="killington.png">Killington</a><small>dark</small></figcaption>
+  <div class="samples"><div class="night"><img src="killington.png" alt="" width="32" height="32" class="dark"><img src="killington.png" alt="" width="52" height="52" class="dark"></div><div class="day"><img src="killington.png" alt="" width="32" height="32" class="dark"><img src="killington.png" alt="" width="52" height="52" class="dark"></div></div>
+  <footer><code>killington</code><code>af6aadbd</code></footer>
+</figure>
+<figure id="logo-bolton-valley">
+  <figcaption><a href="bolton-valley.png">Bolton Valley</a><small>light + pad</small></figcaption>
+  <div class="samples"><div class="night"><img src="bolton-valley.png" alt="" width="32" height="32" class="light pad"><img src="bolton-valley.png" alt="" width="52" height="52" class="light pad"></div><div class="day"><img src="bolton-valley.png" alt="" width="32" height="32" class="light pad"><img src="bolton-valley.png" alt="" width="52" height="52" class="light pad"></div></div>
+  <footer><code>bolton-valley</code><code>7b0a4c87</code></footer>
+</figure>
+<figure id="logo-bretton-woods">
+  <figcaption><a href="bretton-woods.png">Bretton Woods</a><small>light + pad</small></figcaption>
+  <div class="samples"><div class="night"><img src="bretton-woods.png" alt="" width="32" height="32" class="light pad"><img src="bretton-woods.png" alt="" width="52" height="52" class="light pad"></div><div class="day"><img src="bretton-woods.png" alt="" width="32" height="32" class="light pad"><img src="bretton-woods.png" alt="" width="52" height="52" class="light pad"></div></div>
+  <footer><code>bretton-woods</code><code>f38d0c13</code></footer>
+</figure>
+<figure id="logo-saddleback">
+  <figcaption><a href="saddleback.png">Saddleback</a><small>full</small></figcaption>
+  <div class="samples"><div class="night"><img src="saddleback.png" alt="" width="32" height="32" class="full"><img src="saddleback.png" alt="" width="52" height="52" class="full"></div><div class="day"><img src="saddleback.png" alt="" width="32" height="32" class="full"><img src="saddleback.png" alt="" width="52" height="52" class="full"></div></div>
+  <footer><code>saddleback</code><code>94b70c20</code></footer>
+</figure>
+<figure id="logo-red-mountain">
+  <figcaption><a href="red-mountain.png">RED Mountain</a><small>light + pad</small></figcaption>
+  <div class="samples"><div class="night"><img src="red-mountain.png" alt="" width="32" height="32" class="light pad"><img src="red-mountain.png" alt="" width="52" height="52" class="light pad"></div><div class="day"><img src="red-mountain.png" alt="" width="32" height="32" class="light pad"><img src="red-mountain.png" alt="" width="52" height="52" class="light pad"></div></div>
+  <footer><code>red-mountain</code><code>93294873</code></footer>
+</figure>
+<figure id="logo-whitewater">
+  <figcaption><a href="whitewater.png">Whitewater</a><small>light</small></figcaption>
+  <div class="samples"><div class="night"><img src="whitewater.png" alt="" width="32" height="32" class="light"><img src="whitewater.png" alt="" width="52" height="52" class="light"></div><div class="day"><img src="whitewater.png" alt="" width="32" height="32" class="light"><img src="whitewater.png" alt="" width="52" height="52" class="light"></div></div>
+  <footer><code>whitewater</code><code>7ba665bb</code></footer>
+</figure>
+<figure id="logo-sun-peaks">
+  <figcaption><a href="sun-peaks.png">Sun Peaks</a><small>light + pad</small></figcaption>
+  <div class="samples"><div class="night"><img src="sun-peaks.png" alt="" width="32" height="32" class="light pad"><img src="sun-peaks.png" alt="" width="52" height="52" class="light pad"></div><div class="day"><img src="sun-peaks.png" alt="" width="32" height="32" class="light pad"><img src="sun-peaks.png" alt="" width="52" height="52" class="light pad"></div></div>
+  <footer><code>sun-peaks</code><code>7f64deeb</code></footer>
+</figure>
+<figure id="logo-silverstar">
+  <figcaption><a href="silverstar.png">SilverStar</a><small>dark + pad</small></figcaption>
+  <div class="samples"><div class="night"><img src="silverstar.png" alt="" width="32" height="32" class="dark pad"><img src="silverstar.png" alt="" width="52" height="52" class="dark pad"></div><div class="day"><img src="silverstar.png" alt="" width="32" height="32" class="dark pad"><img src="silverstar.png" alt="" width="52" height="52" class="dark pad"></div></div>
+  <footer><code>silverstar</code><code>a7a9b221</code></footer>
+</figure>
+<figure id="logo-kicking-horse">
+  <figcaption><a href="kicking-horse.png">Kicking Horse</a><small>light + pad</small></figcaption>
+  <div class="samples"><div class="night"><img src="kicking-horse.png" alt="" width="32" height="32" class="light pad"><img src="kicking-horse.png" alt="" width="52" height="52" class="light pad"></div><div class="day"><img src="kicking-horse.png" alt="" width="32" height="32" class="light pad"><img src="kicking-horse.png" alt="" width="52" height="52" class="light pad"></div></div>
+  <footer><code>kicking-horse</code><code>a1ee03be</code></footer>
+</figure>
+<figure id="logo-fernie">
+  <figcaption><a href="fernie.png">Fernie</a><small>dark + pad</small></figcaption>
+  <div class="samples"><div class="night"><img src="fernie.png" alt="" width="32" height="32" class="dark pad"><img src="fernie.png" alt="" width="52" height="52" class="dark pad"></div><div class="day"><img src="fernie.png" alt="" width="32" height="32" class="dark pad"><img src="fernie.png" alt="" width="52" height="52" class="dark pad"></div></div>
+  <footer><code>fernie</code><code>77b25067</code></footer>
+</figure>
+<figure id="logo-panorama">
+  <figcaption><a href="panorama.png">Panorama</a><small>dark</small></figcaption>
+  <div class="samples"><div class="night"><img src="panorama.png" alt="" width="32" height="32" class="dark"><img src="panorama.png" alt="" width="52" height="52" class="dark"></div><div class="day"><img src="panorama.png" alt="" width="32" height="32" class="dark"><img src="panorama.png" alt="" width="52" height="52" class="dark"></div></div>
+  <footer><code>panorama</code><code>adcaec6b</code></footer>
+</figure>
+<figure id="logo-lake-louise">
+  <figcaption><a href="lake-louise.png">Lake Louise</a><small>light + pad</small></figcaption>
+  <div class="samples"><div class="night"><img src="lake-louise.png" alt="" width="32" height="32" class="light pad"><img src="lake-louise.png" alt="" width="52" height="52" class="light pad"></div><div class="day"><img src="lake-louise.png" alt="" width="32" height="32" class="light pad"><img src="lake-louise.png" alt="" width="52" height="52" class="light pad"></div></div>
+  <footer><code>lake-louise</code><code>dec57370</code></footer>
+</figure>
+<figure id="logo-marmot-basin">
+  <figcaption><a href="marmot-basin.png">Marmot Basin</a><small>light + pad</small></figcaption>
+  <div class="samples"><div class="night"><img src="marmot-basin.png" alt="" width="32" height="32" class="light pad"><img src="marmot-basin.png" alt="" width="52" height="52" class="light pad"></div><div class="day"><img src="marmot-basin.png" alt="" width="32" height="32" class="light pad"><img src="marmot-basin.png" alt="" width="52" height="52" class="light pad"></div></div>
+  <footer><code>marmot-basin</code><code>990d7b2c</code></footer>
+</figure>
+<figure id="logo-le-massif">
+  <figcaption><a href="le-massif.png">Le Massif de Charlevoix</a><small>dark + pad</small></figcaption>
+  <div class="samples"><div class="night"><img src="le-massif.png" alt="" width="32" height="32" class="dark pad"><img src="le-massif.png" alt="" width="52" height="52" class="dark pad"></div><div class="day"><img src="le-massif.png" alt="" width="32" height="32" class="dark pad"><img src="le-massif.png" alt="" width="52" height="52" class="dark pad"></div></div>
+  <footer><code>le-massif</code><code>e4642836</code></footer>
+</figure>
+<figure id="logo-bromont">
+  <figcaption><a href="bromont.png">Bromont</a><small>light</small></figcaption>
+  <div class="samples"><div class="night"><img src="bromont.png" alt="" width="32" height="32" class="light"><img src="bromont.png" alt="" width="52" height="52" class="light"></div><div class="day"><img src="bromont.png" alt="" width="32" height="32" class="light"><img src="bromont.png" alt="" width="52" height="52" class="light"></div></div>
+  <footer><code>bromont</code><code>18acafb4</code></footer>
+</figure>
+<figure id="logo-stoneham">
+  <figcaption><a href="stoneham.png">Stoneham</a><small>light</small></figcaption>
+  <div class="samples"><div class="night"><img src="stoneham.png" alt="" width="32" height="32" class="light"><img src="stoneham.png" alt="" width="52" height="52" class="light"></div><div class="day"><img src="stoneham.png" alt="" width="32" height="32" class="light"><img src="stoneham.png" alt="" width="52" height="52" class="light"></div></div>
+  <footer><code>stoneham</code><code>d1a2efb9</code></footer>
+</figure>
+<figure id="logo-chamonix">
+  <figcaption><a href="chamonix.png">Chamonix</a><small>light + pad</small></figcaption>
+  <div class="samples"><div class="night"><img src="chamonix.png" alt="" width="32" height="32" class="light pad"><img src="chamonix.png" alt="" width="52" height="52" class="light pad"></div><div class="day"><img src="chamonix.png" alt="" width="32" height="32" class="light pad"><img src="chamonix.png" alt="" width="52" height="52" class="light pad"></div></div>
+  <footer><code>chamonix</code><code>cf9da2a4</code></footer>
+</figure>
+<figure id="logo-avoriaz">
+  <figcaption><a href="avoriaz.png">Avoriaz</a><small>light</small></figcaption>
+  <div class="samples"><div class="night"><img src="avoriaz.png" alt="" width="32" height="32" class="light"><img src="avoriaz.png" alt="" width="52" height="52" class="light"></div><div class="day"><img src="avoriaz.png" alt="" width="32" height="32" class="light"><img src="avoriaz.png" alt="" width="52" height="52" class="light"></div></div>
+  <footer><code>avoriaz</code><code>6be05771</code></footer>
+</figure>
+<figure id="logo-megeve">
+  <figcaption><a href="megeve.png">Megève</a><small>dark + pad</small></figcaption>
+  <div class="samples"><div class="night"><img src="megeve.png" alt="" width="32" height="32" class="dark pad"><img src="megeve.png" alt="" width="52" height="52" class="dark pad"></div><div class="day"><img src="megeve.png" alt="" width="32" height="32" class="dark pad"><img src="megeve.png" alt="" width="52" height="52" class="dark pad"></div></div>
+  <footer><code>megeve</code><code>c529f2e4</code></footer>
+</figure>
+<figure id="logo-les-gets">
+  <figcaption><a href="les-gets.png">Les Gets</a><small>dark + pad</small></figcaption>
+  <div class="samples"><div class="night"><img src="les-gets.png" alt="" width="32" height="32" class="dark pad"><img src="les-gets.png" alt="" width="52" height="52" class="dark pad"></div><div class="day"><img src="les-gets.png" alt="" width="32" height="32" class="dark pad"><img src="les-gets.png" alt="" width="52" height="52" class="dark pad"></div></div>
+  <footer><code>les-gets</code><code>e8ffed6c</code></footer>
+</figure>
+<figure id="logo-val-disere">
+  <figcaption><a href="val-disere.png">Val d’Isère</a><small>light + pad</small></figcaption>
+  <div class="samples"><div class="night"><img src="val-disere.png" alt="" width="32" height="32" class="light pad"><img src="val-disere.png" alt="" width="52" height="52" class="light pad"></div><div class="day"><img src="val-disere.png" alt="" width="32" height="32" class="light pad"><img src="val-disere.png" alt="" width="52" height="52" class="light pad"></div></div>
+  <footer><code>val-disere</code><code>e0572517</code></footer>
+</figure>
+<figure id="logo-val-thorens">
+  <figcaption><a href="val-thorens.png">Val Thorens</a><small>light + pad</small></figcaption>
+  <div class="samples"><div class="night"><img src="val-thorens.png" alt="" width="32" height="32" class="light pad"><img src="val-thorens.png" alt="" width="52" height="52" class="light pad"></div><div class="day"><img src="val-thorens.png" alt="" width="32" height="32" class="light pad"><img src="val-thorens.png" alt="" width="52" height="52" class="light pad"></div></div>
+  <footer><code>val-thorens</code><code>0867eb8d</code></footer>
+</figure>
+<figure id="logo-meribel">
+  <figcaption><a href="meribel.png">Méribel</a><small>dark + pad</small></figcaption>
+  <div class="samples"><div class="night"><img src="meribel.png" alt="" width="32" height="32" class="dark pad"><img src="meribel.png" alt="" width="52" height="52" class="dark pad"></div><div class="day"><img src="meribel.png" alt="" width="32" height="32" class="dark pad"><img src="meribel.png" alt="" width="52" height="52" class="dark pad"></div></div>
+  <footer><code>meribel</code><code>9d6b09ad</code></footer>
+</figure>
+<figure id="logo-la-plagne">
+  <figcaption><a href="la-plagne.png">La Plagne</a><small>light + pad</small></figcaption>
+  <div class="samples"><div class="night"><img src="la-plagne.png" alt="" width="32" height="32" class="light pad"><img src="la-plagne.png" alt="" width="52" height="52" class="light pad"></div><div class="day"><img src="la-plagne.png" alt="" width="32" height="32" class="light pad"><img src="la-plagne.png" alt="" width="52" height="52" class="light pad"></div></div>
+  <footer><code>la-plagne</code><code>4219783a</code></footer>
+</figure>
+<figure id="logo-les-arcs">
+  <figcaption><a href="les-arcs.png">Les Arcs</a><small>light</small></figcaption>
+  <div class="samples"><div class="night"><img src="les-arcs.png" alt="" width="32" height="32" class="light"><img src="les-arcs.png" alt="" width="52" height="52" class="light"></div><div class="day"><img src="les-arcs.png" alt="" width="32" height="32" class="light"><img src="les-arcs.png" alt="" width="52" height="52" class="light"></div></div>
+  <footer><code>les-arcs</code><code>0c7e832c</code></footer>
+</figure>
+<figure id="logo-la-grave">
+  <figcaption><a href="la-grave.png">La Grave</a><small>light + pad</small></figcaption>
+  <div class="samples"><div class="night"><img src="la-grave.png" alt="" width="32" height="32" class="light pad"><img src="la-grave.png" alt="" width="52" height="52" class="light pad"></div><div class="day"><img src="la-grave.png" alt="" width="32" height="32" class="light pad"><img src="la-grave.png" alt="" width="52" height="52" class="light pad"></div></div>
+  <footer><code>la-grave</code><code>f62f70b8</code></footer>
+</figure>
+<figure id="logo-serre-chevalier">
+  <figcaption><a href="serre-chevalier.png">Serre Chevalier</a><small>dark + pad</small></figcaption>
+  <div class="samples"><div class="night"><img src="serre-chevalier.png" alt="" width="32" height="32" class="dark pad"><img src="serre-chevalier.png" alt="" width="52" height="52" class="dark pad"></div><div class="day"><img src="serre-chevalier.png" alt="" width="32" height="32" class="dark pad"><img src="serre-chevalier.png" alt="" width="52" height="52" class="dark pad"></div></div>
+  <footer><code>serre-chevalier</code><code>3b5b7033</code></footer>
+</figure>
+<figure id="logo-alpe-dhuez">
+  <figcaption><a href="alpe-dhuez.png">Alpe d’Huez</a><small>light + pad</small></figcaption>
+  <div class="samples"><div class="night"><img src="alpe-dhuez.png" alt="" width="32" height="32" class="light pad"><img src="alpe-dhuez.png" alt="" width="52" height="52" class="light pad"></div><div class="day"><img src="alpe-dhuez.png" alt="" width="32" height="32" class="light pad"><img src="alpe-dhuez.png" alt="" width="52" height="52" class="light pad"></div></div>
+  <footer><code>alpe-dhuez</code><code>8ab8c4bb</code></footer>
+</figure>
+<figure id="logo-les-deux-alpes">
+  <figcaption><a href="les-deux-alpes.png">Les Deux Alpes</a><small>full</small></figcaption>
+  <div class="samples"><div class="night"><img src="les-deux-alpes.png" alt="" width="32" height="32" class="full"><img src="les-deux-alpes.png" alt="" width="52" height="52" class="full"></div><div class="day"><img src="les-deux-alpes.png" alt="" width="32" height="32" class="full"><img src="les-deux-alpes.png" alt="" width="52" height="52" class="full"></div></div>
+  <footer><code>les-deux-alpes</code><code>38bf5689</code></footer>
+</figure>
+<figure id="logo-zermatt">
+  <figcaption><a href="zermatt.png">Zermatt</a><small>dark</small></figcaption>
+  <div class="samples"><div class="night"><img src="zermatt.png" alt="" width="32" height="32" class="dark"><img src="zermatt.png" alt="" width="52" height="52" class="dark"></div><div class="day"><img src="zermatt.png" alt="" width="32" height="32" class="dark"><img src="zermatt.png" alt="" width="52" height="52" class="dark"></div></div>
+  <footer><code>zermatt</code><code>7f92808b</code></footer>
+</figure>
+<figure id="logo-verbier">
+  <figcaption><a href="verbier.png">Verbier</a><small>full</small></figcaption>
+  <div class="samples"><div class="night"><img src="verbier.png" alt="" width="32" height="32" class="full"><img src="verbier.png" alt="" width="52" height="52" class="full"></div><div class="day"><img src="verbier.png" alt="" width="32" height="32" class="full"><img src="verbier.png" alt="" width="52" height="52" class="full"></div></div>
+  <footer><code>verbier</code><code>f20f1813</code></footer>
+</figure>
+<figure id="logo-saas-fee">
+  <figcaption><a href="saas-fee.png">Saas-Fee</a><small>full</small></figcaption>
+  <div class="samples"><div class="night"><img src="saas-fee.png" alt="" width="32" height="32" class="full"><img src="saas-fee.png" alt="" width="52" height="52" class="full"></div><div class="day"><img src="saas-fee.png" alt="" width="32" height="32" class="full"><img src="saas-fee.png" alt="" width="52" height="52" class="full"></div></div>
+  <footer><code>saas-fee</code><code>91eee76f</code></footer>
+</figure>
+<figure id="logo-crans-montana">
+  <figcaption><a href="crans-montana.png">Crans-Montana</a><small>full</small></figcaption>
+  <div class="samples"><div class="night"><img src="crans-montana.png" alt="" width="32" height="32" class="full"><img src="crans-montana.png" alt="" width="52" height="52" class="full"></div><div class="day"><img src="crans-montana.png" alt="" width="32" height="32" class="full"><img src="crans-montana.png" alt="" width="52" height="52" class="full"></div></div>
+  <footer><code>crans-montana</code><code>9059d804</code></footer>
+</figure>
+<figure id="logo-st-moritz">
+  <figcaption><a href="st-moritz.png">St. Moritz</a><small>dark + pad</small></figcaption>
+  <div class="samples"><div class="night"><img src="st-moritz.png" alt="" width="32" height="32" class="dark pad"><img src="st-moritz.png" alt="" width="52" height="52" class="dark pad"></div><div class="day"><img src="st-moritz.png" alt="" width="32" height="32" class="dark pad"><img src="st-moritz.png" alt="" width="52" height="52" class="dark pad"></div></div>
+  <footer><code>st-moritz</code><code>e07a909f</code></footer>
+</figure>
+<figure id="logo-davos">
+  <figcaption><a href="davos.png">Davos Klosters</a><small>full</small></figcaption>
+  <div class="samples"><div class="night"><img src="davos.png" alt="" width="32" height="32" class="full"><img src="davos.png" alt="" width="52" height="52" class="full"></div><div class="day"><img src="davos.png" alt="" width="32" height="32" class="full"><img src="davos.png" alt="" width="52" height="52" class="full"></div></div>
+  <footer><code>davos</code><code>65dd9dce</code></footer>
+</figure>
+<figure id="logo-andermatt">
+  <figcaption><a href="andermatt.png">Andermatt</a><small>light</small></figcaption>
+  <div class="samples"><div class="night"><img src="andermatt.png" alt="" width="32" height="32" class="light"><img src="andermatt.png" alt="" width="52" height="52" class="light"></div><div class="day"><img src="andermatt.png" alt="" width="32" height="32" class="light"><img src="andermatt.png" alt="" width="52" height="52" class="light"></div></div>
+  <footer><code>andermatt</code><code>9293d7b2</code></footer>
+</figure>
+<figure id="logo-grindelwald">
+  <figcaption><a href="grindelwald.png">Grindelwald-Wengen</a><small>full</small></figcaption>
+  <div class="samples"><div class="night"><img src="grindelwald.png" alt="" width="32" height="32" class="full"><img src="grindelwald.png" alt="" width="52" height="52" class="full"></div><div class="day"><img src="grindelwald.png" alt="" width="32" height="32" class="full"><img src="grindelwald.png" alt="" width="52" height="52" class="full"></div></div>
+  <footer><code>grindelwald</code><code>94319014</code></footer>
+</figure>
+<figure id="logo-ischgl">
+  <figcaption><a href="ischgl.png">Ischgl</a><small>light + pad</small></figcaption>
+  <div class="samples"><div class="night"><img src="ischgl.png" alt="" width="32" height="32" class="light pad"><img src="ischgl.png" alt="" width="52" height="52" class="light pad"></div><div class="day"><img src="ischgl.png" alt="" width="32" height="32" class="light pad"><img src="ischgl.png" alt="" width="52" height="52" class="light pad"></div></div>
+  <footer><code>ischgl</code><code>b37abead</code></footer>
+</figure>
+<figure id="logo-kitzbuhel">
+  <figcaption><a href="kitzbuhel.png">Kitzbühel</a><small>full</small></figcaption>
+  <div class="samples"><div class="night"><img src="kitzbuhel.png" alt="" width="32" height="32" class="full"><img src="kitzbuhel.png" alt="" width="52" height="52" class="full"></div><div class="day"><img src="kitzbuhel.png" alt="" width="32" height="32" class="full"><img src="kitzbuhel.png" alt="" width="52" height="52" class="full"></div></div>
+  <footer><code>kitzbuhel</code><code>f19f41f1</code></footer>
+</figure>
+<figure id="logo-solden">
+  <figcaption><a href="solden.png">Sölden</a><small>full</small></figcaption>
+  <div class="samples"><div class="night"><img src="solden.png" alt="" width="32" height="32" class="full"><img src="solden.png" alt="" width="52" height="52" class="full"></div><div class="day"><img src="solden.png" alt="" width="32" height="32" class="full"><img src="solden.png" alt="" width="52" height="52" class="full"></div></div>
+  <footer><code>solden</code><code>43e089fc</code></footer>
+</figure>
+<figure id="logo-hintertux">
+  <figcaption><a href="hintertux.png">Hintertux Glacier</a><small>light</small></figcaption>
+  <div class="samples"><div class="night"><img src="hintertux.png" alt="" width="32" height="32" class="light"><img src="hintertux.png" alt="" width="52" height="52" class="light"></div><div class="day"><img src="hintertux.png" alt="" width="32" height="32" class="light"><img src="hintertux.png" alt="" width="52" height="52" class="light"></div></div>
+  <footer><code>hintertux</code><code>e98d0360</code></footer>
+</figure>
+<figure id="logo-lech-zurs">
+  <figcaption><a href="lech-zurs.png">Lech Zürs</a><small>light</small></figcaption>
+  <div class="samples"><div class="night"><img src="lech-zurs.png" alt="" width="32" height="32" class="light"><img src="lech-zurs.png" alt="" width="52" height="52" class="light"></div><div class="day"><img src="lech-zurs.png" alt="" width="32" height="32" class="light"><img src="lech-zurs.png" alt="" width="52" height="52" class="light"></div></div>
+  <footer><code>lech-zurs</code><code>c6e697f9</code></footer>
+</figure>
+<figure id="logo-saalbach">
+  <figcaption><a href="saalbach.png">Saalbach Hinterglemm</a><small>full</small></figcaption>
+  <div class="samples"><div class="night"><img src="saalbach.png" alt="" width="32" height="32" class="full"><img src="saalbach.png" alt="" width="52" height="52" class="full"></div><div class="day"><img src="saalbach.png" alt="" width="32" height="32" class="full"><img src="saalbach.png" alt="" width="52" height="52" class="full"></div></div>
+  <footer><code>saalbach</code><code>bbbe6dc2</code></footer>
+</figure>
+<figure id="logo-obertauern">
+  <figcaption><a href="obertauern.png">Obertauern</a><small>light + pad</small></figcaption>
+  <div class="samples"><div class="night"><img src="obertauern.png" alt="" width="32" height="32" class="light pad"><img src="obertauern.png" alt="" width="52" height="52" class="light pad"></div><div class="day"><img src="obertauern.png" alt="" width="32" height="32" class="light pad"><img src="obertauern.png" alt="" width="52" height="52" class="light pad"></div></div>
+  <footer><code>obertauern</code><code>c26b1c69</code></footer>
+</figure>
+<figure id="logo-alta-badia">
+  <figcaption><a href="alta-badia.png">Alta Badia</a><small>light + pad</small></figcaption>
+  <div class="samples"><div class="night"><img src="alta-badia.png" alt="" width="32" height="32" class="light pad"><img src="alta-badia.png" alt="" width="52" height="52" class="light pad"></div><div class="day"><img src="alta-badia.png" alt="" width="32" height="32" class="light pad"><img src="alta-badia.png" alt="" width="52" height="52" class="light pad"></div></div>
+  <footer><code>alta-badia</code><code>b701d567</code></footer>
+</figure>
+<figure id="logo-hemsedal">
+  <figcaption><a href="hemsedal.png">Hemsedal</a><small>light</small></figcaption>
+  <div class="samples"><div class="night"><img src="hemsedal.png" alt="" width="32" height="32" class="light"><img src="hemsedal.png" alt="" width="52" height="52" class="light"></div><div class="day"><img src="hemsedal.png" alt="" width="32" height="32" class="light"><img src="hemsedal.png" alt="" width="52" height="52" class="light"></div></div>
+  <footer><code>hemsedal</code><code>1359b3d8</code></footer>
+</figure>
+<figure id="logo-trysil">
+  <figcaption><a href="trysil.png">Trysil</a><small>light</small></figcaption>
+  <div class="samples"><div class="night"><img src="trysil.png" alt="" width="32" height="32" class="light"><img src="trysil.png" alt="" width="52" height="52" class="light"></div><div class="day"><img src="trysil.png" alt="" width="32" height="32" class="light"><img src="trysil.png" alt="" width="52" height="52" class="light"></div></div>
+  <footer><code>trysil</code><code>1359b3d8</code></footer>
+</figure>
+<figure id="logo-are">
+  <figcaption><a href="are.png">Åre</a><small>light</small></figcaption>
+  <div class="samples"><div class="night"><img src="are.png" alt="" width="32" height="32" class="light"><img src="are.png" alt="" width="52" height="52" class="light"></div><div class="day"><img src="are.png" alt="" width="32" height="32" class="light"><img src="are.png" alt="" width="52" height="52" class="light"></div></div>
+  <footer><code>are</code><code>1359b3d8</code></footer>
+</figure>
+<figure id="logo-riksgransen">
+  <figcaption><a href="riksgransen.png">Riksgränsen</a><small>full</small></figcaption>
+  <div class="samples"><div class="night"><img src="riksgransen.png" alt="" width="32" height="32" class="full"><img src="riksgransen.png" alt="" width="52" height="52" class="full"></div><div class="day"><img src="riksgransen.png" alt="" width="32" height="32" class="full"><img src="riksgransen.png" alt="" width="52" height="52" class="full"></div></div>
+  <footer><code>riksgransen</code><code>fcbd26a3</code></footer>
+</figure>
+<figure id="logo-rusutsu">
+  <figcaption><a href="rusutsu.png">Rusutsu</a><small>full</small></figcaption>
+  <div class="samples"><div class="night"><img src="rusutsu.png" alt="" width="32" height="32" class="full"><img src="rusutsu.png" alt="" width="52" height="52" class="full"></div><div class="day"><img src="rusutsu.png" alt="" width="32" height="32" class="full"><img src="rusutsu.png" alt="" width="52" height="52" class="full"></div></div>
+  <footer><code>rusutsu</code><code>2a0b3e02</code></footer>
+</figure>
+<figure id="logo-asahidake">
+  <figcaption><a href="asahidake.png">Asahidake</a><small>full</small></figcaption>
+  <div class="samples"><div class="night"><img src="asahidake.png" alt="" width="32" height="32" class="full"><img src="asahidake.png" alt="" width="52" height="52" class="full"></div><div class="day"><img src="asahidake.png" alt="" width="32" height="32" class="full"><img src="asahidake.png" alt="" width="52" height="52" class="full"></div></div>
+  <footer><code>asahidake</code><code>22e8f19c</code></footer>
+</figure>
+<figure id="logo-kamui-ski-links">
+  <figcaption><a href="kamui-ski-links.png">Kamui Ski Links</a><small>light + pad</small></figcaption>
+  <div class="samples"><div class="night"><img src="kamui-ski-links.png" alt="" width="32" height="32" class="light pad"><img src="kamui-ski-links.png" alt="" width="52" height="52" class="light pad"></div><div class="day"><img src="kamui-ski-links.png" alt="" width="32" height="32" class="light pad"><img src="kamui-ski-links.png" alt="" width="52" height="52" class="light pad"></div></div>
+  <footer><code>kamui-ski-links</code><code>619c600f</code></footer>
+</figure>
+<figure id="logo-hakuba-valley">
+  <figcaption><a href="hakuba-valley.png">Hakuba Valley</a><small>dark + pad</small></figcaption>
+  <div class="samples"><div class="night"><img src="hakuba-valley.png" alt="" width="32" height="32" class="dark pad"><img src="hakuba-valley.png" alt="" width="52" height="52" class="dark pad"></div><div class="day"><img src="hakuba-valley.png" alt="" width="32" height="32" class="dark pad"><img src="hakuba-valley.png" alt="" width="52" height="52" class="dark pad"></div></div>
+  <footer><code>hakuba-valley</code><code>2cc57ea7</code></footer>
+</figure>
+<figure id="logo-nozawa-onsen">
+  <figcaption><a href="nozawa-onsen.png">Nozawa Onsen</a><small>light + pad</small></figcaption>
+  <div class="samples"><div class="night"><img src="nozawa-onsen.png" alt="" width="32" height="32" class="light pad"><img src="nozawa-onsen.png" alt="" width="52" height="52" class="light pad"></div><div class="day"><img src="nozawa-onsen.png" alt="" width="32" height="32" class="light pad"><img src="nozawa-onsen.png" alt="" width="52" height="52" class="light pad"></div></div>
+  <footer><code>nozawa-onsen</code><code>7d022f94</code></footer>
+</figure>
+<figure id="logo-appi-kogen">
+  <figcaption><a href="appi-kogen.png">Appi Kogen</a><small>light</small></figcaption>
+  <div class="samples"><div class="night"><img src="appi-kogen.png" alt="" width="32" height="32" class="light"><img src="appi-kogen.png" alt="" width="52" height="52" class="light"></div><div class="day"><img src="appi-kogen.png" alt="" width="32" height="32" class="light"><img src="appi-kogen.png" alt="" width="52" height="52" class="light"></div></div>
+  <footer><code>appi-kogen</code><code>a53b863d</code></footer>
+</figure>
+<figure id="logo-treble-cone">
+  <figcaption><a href="treble-cone.png">Treble Cone</a><small>dark + pad</small></figcaption>
+  <div class="samples"><div class="night"><img src="treble-cone.png" alt="" width="32" height="32" class="dark pad"><img src="treble-cone.png" alt="" width="52" height="52" class="dark pad"></div><div class="day"><img src="treble-cone.png" alt="" width="32" height="32" class="dark pad"><img src="treble-cone.png" alt="" width="52" height="52" class="dark pad"></div></div>
+  <footer><code>treble-cone</code><code>36022509</code></footer>
+</figure>
+<figure id="logo-coronet-peak">
+  <figcaption><a href="coronet-peak.png">Coronet Peak</a><small>dark + pad</small></figcaption>
+  <div class="samples"><div class="night"><img src="coronet-peak.png" alt="" width="32" height="32" class="dark pad"><img src="coronet-peak.png" alt="" width="52" height="52" class="dark pad"></div><div class="day"><img src="coronet-peak.png" alt="" width="32" height="32" class="dark pad"><img src="coronet-peak.png" alt="" width="52" height="52" class="dark pad"></div></div>
+  <footer><code>coronet-peak</code><code>71536025</code></footer>
+</figure>
+<figure id="logo-cardrona">
+  <figcaption><a href="cardrona.png">Cardrona</a><small>dark + pad</small></figcaption>
+  <div class="samples"><div class="night"><img src="cardrona.png" alt="" width="32" height="32" class="dark pad"><img src="cardrona.png" alt="" width="52" height="52" class="dark pad"></div><div class="day"><img src="cardrona.png" alt="" width="32" height="32" class="dark pad"><img src="cardrona.png" alt="" width="52" height="52" class="dark pad"></div></div>
+  <footer><code>cardrona</code><code>36022509</code></footer>
+</figure>
+<figure id="logo-mt-hutt">
+  <figcaption><a href="mt-hutt.png">Mt. Hutt</a><small>light + pad</small></figcaption>
+  <div class="samples"><div class="night"><img src="mt-hutt.png" alt="" width="32" height="32" class="light pad"><img src="mt-hutt.png" alt="" width="52" height="52" class="light pad"></div><div class="day"><img src="mt-hutt.png" alt="" width="32" height="32" class="light pad"><img src="mt-hutt.png" alt="" width="52" height="52" class="light pad"></div></div>
+  <footer><code>mt-hutt</code><code>7d2ca60d</code></footer>
+</figure>
+<figure id="logo-valle-nevado">
+  <figcaption><a href="valle-nevado.png">Valle Nevado</a><small>light + pad</small></figcaption>
+  <div class="samples"><div class="night"><img src="valle-nevado.png" alt="" width="32" height="32" class="light pad"><img src="valle-nevado.png" alt="" width="52" height="52" class="light pad"></div><div class="day"><img src="valle-nevado.png" alt="" width="32" height="32" class="light pad"><img src="valle-nevado.png" alt="" width="52" height="52" class="light pad"></div></div>
+  <footer><code>valle-nevado</code><code>3511820b</code></footer>
+</figure>
+<figure id="logo-la-parva">
+  <figcaption><a href="la-parva.png">La Parva</a><small>full</small></figcaption>
+  <div class="samples"><div class="night"><img src="la-parva.png" alt="" width="32" height="32" class="full"><img src="la-parva.png" alt="" width="52" height="52" class="full"></div><div class="day"><img src="la-parva.png" alt="" width="32" height="32" class="full"><img src="la-parva.png" alt="" width="52" height="52" class="full"></div></div>
+  <footer><code>la-parva</code><code>5efaf2ad</code></footer>
+</figure>
+<figure id="logo-portillo">
+  <figcaption><a href="portillo.png">Portillo</a><small>dark + pad</small></figcaption>
+  <div class="samples"><div class="night"><img src="portillo.png" alt="" width="32" height="32" class="dark pad"><img src="portillo.png" alt="" width="52" height="52" class="dark pad"></div><div class="day"><img src="portillo.png" alt="" width="32" height="32" class="dark pad"><img src="portillo.png" alt="" width="52" height="52" class="dark pad"></div></div>
+  <footer><code>portillo</code><code>54786934</code></footer>
+</figure>
+<figure id="logo-cerro-catedral">
+  <figcaption><a href="cerro-catedral.png">Cerro Catedral</a><small>dark + pad</small></figcaption>
+  <div class="samples"><div class="night"><img src="cerro-catedral.png" alt="" width="32" height="32" class="dark pad"><img src="cerro-catedral.png" alt="" width="52" height="52" class="dark pad"></div><div class="day"><img src="cerro-catedral.png" alt="" width="32" height="32" class="dark pad"><img src="cerro-catedral.png" alt="" width="52" height="52" class="dark pad"></div></div>
+  <footer><code>cerro-catedral</code><code>130c6ec6</code></footer>
+</figure>
+<figure id="logo-chapelco">
+  <figcaption><a href="chapelco.png">Chapelco</a><small>light + pad</small></figcaption>
+  <div class="samples"><div class="night"><img src="chapelco.png" alt="" width="32" height="32" class="light pad"><img src="chapelco.png" alt="" width="52" height="52" class="light pad"></div><div class="day"><img src="chapelco.png" alt="" width="32" height="32" class="light pad"><img src="chapelco.png" alt="" width="52" height="52" class="light pad"></div></div>
+  <footer><code>chapelco</code><code>e31c431c</code></footer>
+</figure></section>
+<nav><h2 id="index">Resort index</h2><a href="#top">Back to top ↑</a></nav>
+<form onsubmit="return false">
+<input type="search" placeholder="Find resort or reason" aria-label="Find resort or reason">
+<select aria-label="Filter by status"><option value="">All results</option><option>Accepted</option><option>Rejected</option></select>
+<output>196 resorts</output></form>
+<div class="scroll"><table><thead><tr><th>Resort</th><th>Result</th><th>Backing or reason</th><th>Catalog ID</th></tr></thead>
+<tbody id="results"><tr data-status="Accepted"><th scope="row"><a href="#logo-alta">Alta</a></th>
+  <td>Accepted</td><td>dark</td><td><code>alta</code></td></tr>
+<tr data-status="Accepted"><th scope="row"><a href="#logo-snowbird">Snowbird</a></th>
+  <td>Accepted</td><td>dark</td><td><code>snowbird</code></td></tr>
+<tr data-status="Rejected"><th scope="row">Brighton</th>
+  <td>Rejected</td><td>no-icon</td><td><code>brighton</code></td></tr>
+<tr data-status="Accepted"><th scope="row"><a href="#logo-solitude">Solitude</a></th>
+  <td>Accepted</td><td>dark</td><td><code>solitude</code></td></tr>
+<tr data-status="Rejected"><th scope="row">Park City</th>
+  <td>Rejected</td><td>challenge</td><td><code>park-city</code></td></tr>
+<tr data-status="Accepted"><th scope="row"><a href="#logo-deer-valley">Deer Valley</a></th>
+  <td>Accepted</td><td>light</td><td><code>deer-valley</code></td></tr>
+<tr data-status="Rejected"><th scope="row">Snowbasin</th>
+  <td>Rejected</td><td>duplicate · sun-valley</td><td><code>snowbasin</code></td></tr>
+<tr data-status="Rejected"><th scope="row">Powder Mountain</th>
+  <td>Rejected</td><td>no-icon</td><td><code>powder-mountain</code></td></tr>
+<tr data-status="Accepted"><th scope="row"><a href="#logo-sundance">Sundance</a></th>
+  <td>Accepted</td><td>light</td><td><code>sundance</code></td></tr>
+<tr data-status="Rejected"><th scope="row">Beaver Mountain</th>
+  <td>Rejected</td><td>http-403</td><td><code>beaver-mountain</code></td></tr>
+<tr data-status="Accepted"><th scope="row"><a href="#logo-brian-head">Brian Head</a></th>
+  <td>Accepted</td><td>full</td><td><code>brian-head</code></td></tr>
+<tr data-status="Rejected"><th scope="row">Vail</th>
+  <td>Rejected</td><td>challenge</td><td><code>vail</code></td></tr>
+<tr data-status="Accepted"><th scope="row"><a href="#logo-aspen-snowmass">Aspen Snowmass</a></th>
+  <td>Accepted</td><td>full · aspen-highlands, aspen-mountain, buttermilk</td><td><code>aspen-snowmass</code></td></tr>
+<tr data-status="Accepted"><th scope="row"><a href="#logo-aspen-highlands">Aspen Highlands</a></th>
+  <td>Accepted</td><td>full · aspen-snowmass, aspen-mountain, buttermilk</td><td><code>aspen-highlands</code></td></tr>
+<tr data-status="Accepted"><th scope="row"><a href="#logo-aspen-mountain">Aspen Mountain</a></th>
+  <td>Accepted</td><td>full · aspen-snowmass, aspen-highlands, buttermilk</td><td><code>aspen-mountain</code></td></tr>
+<tr data-status="Accepted"><th scope="row"><a href="#logo-buttermilk">Buttermilk</a></th>
+  <td>Accepted</td><td>full · aspen-snowmass, aspen-highlands, aspen-mountain</td><td><code>buttermilk</code></td></tr>
+<tr data-status="Rejected"><th scope="row">Breckenridge</th>
+  <td>Rejected</td><td>challenge</td><td><code>breckenridge</code></td></tr>
+<tr data-status="Rejected"><th scope="row">Keystone</th>
+  <td>Rejected</td><td>challenge</td><td><code>keystone</code></td></tr>
+<tr data-status="Rejected"><th scope="row">Beaver Creek</th>
+  <td>Rejected</td><td>challenge</td><td><code>beaver-creek</code></td></tr>
+<tr data-status="Rejected"><th scope="row">Steamboat</th>
+  <td>Rejected</td><td>challenge</td><td><code>steamboat</code></td></tr>
+<tr data-status="Rejected"><th scope="row">Telluride</th>
+  <td>Rejected</td><td>no-icon</td><td><code>telluride</code></td></tr>
+<tr data-status="Rejected"><th scope="row">Crested Butte</th>
+  <td>Rejected</td><td>challenge</td><td><code>crested-butte</code></td></tr>
+<tr data-status="Rejected"><th scope="row">Winter Park</th>
+  <td>Rejected</td><td>too-small</td><td><code>winter-park</code></td></tr>
+<tr data-status="Rejected"><th scope="row">Arapahoe Basin</th>
+  <td>Rejected</td><td>no-icon</td><td><code>arapahoe-basin</code></td></tr>
+<tr data-status="Accepted"><th scope="row"><a href="#logo-copper-mountain">Copper Mountain</a></th>
+  <td>Accepted</td><td>dark</td><td><code>copper-mountain</code></td></tr>
+<tr data-status="Accepted"><th scope="row"><a href="#logo-loveland">Loveland</a></th>
+  <td>Accepted</td><td>light</td><td><code>loveland</code></td></tr>
+<tr data-status="Accepted"><th scope="row"><a href="#logo-silverton">Silverton Mountain</a></th>
+  <td>Accepted</td><td>light</td><td><code>silverton</code></td></tr>
+<tr data-status="Accepted"><th scope="row"><a href="#logo-wolf-creek">Wolf Creek</a></th>
+  <td>Accepted</td><td>dark</td><td><code>wolf-creek</code></td></tr>
+<tr data-status="Accepted"><th scope="row"><a href="#logo-eldora">Eldora</a></th>
+  <td>Accepted</td><td>dark</td><td><code>eldora</code></td></tr>
+<tr data-status="Accepted"><th scope="row"><a href="#logo-purgatory">Purgatory</a></th>
+  <td>Accepted</td><td>light</td><td><code>purgatory</code></td></tr>
+<tr data-status="Accepted"><th scope="row"><a href="#logo-monarch">Monarch Mountain</a></th>
+  <td>Accepted</td><td>light</td><td><code>monarch</code></td></tr>
+<tr data-status="Accepted"><th scope="row"><a href="#logo-jackson-hole">Jackson Hole</a></th>
+  <td>Accepted</td><td>full</td><td><code>jackson-hole</code></td></tr>
+<tr data-status="Accepted"><th scope="row"><a href="#logo-grand-targhee">Grand Targhee</a></th>
+  <td>Accepted</td><td>light</td><td><code>grand-targhee</code></td></tr>
+<tr data-status="Rejected"><th scope="row">Snow King Mountain</th>
+  <td>Rejected</td><td>too-small</td><td><code>snow-king</code></td></tr>
+<tr data-status="Rejected"><th scope="row">Big Sky</th>
+  <td>Rejected</td><td>no-icon</td><td><code>big-sky</code></td></tr>
+<tr data-status="Rejected"><th scope="row">Bridger Bowl</th>
+  <td>Rejected</td><td>http-404</td><td><code>bridger-bowl</code></td></tr>
+<tr data-status="Rejected"><th scope="row">Whitefish Mountain</th>
+  <td>Rejected</td><td>no-icon</td><td><code>whitefish</code></td></tr>
+<tr data-status="Accepted"><th scope="row"><a href="#logo-red-lodge">Red Lodge Mountain</a></th>
+  <td>Accepted</td><td>light</td><td><code>red-lodge</code></td></tr>
+<tr data-status="Accepted"><th scope="row"><a href="#logo-lost-trail">Lost Trail Powder Mountain</a></th>
+  <td>Accepted</td><td>dark</td><td><code>lost-trail</code></td></tr>
+<tr data-status="Rejected"><th scope="row">Montana Snowbowl</th>
+  <td>Rejected</td><td>http-403</td><td><code>montana-snowbowl</code></td></tr>
+<tr data-status="Rejected"><th scope="row">Sun Valley</th>
+  <td>Rejected</td><td>duplicate · snowbasin</td><td><code>sun-valley</code></td></tr>
+<tr data-status="Rejected"><th scope="row">Bogus Basin</th>
+  <td>Rejected</td><td>no-icon</td><td><code>bogus-basin</code></td></tr>
+<tr data-status="Accepted"><th scope="row"><a href="#logo-brundage">Brundage Mountain</a></th>
+  <td>Accepted</td><td>light</td><td><code>brundage</code></td></tr>
+<tr data-status="Rejected"><th scope="row">Tamarack Resort</th>
+  <td>Rejected</td><td>no-icon</td><td><code>tamarack</code></td></tr>
+<tr data-status="Accepted"><th scope="row"><a href="#logo-schweitzer">Schweitzer</a></th>
+  <td>Accepted</td><td>dark</td><td><code>schweitzer</code></td></tr>
+<tr data-status="Accepted"><th scope="row"><a href="#logo-silver-mountain">Silver Mountain</a></th>
+  <td>Accepted</td><td>light</td><td><code>silver-mountain</code></td></tr>
+<tr data-status="Accepted"><th scope="row"><a href="#logo-palisades-tahoe">Palisades Tahoe</a></th>
+  <td>Accepted</td><td>dark</td><td><code>palisades-tahoe</code></td></tr>
+<tr data-status="Accepted"><th scope="row"><a href="#logo-mammoth-mountain">Mammoth Mountain</a></th>
+  <td>Accepted</td><td>light</td><td><code>mammoth-mountain</code></td></tr>
+<tr data-status="Rejected"><th scope="row">Heavenly</th>
+  <td>Rejected</td><td>challenge</td><td><code>heavenly</code></td></tr>
+<tr data-status="Rejected"><th scope="row">Northstar California</th>
+  <td>Rejected</td><td>challenge</td><td><code>northstar</code></td></tr>
+<tr data-status="Rejected"><th scope="row">Kirkwood</th>
+  <td>Rejected</td><td>challenge</td><td><code>kirkwood</code></td></tr>
+<tr data-status="Rejected"><th scope="row">Sugar Bowl</th>
+  <td>Rejected</td><td>no-icon</td><td><code>sugar-bowl</code></td></tr>
+<tr data-status="Accepted"><th scope="row"><a href="#logo-sierra-at-tahoe">Sierra-at-Tahoe</a></th>
+  <td>Accepted</td><td>light</td><td><code>sierra-at-tahoe</code></td></tr>
+<tr data-status="Accepted"><th scope="row"><a href="#logo-june-mountain">June Mountain</a></th>
+  <td>Accepted</td><td>dark</td><td><code>june-mountain</code></td></tr>
+<tr data-status="Rejected"><th scope="row">Bear Mountain</th>
+  <td>Rejected</td><td>ink-aspect</td><td><code>bear-mountain</code></td></tr>
+<tr data-status="Rejected"><th scope="row">Snow Summit</th>
+  <td>Rejected</td><td>ink-aspect</td><td><code>snow-summit</code></td></tr>
+<tr data-status="Accepted"><th scope="row"><a href="#logo-bear-valley">Bear Valley</a></th>
+  <td>Accepted</td><td>light</td><td><code>bear-valley</code></td></tr>
+<tr data-status="Rejected"><th scope="row">Mt. Bachelor</th>
+  <td>Rejected</td><td>low-contrast</td><td><code>mt-bachelor</code></td></tr>
+<tr data-status="Accepted"><th scope="row"><a href="#logo-timberline">Timberline Lodge</a></th>
+  <td>Accepted</td><td>full</td><td><code>timberline</code></td></tr>
+<tr data-status="Accepted"><th scope="row"><a href="#logo-mt-hood-meadows">Mt. Hood Meadows</a></th>
+  <td>Accepted</td><td>dark</td><td><code>mt-hood-meadows</code></td></tr>
+<tr data-status="Accepted"><th scope="row"><a href="#logo-hoodoo">Hoodoo</a></th>
+  <td>Accepted</td><td>light</td><td><code>hoodoo</code></td></tr>
+<tr data-status="Accepted"><th scope="row"><a href="#logo-mt-baker">Mt. Baker</a></th>
+  <td>Accepted</td><td>light</td><td><code>mt-baker</code></td></tr>
+<tr data-status="Rejected"><th scope="row">Crystal Mountain</th>
+  <td>Rejected</td><td>challenge</td><td><code>crystal-mountain</code></td></tr>
+<tr data-status="Rejected"><th scope="row">Stevens Pass</th>
+  <td>Rejected</td><td>challenge</td><td><code>stevens-pass</code></td></tr>
+<tr data-status="Rejected"><th scope="row">The Summit at Snoqualmie</th>
+  <td>Rejected</td><td>no-icon</td><td><code>snoqualmie</code></td></tr>
+<tr data-status="Accepted"><th scope="row"><a href="#logo-white-pass">White Pass</a></th>
+  <td>Accepted</td><td>full</td><td><code>white-pass</code></td></tr>
+<tr data-status="Rejected"><th scope="row">Alyeska</th>
+  <td>Rejected</td><td>http-307</td><td><code>alyeska</code></td></tr>
+<tr data-status="Accepted"><th scope="row"><a href="#logo-arctic-valley">Arctic Valley</a></th>
+  <td>Accepted</td><td>dark</td><td><code>arctic-valley</code></td></tr>
+<tr data-status="Accepted"><th scope="row"><a href="#logo-eaglecrest">Eaglecrest</a></th>
+  <td>Accepted</td><td>light</td><td><code>eaglecrest</code></td></tr>
+<tr data-status="Rejected"><th scope="row">Taos Ski Valley</th>
+  <td>Rejected</td><td>no-icon</td><td><code>taos</code></td></tr>
+<tr data-status="Accepted"><th scope="row"><a href="#logo-ski-santa-fe">Ski Santa Fe</a></th>
+  <td>Accepted</td><td>light</td><td><code>ski-santa-fe</code></td></tr>
+<tr data-status="Accepted"><th scope="row"><a href="#logo-angel-fire">Angel Fire</a></th>
+  <td>Accepted</td><td>light</td><td><code>angel-fire</code></td></tr>
+<tr data-status="Accepted"><th scope="row"><a href="#logo-arizona-snowbowl">Arizona Snowbowl</a></th>
+  <td>Accepted</td><td>light</td><td><code>arizona-snowbowl</code></td></tr>
+<tr data-status="Rejected"><th scope="row">Stowe</th>
+  <td>Rejected</td><td>challenge</td><td><code>stowe</code></td></tr>
+<tr data-status="Accepted"><th scope="row"><a href="#logo-jay-peak">Jay Peak</a></th>
+  <td>Accepted</td><td>light</td><td><code>jay-peak</code></td></tr>
+<tr data-status="Accepted"><th scope="row"><a href="#logo-killington">Killington</a></th>
+  <td>Accepted</td><td>dark</td><td><code>killington</code></td></tr>
+<tr data-status="Rejected"><th scope="row">Sugarbush</th>
+  <td>Rejected</td><td>too-small</td><td><code>sugarbush</code></td></tr>
+<tr data-status="Rejected"><th scope="row">Mad River Glen</th>
+  <td>Rejected</td><td>no-icon</td><td><code>mad-river-glen</code></td></tr>
+<tr data-status="Rejected"><th scope="row">Stratton</th>
+  <td>Rejected</td><td>challenge</td><td><code>stratton</code></td></tr>
+<tr data-status="Rejected"><th scope="row">Okemo</th>
+  <td>Rejected</td><td>challenge</td><td><code>okemo</code></td></tr>
+<tr data-status="Rejected"><th scope="row">Smugglers’ Notch</th>
+  <td>Rejected</td><td>no-icon</td><td><code>smugglers-notch</code></td></tr>
+<tr data-status="Rejected"><th scope="row">Mount Snow</th>
+  <td>Rejected</td><td>challenge</td><td><code>mount-snow</code></td></tr>
+<tr data-status="Accepted"><th scope="row"><a href="#logo-bolton-valley">Bolton Valley</a></th>
+  <td>Accepted</td><td>light</td><td><code>bolton-valley</code></td></tr>
+<tr data-status="Rejected"><th scope="row">Loon Mountain</th>
+  <td>Rejected</td><td>no-icon</td><td><code>loon</code></td></tr>
+<tr data-status="Rejected"><th scope="row">Cannon Mountain</th>
+  <td>Rejected</td><td>too-small</td><td><code>cannon</code></td></tr>
+<tr data-status="Rejected"><th scope="row">Wildcat Mountain</th>
+  <td>Rejected</td><td>challenge</td><td><code>wildcat</code></td></tr>
+<tr data-status="Accepted"><th scope="row"><a href="#logo-bretton-woods">Bretton Woods</a></th>
+  <td>Accepted</td><td>light</td><td><code>bretton-woods</code></td></tr>
+<tr data-status="Rejected"><th scope="row">Waterville Valley</th>
+  <td>Rejected</td><td>http-403</td><td><code>waterville-valley</code></td></tr>
+<tr data-status="Rejected"><th scope="row">Sugarloaf</th>
+  <td>Rejected</td><td>no-icon</td><td><code>sugarloaf</code></td></tr>
+<tr data-status="Rejected"><th scope="row">Sunday River</th>
+  <td>Rejected</td><td>no-icon</td><td><code>sunday-river</code></td></tr>
+<tr data-status="Accepted"><th scope="row"><a href="#logo-saddleback">Saddleback</a></th>
+  <td>Accepted</td><td>full</td><td><code>saddleback</code></td></tr>
+<tr data-status="Rejected"><th scope="row">Whiteface</th>
+  <td>Rejected</td><td>http-403</td><td><code>whiteface</code></td></tr>
+<tr data-status="Rejected"><th scope="row">Gore Mountain</th>
+  <td>Rejected</td><td>http-403</td><td><code>gore</code></td></tr>
+<tr data-status="Rejected"><th scope="row">Holiday Valley</th>
+  <td>Rejected</td><td>no-icon</td><td><code>holiday-valley</code></td></tr>
+<tr data-status="Rejected"><th scope="row">Hunter Mountain</th>
+  <td>Rejected</td><td>challenge</td><td><code>hunter-mountain</code></td></tr>
+<tr data-status="Rejected"><th scope="row">Mount Bohemia</th>
+  <td>Rejected</td><td>http-403</td><td><code>mount-bohemia</code></td></tr>
+<tr data-status="Rejected"><th scope="row">Boyne Mountain</th>
+  <td>Rejected</td><td>no-icon</td><td><code>boyne-mountain</code></td></tr>
+<tr data-status="Rejected"><th scope="row">Snowshoe</th>
+  <td>Rejected</td><td>challenge</td><td><code>snowshoe</code></td></tr>
+<tr data-status="Rejected"><th scope="row">Whistler Blackcomb</th>
+  <td>Rejected</td><td>challenge</td><td><code>whistler-blackcomb</code></td></tr>
+<tr data-status="Rejected"><th scope="row">Revelstoke</th>
+  <td>Rejected</td><td>challenge</td><td><code>revelstoke</code></td></tr>
+<tr data-status="Accepted"><th scope="row"><a href="#logo-red-mountain">RED Mountain</a></th>
+  <td>Accepted</td><td>light</td><td><code>red-mountain</code></td></tr>
+<tr data-status="Accepted"><th scope="row"><a href="#logo-whitewater">Whitewater</a></th>
+  <td>Accepted</td><td>light</td><td><code>whitewater</code></td></tr>
+<tr data-status="Rejected"><th scope="row">Big White</th>
+  <td>Rejected</td><td>no-icon</td><td><code>big-white</code></td></tr>
+<tr data-status="Accepted"><th scope="row"><a href="#logo-sun-peaks">Sun Peaks</a></th>
+  <td>Accepted</td><td>light</td><td><code>sun-peaks</code></td></tr>
+<tr data-status="Accepted"><th scope="row"><a href="#logo-silverstar">SilverStar</a></th>
+  <td>Accepted</td><td>dark</td><td><code>silverstar</code></td></tr>
+<tr data-status="Rejected"><th scope="row">Cypress Mountain</th>
+  <td>Rejected</td><td>no-icon</td><td><code>cypress-mountain</code></td></tr>
+<tr data-status="Rejected"><th scope="row">Grouse Mountain</th>
+  <td>Rejected</td><td>no-icon</td><td><code>grouse-mountain</code></td></tr>
+<tr data-status="Rejected"><th scope="row">Apex Mountain</th>
+  <td>Rejected</td><td>not-square</td><td><code>apex-mountain</code></td></tr>
+<tr data-status="Accepted"><th scope="row"><a href="#logo-kicking-horse">Kicking Horse</a></th>
+  <td>Accepted</td><td>light</td><td><code>kicking-horse</code></td></tr>
+<tr data-status="Accepted"><th scope="row"><a href="#logo-fernie">Fernie</a></th>
+  <td>Accepted</td><td>dark</td><td><code>fernie</code></td></tr>
+<tr data-status="Accepted"><th scope="row"><a href="#logo-panorama">Panorama</a></th>
+  <td>Accepted</td><td>dark</td><td><code>panorama</code></td></tr>
+<tr data-status="Rejected"><th scope="row">Kimberley</th>
+  <td>Rejected</td><td>ink-aspect</td><td><code>kimberley</code></td></tr>
+<tr data-status="Rejected"><th scope="row">Banff Sunshine</th>
+  <td>Rejected</td><td>ink-aspect</td><td><code>banff-sunshine</code></td></tr>
+<tr data-status="Accepted"><th scope="row"><a href="#logo-lake-louise">Lake Louise</a></th>
+  <td>Accepted</td><td>light</td><td><code>lake-louise</code></td></tr>
+<tr data-status="Accepted"><th scope="row"><a href="#logo-marmot-basin">Marmot Basin</a></th>
+  <td>Accepted</td><td>light</td><td><code>marmot-basin</code></td></tr>
+<tr data-status="Rejected"><th scope="row">Mt. Norquay</th>
+  <td>Rejected</td><td>no-icon</td><td><code>mt-norquay</code></td></tr>
+<tr data-status="Rejected"><th scope="row">Castle Mountain</th>
+  <td>Rejected</td><td>low-contrast</td><td><code>castle-mountain</code></td></tr>
+<tr data-status="Rejected"><th scope="row">Mont-Tremblant</th>
+  <td>Rejected</td><td>challenge</td><td><code>mont-tremblant</code></td></tr>
+<tr data-status="Accepted"><th scope="row"><a href="#logo-le-massif">Le Massif de Charlevoix</a></th>
+  <td>Accepted</td><td>dark</td><td><code>le-massif</code></td></tr>
+<tr data-status="Rejected"><th scope="row">Mont-Sainte-Anne</th>
+  <td>Rejected</td><td>tiny-ink</td><td><code>mont-sainte-anne</code></td></tr>
+<tr data-status="Accepted"><th scope="row"><a href="#logo-bromont">Bromont</a></th>
+  <td>Accepted</td><td>light</td><td><code>bromont</code></td></tr>
+<tr data-status="Accepted"><th scope="row"><a href="#logo-stoneham">Stoneham</a></th>
+  <td>Accepted</td><td>light</td><td><code>stoneham</code></td></tr>
+<tr data-status="Accepted"><th scope="row"><a href="#logo-chamonix">Chamonix</a></th>
+  <td>Accepted</td><td>light</td><td><code>chamonix</code></td></tr>
+<tr data-status="Accepted"><th scope="row"><a href="#logo-avoriaz">Avoriaz</a></th>
+  <td>Accepted</td><td>light</td><td><code>avoriaz</code></td></tr>
+<tr data-status="Accepted"><th scope="row"><a href="#logo-megeve">Megève</a></th>
+  <td>Accepted</td><td>dark</td><td><code>megeve</code></td></tr>
+<tr data-status="Accepted"><th scope="row"><a href="#logo-les-gets">Les Gets</a></th>
+  <td>Accepted</td><td>dark</td><td><code>les-gets</code></td></tr>
+<tr data-status="Accepted"><th scope="row"><a href="#logo-val-disere">Val d’Isère</a></th>
+  <td>Accepted</td><td>light</td><td><code>val-disere</code></td></tr>
+<tr data-status="Rejected"><th scope="row">Tignes</th>
+  <td>Rejected</td><td>network</td><td><code>tignes</code></td></tr>
+<tr data-status="Accepted"><th scope="row"><a href="#logo-val-thorens">Val Thorens</a></th>
+  <td>Accepted</td><td>light</td><td><code>val-thorens</code></td></tr>
+<tr data-status="Rejected"><th scope="row">Courchevel</th>
+  <td>Rejected</td><td>no-icon</td><td><code>courchevel</code></td></tr>
+<tr data-status="Accepted"><th scope="row"><a href="#logo-meribel">Méribel</a></th>
+  <td>Accepted</td><td>dark</td><td><code>meribel</code></td></tr>
+<tr data-status="Accepted"><th scope="row"><a href="#logo-la-plagne">La Plagne</a></th>
+  <td>Accepted</td><td>light</td><td><code>la-plagne</code></td></tr>
+<tr data-status="Accepted"><th scope="row"><a href="#logo-les-arcs">Les Arcs</a></th>
+  <td>Accepted</td><td>light</td><td><code>les-arcs</code></td></tr>
+<tr data-status="Accepted"><th scope="row"><a href="#logo-la-grave">La Grave</a></th>
+  <td>Accepted</td><td>light</td><td><code>la-grave</code></td></tr>
+<tr data-status="Accepted"><th scope="row"><a href="#logo-serre-chevalier">Serre Chevalier</a></th>
+  <td>Accepted</td><td>dark</td><td><code>serre-chevalier</code></td></tr>
+<tr data-status="Accepted"><th scope="row"><a href="#logo-alpe-dhuez">Alpe d’Huez</a></th>
+  <td>Accepted</td><td>light</td><td><code>alpe-dhuez</code></td></tr>
+<tr data-status="Accepted"><th scope="row"><a href="#logo-les-deux-alpes">Les Deux Alpes</a></th>
+  <td>Accepted</td><td>full</td><td><code>les-deux-alpes</code></td></tr>
+<tr data-status="Accepted"><th scope="row"><a href="#logo-zermatt">Zermatt</a></th>
+  <td>Accepted</td><td>dark</td><td><code>zermatt</code></td></tr>
+<tr data-status="Accepted"><th scope="row"><a href="#logo-verbier">Verbier</a></th>
+  <td>Accepted</td><td>full</td><td><code>verbier</code></td></tr>
+<tr data-status="Accepted"><th scope="row"><a href="#logo-saas-fee">Saas-Fee</a></th>
+  <td>Accepted</td><td>full</td><td><code>saas-fee</code></td></tr>
+<tr data-status="Accepted"><th scope="row"><a href="#logo-crans-montana">Crans-Montana</a></th>
+  <td>Accepted</td><td>full</td><td><code>crans-montana</code></td></tr>
+<tr data-status="Accepted"><th scope="row"><a href="#logo-st-moritz">St. Moritz</a></th>
+  <td>Accepted</td><td>dark</td><td><code>st-moritz</code></td></tr>
+<tr data-status="Accepted"><th scope="row"><a href="#logo-davos">Davos Klosters</a></th>
+  <td>Accepted</td><td>full</td><td><code>davos</code></td></tr>
+<tr data-status="Rejected"><th scope="row">Laax</th>
+  <td>Rejected</td><td>no-icon</td><td><code>laax</code></td></tr>
+<tr data-status="Rejected"><th scope="row">Engelberg-Titlis</th>
+  <td>Rejected</td><td>http-429</td><td><code>engelberg</code></td></tr>
+<tr data-status="Accepted"><th scope="row"><a href="#logo-andermatt">Andermatt</a></th>
+  <td>Accepted</td><td>light</td><td><code>andermatt</code></td></tr>
+<tr data-status="Accepted"><th scope="row"><a href="#logo-grindelwald">Grindelwald-Wengen</a></th>
+  <td>Accepted</td><td>full</td><td><code>grindelwald</code></td></tr>
+<tr data-status="Rejected"><th scope="row">St. Anton am Arlberg</th>
+  <td>Rejected</td><td>no-icon</td><td><code>st-anton</code></td></tr>
+<tr data-status="Accepted"><th scope="row"><a href="#logo-ischgl">Ischgl</a></th>
+  <td>Accepted</td><td>light</td><td><code>ischgl</code></td></tr>
+<tr data-status="Accepted"><th scope="row"><a href="#logo-kitzbuhel">Kitzbühel</a></th>
+  <td>Accepted</td><td>full</td><td><code>kitzbuhel</code></td></tr>
+<tr data-status="Accepted"><th scope="row"><a href="#logo-solden">Sölden</a></th>
+  <td>Accepted</td><td>full</td><td><code>solden</code></td></tr>
+<tr data-status="Rejected"><th scope="row">Mayrhofen</th>
+  <td>Rejected</td><td>network</td><td><code>mayrhofen</code></td></tr>
+<tr data-status="Accepted"><th scope="row"><a href="#logo-hintertux">Hintertux Glacier</a></th>
+  <td>Accepted</td><td>light</td><td><code>hintertux</code></td></tr>
+<tr data-status="Accepted"><th scope="row"><a href="#logo-lech-zurs">Lech Zürs</a></th>
+  <td>Accepted</td><td>light</td><td><code>lech-zurs</code></td></tr>
+<tr data-status="Accepted"><th scope="row"><a href="#logo-saalbach">Saalbach Hinterglemm</a></th>
+  <td>Accepted</td><td>full</td><td><code>saalbach</code></td></tr>
+<tr data-status="Accepted"><th scope="row"><a href="#logo-obertauern">Obertauern</a></th>
+  <td>Accepted</td><td>light</td><td><code>obertauern</code></td></tr>
+<tr data-status="Rejected"><th scope="row">Cortina d’Ampezzo</th>
+  <td>Rejected</td><td>network</td><td><code>cortina-dampezzo</code></td></tr>
+<tr data-status="Rejected"><th scope="row">Courmayeur</th>
+  <td>Rejected</td><td>network</td><td><code>courmayeur</code></td></tr>
+<tr data-status="Rejected"><th scope="row">Breuil-Cervinia</th>
+  <td>Rejected</td><td>no-icon</td><td><code>cervinia</code></td></tr>
+<tr data-status="Rejected"><th scope="row">Livigno</th>
+  <td>Rejected</td><td>no-icon</td><td><code>livigno</code></td></tr>
+<tr data-status="Rejected"><th scope="row">Madonna di Campiglio</th>
+  <td>Rejected</td><td>network</td><td><code>madonna-di-campiglio</code></td></tr>
+<tr data-status="Rejected"><th scope="row">Val Gardena</th>
+  <td>Rejected</td><td>tiny-ink</td><td><code>val-gardena</code></td></tr>
+<tr data-status="Accepted"><th scope="row"><a href="#logo-alta-badia">Alta Badia</a></th>
+  <td>Accepted</td><td>light</td><td><code>alta-badia</code></td></tr>
+<tr data-status="Accepted"><th scope="row"><a href="#logo-hemsedal">Hemsedal</a></th>
+  <td>Accepted</td><td>light · trysil, are</td><td><code>hemsedal</code></td></tr>
+<tr data-status="Rejected"><th scope="row">Narvikfjellet</th>
+  <td>Rejected</td><td>no-icon</td><td><code>narvik</code></td></tr>
+<tr data-status="Rejected"><th scope="row">Hafjell</th>
+  <td>Rejected</td><td>too-small</td><td><code>hafjell</code></td></tr>
+<tr data-status="Rejected"><th scope="row">Kvitfjell</th>
+  <td>Rejected</td><td>too-small</td><td><code>kvitfjell</code></td></tr>
+<tr data-status="Accepted"><th scope="row"><a href="#logo-trysil">Trysil</a></th>
+  <td>Accepted</td><td>light · hemsedal, are</td><td><code>trysil</code></td></tr>
+<tr data-status="Accepted"><th scope="row"><a href="#logo-are">Åre</a></th>
+  <td>Accepted</td><td>light · hemsedal, trysil</td><td><code>are</code></td></tr>
+<tr data-status="Accepted"><th scope="row"><a href="#logo-riksgransen">Riksgränsen</a></th>
+  <td>Accepted</td><td>full</td><td><code>riksgransen</code></td></tr>
+<tr data-status="Rejected"><th scope="row">Niseko United</th>
+  <td>Rejected</td><td>challenge</td><td><code>niseko-united</code></td></tr>
+<tr data-status="Accepted"><th scope="row"><a href="#logo-rusutsu">Rusutsu</a></th>
+  <td>Accepted</td><td>full</td><td><code>rusutsu</code></td></tr>
+<tr data-status="Rejected"><th scope="row">Furano</th>
+  <td>Rejected</td><td>network</td><td><code>furano</code></td></tr>
+<tr data-status="Rejected"><th scope="row">Kiroro</th>
+  <td>Rejected</td><td>no-icon</td><td><code>kiroro</code></td></tr>
+<tr data-status="Accepted"><th scope="row"><a href="#logo-asahidake">Asahidake</a></th>
+  <td>Accepted</td><td>full</td><td><code>asahidake</code></td></tr>
+<tr data-status="Accepted"><th scope="row"><a href="#logo-kamui-ski-links">Kamui Ski Links</a></th>
+  <td>Accepted</td><td>light</td><td><code>kamui-ski-links</code></td></tr>
+<tr data-status="Accepted"><th scope="row"><a href="#logo-hakuba-valley">Hakuba Valley</a></th>
+  <td>Accepted</td><td>dark</td><td><code>hakuba-valley</code></td></tr>
+<tr data-status="Accepted"><th scope="row"><a href="#logo-nozawa-onsen">Nozawa Onsen</a></th>
+  <td>Accepted</td><td>light</td><td><code>nozawa-onsen</code></td></tr>
+<tr data-status="Rejected"><th scope="row">Shiga Kogen</th>
+  <td>Rejected</td><td>no-icon</td><td><code>shiga-kogen</code></td></tr>
+<tr data-status="Rejected"><th scope="row">Madarao Mountain</th>
+  <td>Rejected</td><td>tiny-ink</td><td><code>madarao</code></td></tr>
+<tr data-status="Rejected"><th scope="row">Myoko Kogen (Suginohara)</th>
+  <td>Rejected</td><td>network</td><td><code>myoko-kogen</code></td></tr>
+<tr data-status="Rejected"><th scope="row">Arai Mountain Resort</th>
+  <td>Rejected</td><td>no-icon</td><td><code>arai</code></td></tr>
+<tr data-status="Rejected"><th scope="row">Zao Onsen</th>
+  <td>Rejected</td><td>no-icon</td><td><code>zao-onsen</code></td></tr>
+<tr data-status="Accepted"><th scope="row"><a href="#logo-appi-kogen">Appi Kogen</a></th>
+  <td>Accepted</td><td>light</td><td><code>appi-kogen</code></td></tr>
+<tr data-status="Accepted"><th scope="row"><a href="#logo-treble-cone">Treble Cone</a></th>
+  <td>Accepted</td><td>dark · cardrona</td><td><code>treble-cone</code></td></tr>
+<tr data-status="Rejected"><th scope="row">The Remarkables</th>
+  <td>Rejected</td><td>ink-aspect</td><td><code>the-remarkables</code></td></tr>
+<tr data-status="Accepted"><th scope="row"><a href="#logo-coronet-peak">Coronet Peak</a></th>
+  <td>Accepted</td><td>dark</td><td><code>coronet-peak</code></td></tr>
+<tr data-status="Accepted"><th scope="row"><a href="#logo-cardrona">Cardrona</a></th>
+  <td>Accepted</td><td>dark · treble-cone</td><td><code>cardrona</code></td></tr>
+<tr data-status="Accepted"><th scope="row"><a href="#logo-mt-hutt">Mt. Hutt</a></th>
+  <td>Accepted</td><td>light</td><td><code>mt-hutt</code></td></tr>
+<tr data-status="Accepted"><th scope="row"><a href="#logo-valle-nevado">Valle Nevado</a></th>
+  <td>Accepted</td><td>light</td><td><code>valle-nevado</code></td></tr>
+<tr data-status="Accepted"><th scope="row"><a href="#logo-la-parva">La Parva</a></th>
+  <td>Accepted</td><td>full</td><td><code>la-parva</code></td></tr>
+<tr data-status="Accepted"><th scope="row"><a href="#logo-portillo">Portillo</a></th>
+  <td>Accepted</td><td>dark</td><td><code>portillo</code></td></tr>
+<tr data-status="Rejected"><th scope="row">Corralco</th>
+  <td>Rejected</td><td>http-403</td><td><code>corralco</code></td></tr>
+<tr data-status="Accepted"><th scope="row"><a href="#logo-cerro-catedral">Cerro Catedral</a></th>
+  <td>Accepted</td><td>dark</td><td><code>cerro-catedral</code></td></tr>
+<tr data-status="Rejected"><th scope="row">Las Leñas</th>
+  <td>Rejected</td><td>too-small</td><td><code>las-lenas</code></td></tr>
+<tr data-status="Accepted"><th scope="row"><a href="#logo-chapelco">Chapelco</a></th>
+  <td>Accepted</td><td>light</td><td><code>chapelco</code></td></tr></tbody></table></div>
+<script>
+const form = document.querySelector('form');
+form.addEventListener('input', () => {
+  const query = form.querySelector('input').value.trim().toLowerCase();
+  const status = form.querySelector('select').value;
+  let count = 0;
+  for (const row of document.querySelectorAll('#results tr')) {
+    row.hidden = (status && row.dataset.status !== status) || !row.textContent.toLowerCase().includes(query);
+    if (!row.hidden) count++;
+  }
+  form.querySelector('output').value = count + (count === 1 ? ' resort' : ' resorts');
+});
+</script></body></html>

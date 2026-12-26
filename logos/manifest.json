@@ -1,0 +1,631 @@
+{
+  "version": 1,
+  "generatedAt": 1798300523,
+  "size": 192,
+  "logos": {
+    "alta": {
+      "ext": "png",
+      "backing": "dark",
+      "pad": false,
+      "v": "b60e053f"
+    },
+    "snowbird": {
+      "ext": "png",
+      "backing": "dark",
+      "pad": true,
+      "v": "a345596b"
+    },
+    "solitude": {
+      "ext": "png",
+      "backing": "dark",
+      "pad": true,
+      "v": "fc2bfdae"
+    },
+    "deer-valley": {
+      "ext": "png",
+      "backing": "light",
+      "pad": true,
+      "v": "1b9b8546"
+    },
+    "sundance": {
+      "ext": "png",
+      "backing": "light",
+      "pad": true,
+      "v": "3602c180"
+    },
+    "brian-head": {
+      "ext": "png",
+      "backing": "full",
+      "pad": false,
+      "v": "c29a26a0"
+    },
+    "aspen-snowmass": {
+      "ext": "png",
+      "backing": "full",
+      "pad": false,
+      "v": "78c00acd"
+    },
+    "aspen-highlands": {
+      "ext": "png",
+      "backing": "full",
+      "pad": false,
+      "v": "78c00acd"
+    },
+    "aspen-mountain": {
+      "ext": "png",
+      "backing": "full",
+      "pad": false,
+      "v": "78c00acd"
+    },
+    "buttermilk": {
+      "ext": "png",
+      "backing": "full",
+      "pad": false,
+      "v": "78c00acd"
+    },
+    "copper-mountain": {
+      "ext": "png",
+      "backing": "dark",
+      "pad": true,
+      "v": "0dc42be7"
+    },
+    "loveland": {
+      "ext": "png",
+      "backing": "light",
+      "pad": true,
+      "v": "c8f27348"
+    },
+    "silverton": {
+      "ext": "png",
+      "backing": "light",
+      "pad": true,
+      "v": "1810efc2"
+    },
+    "wolf-creek": {
+      "ext": "png",
+      "backing": "dark",
+      "pad": true,
+      "v": "d4f8ee8f"
+    },
+    "eldora": {
+      "ext": "png",
+      "backing": "dark",
+      "pad": true,
+      "v": "364e2381"
+    },
+    "purgatory": {
+      "ext": "png",
+      "backing": "light",
+      "pad": false,
+      "v": "e5773828"
+    },
+    "monarch": {
+      "ext": "png",
+      "backing": "light",
+      "pad": true,
+      "v": "ee098158"
+    },
+    "jackson-hole": {
+      "ext": "png",
+      "backing": "full",
+      "pad": false,
+      "v": "949c2ede"
+    },
+    "grand-targhee": {
+      "ext": "png",
+      "backing": "light",
+      "pad": true,
+      "v": "6b49f7cc"
+    },
+    "red-lodge": {
+      "ext": "png",
+      "backing": "light",
+      "pad": true,
+      "v": "52150291"
+    },
+    "lost-trail": {
+      "ext": "png",
+      "backing": "dark",
+      "pad": true,
+      "v": "01b6bf5a"
+    },
+    "brundage": {
+      "ext": "png",
+      "backing": "light",
+      "pad": true,
+      "v": "acc8b8fa"
+    },
+    "schweitzer": {
+      "ext": "png",
+      "backing": "dark",
+      "pad": true,
+      "v": "b05df780"
+    },
+    "silver-mountain": {
+      "ext": "png",
+      "backing": "light",
+      "pad": true,
+      "v": "cc61c4ab"
+    },
+    "palisades-tahoe": {
+      "ext": "png",
+      "backing": "dark",
+      "pad": true,
+      "v": "fd71eeb5"
+    },
+    "mammoth-mountain": {
+      "ext": "png",
+      "backing": "light",
+      "pad": true,
+      "v": "cee45671"
+    },
+    "sierra-at-tahoe": {
+      "ext": "png",
+      "backing": "light",
+      "pad": true,
+      "v": "4f86d9d4"
+    },
+    "june-mountain": {
+      "ext": "png",
+      "backing": "dark",
+      "pad": true,
+      "v": "5dad48db"
+    },
+    "bear-valley": {
+      "ext": "png",
+      "backing": "light",
+      "pad": true,
+      "v": "96eb748b"
+    },
+    "timberline": {
+      "ext": "png",
+      "backing": "full",
+      "pad": false,
+      "v": "44530cb2"
+    },
+    "mt-hood-meadows": {
+      "ext": "png",
+      "backing": "dark",
+      "pad": true,
+      "v": "0c3509c1"
+    },
+    "hoodoo": {
+      "ext": "png",
+      "backing": "light",
+      "pad": true,
+      "v": "a1487762"
+    },
+    "mt-baker": {
+      "ext": "png",
+      "backing": "light",
+      "pad": true,
+      "v": "0831979d"
+    },
+    "white-pass": {
+      "ext": "png",
+      "backing": "full",
+      "pad": false,
+      "v": "1dbaa9a6"
+    },
+    "arctic-valley": {
+      "ext": "png",
+      "backing": "dark",
+      "pad": true,
+      "v": "31291c9a"
+    },
+    "eaglecrest": {
+      "ext": "png",
+      "backing": "light",
+      "pad": true,
+      "v": "5d8021a0"
+    },
+    "ski-santa-fe": {
+      "ext": "png",
+      "backing": "light",
+      "pad": true,
+      "v": "30f37759"
+    },
+    "angel-fire": {
+      "ext": "png",
+      "backing": "light",
+      "pad": true,
+      "v": "e7aba27b"
+    },
+    "arizona-snowbowl": {
+      "ext": "png",
+      "backing": "light",
+      "pad": true,
+      "v": "221fbdd2"
+    },
+    "jay-peak": {
+      "ext": "png",
+      "backing": "light",
+      "pad": true,
+      "v": "85a7e851"
+    },
+    "killington": {
+      "ext": "png",
+      "backing": "dark",
+      "pad": false,
+      "v": "af6aadbd"
+    },
+    "bolton-valley": {
+      "ext": "png",
+      "backing": "light",
+      "pad": true,
+      "v": "7b0a4c87"
+    },
+    "bretton-woods": {
+      "ext": "png",
+      "backing": "light",
+      "pad": true,
+      "v": "f38d0c13"
+    },
+    "saddleback": {
+      "ext": "png",
+      "backing": "full",
+      "pad": false,
+      "v": "94b70c20"
+    },
+    "red-mountain": {
+      "ext": "png",
+      "backing": "light",
+      "pad": true,
+      "v": "93294873"
+    },
+    "whitewater": {
+      "ext": "png",
+      "backing": "light",
+      "pad": false,
+      "v": "7ba665bb"
+    },
+    "sun-peaks": {
+      "ext": "png",
+      "backing": "light",
+      "pad": true,
+      "v": "7f64deeb"
+    },
+    "silverstar": {
+      "ext": "png",
+      "backing": "dark",
+      "pad": true,
+      "v": "a7a9b221"
+    },
+    "kicking-horse": {
+      "ext": "png",
+      "backing": "light",
+      "pad": true,
+      "v": "a1ee03be"
+    },
+    "fernie": {
+      "ext": "png",
+      "backing": "dark",
+      "pad": true,
+      "v": "77b25067"
+    },
+    "panorama": {
+      "ext": "png",
+      "backing": "dark",
+      "pad": false,
+      "v": "adcaec6b"
+    },
+    "lake-louise": {
+      "ext": "png",
+      "backing": "light",
+      "pad": true,
+      "v": "dec57370"
+    },
+    "marmot-basin": {
+      "ext": "png",
+      "backing": "light",
+      "pad": true,
+      "v": "990d7b2c"
+    },
+    "le-massif": {
+      "ext": "png",
+      "backing": "dark",
+      "pad": true,
+      "v": "e4642836"
+    },
+    "bromont": {
+      "ext": "png",
+      "backing": "light",
+      "pad": false,
+      "v": "18acafb4"
+    },
+    "stoneham": {
+      "ext": "png",
+      "backing": "light",
+      "pad": false,
+      "v": "d1a2efb9"
+    },
+    "chamonix": {
+      "ext": "png",
+      "backing": "light",
+      "pad": true,
+      "v": "cf9da2a4"
+    },
+    "avoriaz": {
+      "ext": "png",
+      "backing": "light",
+      "pad": false,
+      "v": "6be05771"
+    },
+    "megeve": {
+      "ext": "png",
+      "backing": "dark",
+      "pad": true,
+      "v": "c529f2e4"
+    },
+    "les-gets": {
+      "ext": "png",
+      "backing": "dark",
+      "pad": true,
+      "v": "e8ffed6c"
+    },
+    "val-disere": {
+      "ext": "png",
+      "backing": "light",
+      "pad": true,
+      "v": "e0572517"
+    },
+    "val-thorens": {
+      "ext": "png",
+      "backing": "light",
+      "pad": true,
+      "v": "0867eb8d"
+    },
+    "meribel": {
+      "ext": "png",
+      "backing": "dark",
+      "pad": true,
+      "v": "9d6b09ad"
+    },
+    "la-plagne": {
+      "ext": "png",
+      "backing": "light",
+      "pad": true,
+      "v": "4219783a"
+    },
+    "les-arcs": {
+      "ext": "png",
+      "backing": "light",
+      "pad": false,
+      "v": "0c7e832c"
+    },
+    "la-grave": {
+      "ext": "png",
+      "backing": "light",
+      "pad": true,
+      "v": "f62f70b8"
+    },
+    "serre-chevalier": {
+      "ext": "png",
+      "backing": "dark",
+      "pad": true,
+      "v": "3b5b7033"
+    },
+    "alpe-dhuez": {
+      "ext": "png",
+      "backing": "light",
+      "pad": true,
+      "v": "8ab8c4bb"
+    },
+    "les-deux-alpes": {
+      "ext": "png",
+      "backing": "full",
+      "pad": false,
+      "v": "38bf5689"
+    },
+    "zermatt": {
+      "ext": "png",
+      "backing": "dark",
+      "pad": false,
+      "v": "7f92808b"
+    },
+    "verbier": {
+      "ext": "png",
+      "backing": "full",
+      "pad": false,
+      "v": "f20f1813"
+    },
+    "saas-fee": {
+      "ext": "png",
+      "backing": "full",
+      "pad": false,
+      "v": "91eee76f"
+    },
+    "crans-montana": {
+      "ext": "png",
+      "backing": "full",
+      "pad": false,
+      "v": "9059d804"
+    },
+    "st-moritz": {
+      "ext": "png",
+      "backing": "dark",
+      "pad": true,
+      "v": "e07a909f"
+    },
+    "davos": {
+      "ext": "png",
+      "backing": "full",
+      "pad": false,
+      "v": "65dd9dce"
+    },
+    "andermatt": {
+      "ext": "png",
+      "backing": "light",
+      "pad": false,
+      "v": "9293d7b2"
+    },
+    "grindelwald": {
+      "ext": "png",
+      "backing": "full",
+      "pad": false,
+      "v": "94319014"
+    },
+    "ischgl": {
+      "ext": "png",
+      "backing": "light",
+      "pad": true,
+      "v": "b37abead"
+    },
+    "kitzbuhel": {
+      "ext": "png",
+      "backing": "full",
+      "pad": false,
+      "v": "f19f41f1"
+    },
+    "solden": {
+      "ext": "png",
+      "backing": "full",
+      "pad": false,
+      "v": "43e089fc"
+    },
+    "hintertux": {
+      "ext": "png",
+      "backing": "light",
+      "pad": false,
+      "v": "e98d0360"
+    },
+    "lech-zurs": {
+      "ext": "png",
+      "backing": "light",
+      "pad": false,
+      "v": "c6e697f9"
+    },
+    "saalbach": {
+      "ext": "png",
+      "backing": "full",
+      "pad": false,
+      "v": "bbbe6dc2"
+    },
+    "obertauern": {
+      "ext": "png",
+      "backing": "light",
+      "pad": true,
+      "v": "c26b1c69"
+    },
+    "alta-badia": {
+      "ext": "png",
+      "backing": "light",
+      "pad": true,
+      "v": "b701d567"
+    },
+    "hemsedal": {
+      "ext": "png",
+      "backing": "light",
+      "pad": false,
+      "v": "1359b3d8"
+    },
+    "trysil": {
+      "ext": "png",
+      "backing": "light",
+      "pad": false,
+      "v": "1359b3d8"
+    },
+    "are": {
+      "ext": "png",
+      "backing": "light",
+      "pad": false,
+      "v": "1359b3d8"
+    },
+    "riksgransen": {
+      "ext": "png",
+      "backing": "full",
+      "pad": false,
+      "v": "fcbd26a3"
+    },
+    "rusutsu": {
+      "ext": "png",
+      "backing": "full",
+      "pad": false,
+      "v": "2a0b3e02"
+    },
+    "asahidake": {
+      "ext": "png",
+      "backing": "full",
+      "pad": false,
+      "v": "22e8f19c"
+    },
+    "kamui-ski-links": {
+      "ext": "png",
+      "backing": "light",
+      "pad": true,
+      "v": "619c600f"
+    },
+    "hakuba-valley": {
+      "ext": "png",
+      "backing": "dark",
+      "pad": true,
+      "v": "2cc57ea7"
+    },
+    "nozawa-onsen": {
+      "ext": "png",
+      "backing": "light",
+      "pad": true,
+      "v": "7d022f94"
+    },
+    "appi-kogen": {
+      "ext": "png",
+      "backing": "light",
+      "pad": false,
+      "v": "a53b863d"
+    },
+    "treble-cone": {
+      "ext": "png",
+      "backing": "dark",
+      "pad": true,
+      "v": "36022509"
+    },
+    "coronet-peak": {
+      "ext": "png",
+      "backing": "dark",
+      "pad": true,
+      "v": "71536025"
+    },
+    "cardrona": {
+      "ext": "png",
+      "backing": "dark",
+      "pad": true,
+      "v": "36022509"
+    },
+    "mt-hutt": {
+      "ext": "png",
+      "backing": "light",
+      "pad": true,
+      "v": "7d2ca60d"
+    },
+    "valle-nevado": {
+      "ext": "png",
+      "backing": "light",
+      "pad": true,
+      "v": "3511820b"
+    },
+    "la-parva": {
+      "ext": "png",
+      "backing": "full",
+      "pad": false,
+      "v": "5efaf2ad"
+    },
+    "portillo": {
+      "ext": "png",
+      "backing": "dark",
+      "pad": true,
+      "v": "54786934"
+    },
+    "cerro-catedral": {
+      "ext": "png",
+      "backing": "dark",
+      "pad": true,
+      "v": "130c6ec6"
+    },
+    "chapelco": {
+      "ext": "png",
+      "backing": "light",
+      "pad": true,
+      "v": "e31c431c"
+    }
+  }
+}

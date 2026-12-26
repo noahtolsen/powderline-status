@@ -34,6 +34,7 @@ jobs:
         run: |
           npx tsx collector/run.ts --prev-url https://noahtolsen.github.io/powderline-status/status.json --out public/status.json --report public/health.json
           cp collector/deploy/index.html public/index.html
+          cp -r logos public/logos
       - name: Validate snapshot
         run: |
           node <<'NODE'
