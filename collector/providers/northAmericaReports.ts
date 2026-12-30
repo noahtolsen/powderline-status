@@ -2,7 +2,7 @@ import { HttpError } from '../http';
 import type { CollectorContext } from '../types';
 import {
   type Feed, type Reading, eastern, errorText, fetchJson, fetchText, inches, inventory, localTime,
-  mountain, numeric, page, pair, ratio, single, staticMarkup, sumPairs, visible,
+  mountain, numeric, page, pair, ratio, single, snowTotals, staticMarkup, sumPairs, visible,
 } from './regionalFeeds';
 
 const pacific = 'America/Los_Angeles';
@@ -22,11 +22,14 @@ function openBefore(text: string): Reading {
 function skiNY(name: string, html: string): Reading {
   const text = visible(html);
   const section = text.split(name + ' Information')[1];
-  const today = section?.match(/Current Conditions .*?Other Conditions (.+?) Tubing /)?.[1];
+  const conditions = section?.match(/Current Conditions (.*?)Other Conditions (.+?) Tubing /);
   const stats = section?.split('Contact Information ')[1];
-  if (!today || !stats) throw new Error('Missing SKI NY report');
+  if (!conditions || !stats) throw new Error('Missing SKI NY report');
+  const today = conditions[2]!;
   return {
     sourceLabel: 'SKI NY',
+    ...snowTotals(conditions[1]!, 'in',
+      /\bNew Snow Last 24 Hours (\d+(?:\.\d+)?)\s*"/i, /\bNew Snow Last 48 Hours (\d+(?:\.\d+)?)\s*"/i),
     runs: pair(today.match(/\bTrails Open (\d+)\b/)?.[1], stats.match(/\bTotal Trails: (\d+)\b/)?.[1]),
     lifts: pair(today.match(/\bLifts Open: Day (\d+)\b/)?.[1], stats.match(/\bTotal Lifts: (\d+)\b/)?.[1]),
     baseDepthCm: inches(today.match(/\bBase Depth (\d+)\s*"/)?.[1]),
@@ -42,7 +45,10 @@ function holidayValley(html: string): Reading {
     const matches = [...text.matchAll(new RegExp('\\b' + group + ' (\\d+) of (\\d+) OPEN TRAILS\\b', 'gi'))];
     return matches.length === 1 ? pair(matches[0]![1], matches[0]![2]) : pair();
   });
-  return { runs: sumPairs(runs), lifts: ratio(text, 'Lifts ', ' OPEN LIFTS') };
+  return {
+    runs: sumPairs(runs), lifts: ratio(text, 'Lifts ', ' OPEN LIFTS'),
+    ...snowTotals(text, 'in', /\bPast 24\s*HRS (\d+(?:\.\d+)?)\s*"/i, /\bPast 48\s*HRS (\d+(?:\.\d+)?)\s*"/i),
+  };
 }
 
 function bromont(html: string): Reading {
@@ -54,9 +60,12 @@ function bromont(html: string): Reading {
     const daily = panels[0]!.split(/class="ico-jour"/i)[1]?.split('</div>')[0];
     return ratio(visible(daily ?? ''), '');
   }
-  const date = visible(html).match(/Mise à jour le (\d\d)-(\d\d)-(\d{4}) (\d\d:\d\d:\d\d)/i);
+  const text = visible(html);
+  const date = text.match(/Mise à jour le (\d\d)-(\d\d)-(\d{4}) (\d\d:\d\d:\d\d)/i);
+  const snow = text.match(/Accumulations ([\d.]+) cm [\d.]+ po Dernier 24 h ([\d.]+) [\d.]+ 48 h/i);
   return {
     runs: day('Pistes'), lifts: day('Remontées'),
+    snow24hCm: numeric(snow?.[1]), snow48hCm: numeric(snow?.[2]),
     ...localTime(date ? `${date[3]}-${date[2]}-${date[1]} ${date[4]}` : undefined, eastern),
   };
 }
@@ -96,6 +105,7 @@ function eaglecrest(html: string, now: number): Reading {
 }
 
 function timberline(html: string, now: number): Reading {
+  const text = visible(html);
   const lifts = tableRows(html, 'lifts status type operating hours').filter(row => row[2] !== 'Snowcat');
   for (const row of lifts) {
     if (row[1] === 'Scheduled to Operate' || row[1] === 'Weather Permitting') row[1] = 'scheduled';
@@ -103,7 +113,8 @@ function timberline(html: string, now: number): Reading {
   }
   return {
     lifts: tableInventory(lifts),
-    ...localTime(visible(html).match(/Last Updated: (\w+ \d+, \d+:\d\d\s*[ap]m)/i)?.[1], pacific, now),
+    ...snowTotals(text, 'in', /(?:^|\s)(\d+(?:\.\d+)?)\s*" 24 Hours\b/i),
+    ...localTime(text.match(/Last Updated: (\w+ \d+, \d+:\d\d\s*[ap]m)/i)?.[1], pacific, now),
   };
 }
 
@@ -203,8 +214,10 @@ function whitefish(html: string): Reading {
   const groups = staticMarkup(html).split(/<div class="wmr-lift-section">/i).slice(1)
     .filter(block => !/<span>\s*Terrain Parks\s*<\/span>/i.test(block.slice(0, 300)));
   const runs = groups.flatMap(group => group.split(/<div class="wmr-run-row">/i).slice(1));
-  const label = visible(html).match(/(\w+\.? \d+, \d{4}): (\d+:\d\d) ([ap])\.m\. update/i);
+  const text = visible(html);
+  const label = text.match(/(\w+\.? \d+, \d{4}): (\d+:\d\d) ([ap])\.m\. update/i);
   return {
+    ...snowTotals(text, 'in', /\bPast 24 Hours (\d+(?:\.\d+)?)\s*"/i, /\bPast 48 Hours (\d+(?:\.\d+)?)\s*"/i),
     lifts: distinct(groups.map(group => group.match(/data-wmr-lift-id="([^"]+)"/)?.[1]))
       ? inventory(groups.map(group => group.match(/<img\b[^>]*\bwmr-lift-status-img"[^>]*alt="([^"]*)"/i)?.[1])) : pair(),
     runs: distinct(runs.map(row => row.match(/class="wmr-run-name">([^<]+)/)?.[1]))
@@ -221,6 +234,7 @@ function silverMountain(html: string, now: number): Reading {
     runs: distinct(rows.map(row => row.match(/status-list__row-name">([^<]+)/)?.[1]))
       ? inventory(rows.map(row => row.match(/\bdata-status="([^"]+)"/)?.[1])) : pair(),
     lifts: ratio(text, 'Lifts Open: '),
+    ...snowTotals(text, 'in', /\b24hr: (\d+(?:\.\d+)?) in\./i, /\b48hr: (\d+(?:\.\d+)?) in\./i),
     ...localTime(text.match(/Last updated (\w+ \d+, \d+:\d\d [ap]m)/i)?.[1], pacific, now),
   };
 }
@@ -310,6 +324,8 @@ export const mountainReports: Feed[] = [
     // Lifts" in the report itself is another rendering of today's open count.
     return {
       lifts: pair(text.match(/Terrain report \d+\s*% Open (\d+) lifts open/i)?.[1], 11),
+      ...snowTotals(text, 'in', /(?:^|\s)(\d+(?:\.\d+)?)\s*" 24 HOURS\b/i,
+        /(?:^|\s)(\d+(?:\.\d+)?)\s*" 48 HOURS\b/i),
       ...localTime(text.match(/Snow Conditions Updated: (\w+ \d+, \d{4} - \d+:\d\d)/i)?.[1], mountain),
     };
   }),
@@ -318,6 +334,8 @@ export const mountainReports: Feed[] = [
     const text = visible(html);
     return {
       ...openBefore(text), ...localTime(text.match(/Snow Report for (\w+ \d+, \d{4} \d+:\d\d [ap]m)/i)?.[1], mountain),
+      ...snowTotals(text, 'in', /\bNew Snow, 24 hours (\d+(?:\.\d+)?)\s*"/i,
+        /\bNew Snow, 48 hours (\d+(?:\.\d+)?)\s*"/i),
     };
   }),
   page('silver-mountain', 'https://silvermt.com/snow-report/trail-status/', silverMountain),
@@ -335,7 +353,10 @@ export const mountainReports: Feed[] = [
   page('sugar-bowl', 'https://www.sugarbowl.com/conditions', html => {
     const text = visible(html);
     const date = text.match(/Last Updated: (\d+\/\d+\/\d{4} \d+:\d\d [ap]m)/i)?.[1];
-    return { ...openAfter(text), ...localTime(date, pacific) };
+    return {
+      ...openAfter(text), ...localTime(date, pacific),
+      ...snowTotals(text, 'in', /(?:^|\s)(\d+(?:\.\d+)?)\s*" 24 Hr Snowfall\b/i),
+    };
   }),
   page('sierra-at-tahoe', 'https://sierraattahoe.com/lifts-trails-grooming/', html => openBefore(visible(html))),
   page('timberline', 'https://timberlinelodge.com/conditions/', timberline),
@@ -351,7 +372,10 @@ export const mountainReports: Feed[] = [
   page('eaglecrest', 'https://skieaglecrest.com/conditions/', eaglecrest),
   page('angel-fire', 'https://www.angelfireresort.com/trail-and-lift-status/', html => {
     const text = visible(html);
-    return { ...openAfter(text), baseDepthCm: inches(text.match(/Base Depth (\d+)\s*"/i)?.[1]) };
+    return {
+      ...openAfter(text), baseDepthCm: inches(text.match(/Base Depth (\d+)\s*"/i)?.[1]),
+      ...snowTotals(text, 'in', /\b24 Hours (\d+(?:\.\d+)?)\s*" 48 Hours/i, /\b48 Hours (\d+(?:\.\d+)?)\s*"/i),
+    };
   }),
   page('whiteface', 'https://www.iskiny.com/mountains/whiteface-mt/', html => skiNY('Whiteface Mt.', html)),
   page('gore', 'https://www.iskiny.com/mountains/gore-mt/', html => skiNY('Gore Mt.', html)),
@@ -360,14 +384,22 @@ export const mountainReports: Feed[] = [
   single('silverstar', silverStar),
   page('castle-mountain', 'https://www.skicastle.ca/snowreport/', html => {
     const text = visible(html);
+    // The header puts its measurement before the label, the station table puts it after.
+    const station = text.split(/Snow Fall \(cm\) Mid Mountain/i)[1] ?? '';
     return {
       ...openAfter(text), baseDepthCm: numeric(text.match(/(\d+) cm Snow Base/i)?.[1]),
+      snow24hCm: numeric(station.match(/Fresh Snow \(24 hrs\) (\d+(?:\.\d+)?)\b/i)?.[1]
+        ?? text.match(/(?:^|\s)(\d+(?:\.\d+)?) cm Fresh Snow \(24 hrs\)/i)?.[1]),
+      snow48hCm: numeric(station.match(/Fresh Snow \(48 hrs\) (\d+(?:\.\d+)?)\b/i)?.[1]),
       ...localTime(text.match(/Last updated: (\d{4}-\d\d-\d\d - \d\d:\d\d MT)/i)?.[1], mountain),
     };
   }),
   page('le-massif', 'https://www.lemassif.com/fr/montagne/hiver/remontees-pistes-et-damage', html => {
     const text = visible(html);
-    return { runs: ratio(text, 'Pistes ouvertes '), lifts: ratio(text, 'Remontées ouvertes ') };
+    return {
+      runs: ratio(text, 'Pistes ouvertes '), lifts: ratio(text, 'Remontées ouvertes '),
+      ...snowTotals(text, 'cm', /\b24 Heures (\d+(?:\.\d+)?) cm/i, /\b48 Heures (\d+(?:\.\d+)?) cm/i),
+    };
   }),
   page('bromont', 'https://www.bromontmontagne.com/conditions-detaillees/', bromont),
 ];

@@ -1,6 +1,6 @@
 import type { ResortOperatingState } from '../../src/types/sources';
 import type { CollectorContext, ProviderResult, StatusProvider } from '../types';
-import { normalizePair, sanitizeStatus } from '../validate';
+import { isStale, normalizePair, normalizeSnowfallCm, sanitizeStatus } from '../validate';
 
 type Json = Record<string, unknown>;
 type Pair = ReturnType<typeof normalizePair>;
@@ -8,6 +8,8 @@ interface Reading {
   runs?: Pair;
   lifts?: Pair;
   baseDepthCm?: number | null;
+  snow24hCm?: number | null;
+  snow48hCm?: number | null;
   observedAt?: number | null;
   sourceLabel?: string;
   operatingState?: ResortOperatingState;
@@ -82,6 +84,7 @@ function provider<T>(
             const record = sanitizeStatus({
               resortId: id, source: metadata.id, sourceLabel: report.sourceLabel ?? metadata.label,
               fetchedAt: ctx.now, observedAt: report.observedAt, baseDepthCm: report.baseDepthCm,
+              snow24hCm: report.snow24hCm, snow48hCm: report.snow48hCm,
               runsOpen: report.runs?.open, runsTotal: report.runs?.total,
               liftsOpen: report.lifts?.open, liftsTotal: report.lifts?.total,
               operatingState: report.operatingState, openingDateLabel: report.openingDateLabel,
@@ -116,12 +119,20 @@ export const openDataHubProvider = provider(
     const result = await json(ctx, 'https://tourism.opendatahub.com/v1/Weather/SnowReport?skiareaid=' + rid);
     const report = Array.isArray(result) ? rows(result).find(r => r.RID === rid) : object(result);
     if (!report || (report.RID != null && report.RID !== rid)) throw new Error('Unexpected ski area');
-    const valley = rows(report.Measuringpoints).find(p => p.Shortname === 'Valley station');
+    const points = rows(report.Measuringpoints);
+    const valley = points.find(p => p.Shortname === 'Valley station');
+    const summit = points.find(p => p.Shortname === 'Mountain station');
+    // newSnowHeight persists for days after the last snowfall, even with fresh lift counts.
+    const station = [summit, valley].find(point => {
+      const date = instant(point?.LastSnowDate, ctx.now);
+      return date != null && ctx.now - date <= 86_400_000 && normalizeSnowfallCm(depth(point?.newSnowHeight), 24) != null;
+    });
     return {
       sourceLabel: id === 'val-gardena' ? 'South Tyrol Open Data Hub · Val Gardena – Alpe di Siusi' : undefined,
       runs: pair(report.openskislopes, report.totalskislopes),
       lifts: pair(report.openskilift, report.totalskilift),
       baseDepthCm: depth(valley?.SnowHeight),
+      snow24hCm: depth(station?.newSnowHeight),
       // The station timestamp dates a depth reading, not the slope and lift report.
       observedAt: instant(report.LastUpdate, ctx.now),
     };
@@ -180,7 +191,7 @@ export const liftRadarProvider = provider(
     if (!Array.isArray(resorts)) throw new Error('Missing resort index');
     // no_report includes a synthetic lifts.open = 0. It is not a measured closure.
     const index = new Map(rows(resorts).filter(r => r.status !== 'no_report').map(r => [r.id, r]));
-    return ([area, scope]) => {
+    return ([area, scope], id) => {
       const keys = typeof area === 'string' ? [area] : Object.keys(area);
       const reports = keys.map(key => index.get(key)).filter(report => report != null);
       if (!reports.length) return null;
@@ -191,6 +202,9 @@ export const liftRadarProvider = provider(
       const times = reports.map(r => instant(r.checked_at, ctx.now));
       const open = reports.some(r => r.status === 'open');
       const closed = reports.every(r => r.status === 'closed');
+      // South Tyrol's index copies the last storm amount without its date. Only
+      // the direct feed above has that date. Never add snowfall across mountains.
+      const fresh = reports.map(r => depth(object(r.snow).fresh_cm));
       return {
         sourceLabel: scope ? 'LiftRadar · ' + scope + ' (CC BY 4.0)' : undefined,
         operatingState: open ? 'open' : closed ? 'closed_temp' : undefined,
@@ -198,11 +212,26 @@ export const liftRadarProvider = provider(
         lifts: radarPair(reports, 'lifts'),
         // A regional total is only as fresh as its oldest report and has no single valley station.
         baseDepthCm: reports.length === 1 ? depth(object(reports[0]!.snow).valley_cm) : null,
+        snow24hCm: !Object.hasOwn(tyrolAreas, id) && fresh.every(cm => cm === fresh[0]) ? fresh[0] : null,
         observedAt: times.every(t => t != null) ? Math.min(...times) : null,
       };
     };
   },
 );
+
+function fnuggSnow(current: Json, combined: Json, now: number) {
+  for (const station of [current.top, combined.top, current.bottom, combined.bottom].map(object)) {
+    const snow = object(station.snow);
+    if (snow.unit != null && snow.unit !== 'cm') continue;
+    // A station can still be reporting last season's snow under today's lift timestamp.
+    const timestamp = snow.last_updated ?? station.last_updated;
+    const updated = instant(timestamp, now);
+    if (timestamp != null && (updated == null || isStale(updated, now, now))) continue;
+    const amount = normalizeSnowfallCm(depth(snow.today), 24);
+    if (amount != null) return amount;
+  }
+  return null;
+}
 
 export const fnuggProvider = provider(
   { id: 'fnugg', label: 'Fnugg', priority: 82 },
@@ -230,6 +259,7 @@ export const fnuggProvider = provider(
         lifts: pair(lifts.open, lifts.count),
         observedAt: instant(report.last_updated, ctx.now),
         baseDepthCm: snow.unit == null || snow.unit === 'cm' ? depth(snow.depth_slope) : null,
+        snow24hCm: fnuggSnow(current, combined, ctx.now),
       };
     };
   },
@@ -399,6 +429,8 @@ const asahidake = page('https://asahidake.hokkaido.jp/en/', html => {
 const madarao = page('https://www.madarao.jp/ski', (_, text, now) => ({
   lifts: captured(text, /リフト運行\s+(\d+)\s*\/\s*(\d+)(?=\s|$)/),
   baseDepthCm: depth(text.match(/積雪\s+(\d+)\s*cm/)?.[1]),
+  snow24hCm: depth(text.match(/降雪\s*24(?:H|時間)\s*(\d+(?:\.\d+)?)\s*cm/i)?.[1]),
+  snow48hCm: depth(text.match(/降雪\s*48(?:H|時間)\s*(\d+(?:\.\d+)?)\s*cm/i)?.[1]),
   observedAt: shortDate(now, text.match(/(\d\d?)\/(\d\d?)\s+(\d\d?:\d\d)\s*観測/)),
 }));
 
@@ -509,6 +541,7 @@ export const yukiyamaProvider = provider(
     let baseDepthCm: number | null = null;
     try {
       const weather = object(await json(ctx, yukiyama + 'latest-weather/backward?lang=en&skiareaId=393'));
+      // snow_accumulation_difference is a depth change with no snowfall window.
       baseDepthCm = depth(rows(weather.results).find(r => r.name === 'BASE')?.snow_accumulation);
     } catch (error) {
       errors.push('niseko-united weather: ' + String(error));

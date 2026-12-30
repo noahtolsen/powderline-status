@@ -71,6 +71,9 @@ export interface ResortStatus {
   liftsTotal: number | null;
   liftsOpenPct: number | null; // 0–100 integer only for 0 <= open <= total and total > 0
   baseDepthCm: number | null;
+  /** Reported new snow. Zero is a measurement, absent/null means unavailable. */
+  snow24hCm?: number | null;
+  snow48hCm?: number | null;
   lastUpdatedLabel: string | null;
   openingDateLabel?: string | null;
 }

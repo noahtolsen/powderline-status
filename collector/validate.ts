@@ -36,6 +36,13 @@ export function normalizePair(open: unknown, total: unknown) {
   return { open, total, pct: Math.round((open / total) * 100) };
 }
 
+/** Validate the unrounded measurement so out-of-range values cannot round back into bounds. */
+export function normalizeSnowfallCm(value: unknown, hours: 24 | 48): number | null {
+  const max = hours === 24 ? 250 : 400;
+  return typeof value === 'number' && Number.isFinite(value) && value >= 0 && value <= max
+    ? Math.round(value * 10) / 10 : null;
+}
+
 export function deriveTier(record: Partial<ResortStatus>): ResortStatusTier {
   if (record.runsOpenPct != null) return 'runs';
   if (record.liftsOpenPct != null) return 'lifts';
@@ -95,6 +102,8 @@ export function sanitizeStatus(raw: StatusInput, now: number): Required<ResortSt
     liftsTotal: lifts.total,
     liftsOpenPct: lifts.pct,
     baseDepthCm: typeof depth === 'number' && depth >= 0 && depth <= 1000 ? depth : null,
+    snow24hCm: normalizeSnowfallCm(raw.snow24hCm, 24),
+    snow48hCm: normalizeSnowfallCm(raw.snow48hCm, 48),
     lastUpdatedLabel: label(raw.lastUpdatedLabel),
     openingDateLabel: label(raw.openingDateLabel),
   };

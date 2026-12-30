@@ -1,3 +1,4 @@
+import { snowAmount } from '../../src/data/status/snowfall';
 import type { ResortStatus } from '../../src/types/sources';
 import { HttpError } from '../http';
 import type { CollectorContext, ProviderId, ProviderResult, StatusProvider } from '../types';
@@ -6,6 +7,7 @@ import { normalizePair, sanitizeStatus } from '../validate';
 export type Pair = ReturnType<typeof normalizePair>;
 export type Reading = Partial<Pick<ResortStatus,
   'observedAt' | 'lastUpdatedLabel' | 'operatingState' | 'openingDateLabel' | 'baseDepthCm' | 'sourceLabel'
+  | 'snow24hCm' | 'snow48hCm'
 >> & {
   source?: ProviderId;
   runs?: Pair;
@@ -99,6 +101,15 @@ export function numeric(value: unknown): number | null {
 export function inches(value: unknown) {
   const depth = numeric(value);
   return depth == null || depth < 0 ? null : Math.round(depth * 2.54);
+}
+
+// Keep the unit, window and order of the labels specific to each report.
+// Base depths round to whole cm, new snowfall retains fractional inches until validation.
+export function snowTotals(text: string, unit: 'cm' | 'in', day: RegExp, twoDays?: RegExp) {
+  return {
+    snow24hCm: snowAmount(day.exec(text)?.[1], unit),
+    snow48hCm: twoDays ? snowAmount(twoDays.exec(text)?.[1], unit) : null,
+  };
 }
 
 export function pair(open?: unknown, total?: unknown) {

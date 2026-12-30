@@ -1,10 +1,11 @@
+import { snowAmount } from '../../src/data/status/snowfall';
 import type { CollectorContext, StatusProvider } from '../types';
 import { normalizePair } from '../validate';
 import { mountainReports } from './northAmericaReports';
 import {
   type Reading, type Feed, type Pair, attr, decode, eastern, errorText, fetchJson, fetchText,
   inches, inventory, isoTime, localTime, mountain, numeric, page, pair, provider, ratio, single,
-  sumPairs, visible,
+  snowTotals, sumPairs, visible,
 } from './regionalFeeds';
 
 // SkiBig3
@@ -17,6 +18,8 @@ function sunshine(xml: string): Reading {
     runs: pair(field('runs-open'), field('runs-total')),
     lifts: pair(field('lifts-open'), field('lifts-total')),
     baseDepthCm: numeric(field('base-lower')),
+    snow24hCm: numeric(field('snowfall-24-hours-lower')),
+    snow48hCm: numeric(field('snowfall-48-hours-lower')),
     ...localTime(field('last_updated'), mountain),
   };
 }
@@ -24,7 +27,13 @@ function sunshine(xml: string): Reading {
 function lakeLouise(xml: string): Reading {
   const report = xml.match(/<report\b[^>]*>/i)?.[0];
   const totals = xml.match(/<liftsAndRuns\b[^>]*>/i)?.[0];
-  const lower = xml.match(/<location\b[^>]*>/gi)?.find(tag => attr(tag, 'name') === 'Lower Mountain');
+  const locations = xml.match(/<location\b[^>]*>/gi) ?? [];
+  const lower = locations.find(tag => attr(tag, 'name') === 'Lower Mountain');
+  const stations = ['Upper Mountain', 'Mid-Mountain', 'Lower Mountain']
+    .map(name => locations.find(tag => attr(tag, 'name') === name));
+  const snow = stations.find(tag => numeric(attr(tag, 'snow24Hours')) != null)
+    ?? stations.find(tag => numeric(attr(tag, 'snow48Hours')) != null);
+  const unit = attr(report, 'units') === 'imperial' ? 'in' : 'cm';
   function facilities(kind: 'trail' | 'lift') {
     const items = xml.match(new RegExp(`<${kind}\\b[^>]*>`, 'gi')) ?? [];
     // "realtime" goes to Closed at night. The daily report uses "status".
@@ -33,6 +42,8 @@ function lakeLouise(xml: string): Reading {
   }
   return {
     runs: facilities('trail'), lifts: facilities('lift'),
+    snow24hCm: snowAmount(attr(snow, 'snow24Hours'), unit),
+    snow48hCm: snowAmount(attr(snow, 'snow48Hours'), unit),
     baseDepthCm: numeric(attr(lower, 'base')), ...isoTime(attr(report, 'updated')),
   };
 }
@@ -45,6 +56,8 @@ function norquay(html: string, now: number): Reading {
   return {
     runs: ratio(text, 'Runs Open:? '), lifts: inventory(lifts.map(match => match[1])),
     baseDepthCm: numeric(text.match(/Snow Base - Lower Mountain (\d+)\s*cm/i)?.[1]),
+    ...snowTotals(text, 'cm', /(?:^|\s)(\d+(?:\.\d+)?)\s*cm Last 24 Hours/i,
+      /(?:^|\s)(\d+(?:\.\d+)?)\s*cm Last 48 Hours/i),
     ...localTime(date, mountain, now),
   };
 }
@@ -103,6 +116,8 @@ export const coloradoSkiProvider = provider('coloradoski', 'Colorado Ski Country
           runs: coloradoRuns(report, resort),
           lifts: normalizePair(report.open_lifts, report.available_lifts ?? resort.available_lifts),
           baseDepthCm: inches(report.mid_mountain_snow_depth),
+          snow24hCm: snowAmount(report.snow_total_24_hour, 'in'),
+          snow48hCm: snowAmount(report.snow_total_48_hour, 'in'),
           operatingState: scheduled ? 'scheduled' : resort.is_open === true ? 'open'
             : resort.is_open === false ? 'closed_temp' : undefined,
           openingDateLabel: scheduled ? opening : null,
@@ -119,6 +134,7 @@ function utahReport(html: string): Reading {
   const text = visible(html);
   const reading: Reading = {
     baseDepthCm: inches(text.match(/\bbase depth (\d+(?:\.\d+)?)\s*"/i)?.[1]),
+    ...snowTotals(text, 'in', /\bPast 24 HR (\d+(?:\.\d+)?)\s*"/i, /\bPast 48 HR (\d+(?:\.\d+)?)\s*"/i),
     ...isoTime(text.match(/\bupdated (\d{4}-\d\d-\d\d[ T][\d:.]+(?:Z|[+-]\d\d:\d\d))/i)?.[1]),
   };
   for (const [tag] of html.matchAll(/<[^<>]*\bdata-progress-clock\s*=[^<>]*>/gi)) {
@@ -145,6 +161,7 @@ function powderMountain(html: string, now: number): Reading {
     source: 'independent',
     lifts: ratio(text, 'Lift Status '), runs: ratio(text, 'Trail Status '),
     baseDepthCm: inches(text.match(/Base Depth (\d+(?:\.\d+)?)\s*"/i)?.[1]),
+    ...snowTotals(text, 'in', /\b24h Snowfall (\d+(?:\.\d+)?)\s*"/i, /\b48h Snowfall (\d+(?:\.\d+)?)\s*"/i),
     ...localTime(date ? `${date[1]} ${date[2]}` : undefined, mountain, now),
   };
 }
@@ -183,6 +200,8 @@ function rcrResort(id: string, host: string, runs: number, lifts: number, quebec
       return {
         runs: pair(counter('dropheadertrailsopenday', 'totalTrailsOpenDay'), runs),
         lifts: pair(counter('dropheaderliftsopenday'), lifts),
+        snow24hCm: numeric(rcrLiteral(html, 'dropheaderlast24')),
+        snow48hCm: numeric(rcrLiteral(html, 'dropheaderlast48')),
         ...localTime(date, eastern),
       };
     }
@@ -190,6 +209,8 @@ function rcrResort(id: string, host: string, runs: number, lifts: number, quebec
       runs: pair(counter('snowReportRunsOpen', 'runsOpenHeader'), runs),
       lifts: pair(counter('snowReportLiftsOpen', 'liftOpenCountHeader'), lifts),
       baseDepthCm: counter('snowReportNewSnowFallPack'),
+      snow24hCm: numeric(rcrLiteral(html, 'snowReportNewSnowFall24') ?? rcrLiteral(html, 'newSnow24Header')),
+      snow48hCm: numeric(rcrLiteral(html, 'snowReportNewSnowFall48') ?? rcrLiteral(html, 'newSnow48Header')),
       ...localTime(rcrLiteral(html, 'snowReportTH_SnowreportTodaySaveDate'), mountain),
     };
   });
@@ -217,6 +238,26 @@ const newHampshire: Record<string, string> = {
   'waterville-valley-resort': 'waterville-valley', 'wildcat-mountain': 'wildcat',
 };
 
+function eastSnow(text: string, vt: boolean): Reading {
+  // NH's free-text field can also contain only a storm total or a multi-day amount.
+  const snow = vt ? text : text.match(/New Snow:\s*(.{0,100}?)(?= Base:| Open Terrain:|$)/i)?.[1] ?? '';
+  const pattern = vt
+    ? /(?:^|\s)(\d+(?:\.\d+)?)(?:\s*[-–]\s*(\d+(?:\.\d+)?))?\s*" Last (24|48)hr Snowfall/gi
+    : /(?:^|\s)(\d+(?:\.\d+)?)(?:\s*[-–]\s*(\d+(?:\.\d+)?))?\s*" (?:past )?(24|48)\s*h(?:rs?|ours?)?\b/gi;
+  const result: Reading = {};
+  for (const [, from, to, hours] of snow.matchAll(pattern)) {
+    const low = snowAmount(from, 'in');
+    const high = snowAmount(to, 'in');
+    if (low == null || (to && (high == null || high < low || high > (hours === '24' ? 250 : 400)))) continue;
+    // A reported range has no single total. Identify the conservative lower bound.
+    if (hours === '24') {
+      result.snow24hCm = low;
+      if (to) result.sourceLabel = vt ? 'Ski Vermont · 24h minimum' : 'Ski NH · 24h minimum';
+    } else if (!to) result.snow48hCm = low;
+  }
+  return result;
+}
+
 function eastFeed(source: 'skivermont' | 'skinh', url: string, ids: Record<string, string>): Feed {
   const vt = source === 'skivermont';
   return {
@@ -236,6 +277,7 @@ function eastFeed(source: 'skivermont' | 'skinh', url: string, ids: Record<strin
         const reopen = text.match(/\bReopen (\d{1,2}\/\d{1,2})\b/i);
         reports[ids[slug]!] = {
           source, runs: ratio(text, '', ' Trails'), lifts: ratio(text, '', ' Lifts'),
+          ...eastSnow(text, vt),
           operatingState: reopen ? 'closed_temp' : undefined,
           openingDateLabel: reopen?.[0], ...localTime(date, eastern),
         };
@@ -251,10 +293,17 @@ export const skiEastProvider = provider('skivermont', 'Ski Vermont & Ski NH', 80
 ]);
 
 // Independent resort reports
+interface Measurement { value?: number; unit?: string }
+
 interface Saddleback {
   data?: {
     respTimestamp?: string;
-    snow?: { lastModified?: string; snowTotalDepth?: { value?: number; unit?: string } };
+    snow?: {
+      lastModified?: string;
+      snowTotalDepth?: Measurement;
+      freshSnowFallDepth24H?: Measurement;
+      freshSnowFallDepth48H?: Measurement;
+    };
     trailStatus?: { openTrails?: number; totalTrails?: number };
     liftStatus?: { openLifts?: number; totalLifts?: number };
   };
@@ -263,11 +312,18 @@ interface Saddleback {
 async function saddleback(ctx: CollectorContext): Promise<Reading> {
   const { data } = await fetchJson<Saddleback>(ctx, 'https://saddlebackapi.netlify.app/.netlify/functions/getAll');
   const depth = data?.snow?.snowTotalDepth;
+  function snowfall(amount?: Measurement) {
+    if (amount?.unit === 'INCH') return snowAmount(amount.value, 'in');
+    if (amount?.unit === 'CENTIMETER') return snowAmount(amount.value, 'cm');
+    return null;
+  }
   return {
     runs: pair(data?.trailStatus?.openTrails, data?.trailStatus?.totalTrails),
     lifts: pair(data?.liftStatus?.openLifts, data?.liftStatus?.totalLifts),
     baseDepthCm: depth?.unit === 'INCH' ? inches(depth.value)
       : depth?.unit === 'CENTIMETER' ? numeric(depth.value) : null,
+    snow24hCm: snowfall(data?.snow?.freshSnowFallDepth24H),
+    snow48hCm: snowfall(data?.snow?.freshSnowFallDepth48H),
     ...isoTime(data?.snow?.lastModified ?? data?.respTimestamp),
   };
 }
@@ -288,6 +344,8 @@ function santaFe(html: string): Reading {
       if (data) return {
         runs: pair(data.trailsOpen, data.totalTrails), lifts: pair(data.liftsOpen, data.totalLifts),
         baseDepthCm: inches(data.baseDepth), ...isoTime(data.snowReportLastUpdated),
+        snow24hCm: snowAmount(data.weather?.snowReport?.snow24h, 'in'),
+        snow48hCm: snowAmount(data.weather?.snowReport?.snow48h, 'in'),
       };
     }
   }
@@ -336,6 +394,7 @@ function taos(html: string): Reading {
   return {
     runs: ratio(summary, 'Slopes '), lifts: ratio(summary, 'Lifts '),
     baseDepthCm: inches(summary.match(/Base Depth (\d+)\s*"/i)?.[1]),
+    ...snowTotals(summary, 'in', /\b24 Hours (\d+(?:\.\d+)?)\s*"/i, /\b48 Hours (\d+(?:\.\d+)?)\s*"/i),
   };
 }
 
@@ -344,6 +403,7 @@ function telluride(html: string): Reading {
   return {
     runs: ratio(text, '', ' trails open'), lifts: ratio(text, '', ' lifts open'),
     baseDepthCm: inches(text.match(/Snow depth (\d+)\s*"/i)?.[1]),
+    ...snowTotals(text, 'in', /\bLast 24 hours (\d+(?:\.\d+)?)\s*"/i, /\bLast 48 hours (\d+(?:\.\d+)?)\s*"/i),
     ...localTime(text.match(/Last Updated: (\w+ \d+, \d{4} at \d+:\d\d\s*[ap]m)/i)?.[1], mountain),
   };
 }
@@ -353,6 +413,8 @@ function grandTarghee(html: string): Reading {
   return {
     runs: ratio(text, 'Runs open:? '), lifts: ratio(text, 'Lifts open:? '),
     baseDepthCm: inches(text.match(/Base depth (\d+)\s*"/i)?.[1]),
+    ...snowTotals(text, 'in', /\b24\s*hr(?: snow)? (\d+(?:\.\d+)?)\s*"/i,
+      /\b48\s*hr(?: snow)? (\d+(?:\.\d+)?)\s*"/i),
     ...isoTime(html.match(/Current snapshot:[^<]*<\/span>\s*<time datetime="([^"]+)"/i)?.[1]),
   };
 }
@@ -367,6 +429,9 @@ function mountainReport(html: string, now: number, expectedAreas = 1): Reading {
     runs: sumPairs(areas.map(area => ratio(area, 'Trails Open '))),
     lifts: sumPairs(areas.map(area => ratio(area, 'Lifts Open '))),
     baseDepthCm: inches(text.match(/(\d+(?:\.\d+)?)\s*" Base\b/i)?.[1]),
+    // Snow is measured at the primary mountain (Bald at Sun Valley). Only inventory is additive.
+    ...snowTotals(areas[0]!, 'in', /(?:^|\s)(\d+(?:\.\d+)?)\s*" 24 hours\b/i,
+      /(?:^|\s)(\d+(?:\.\d+)?)\s*" 48 hours\b/i),
     ...localTime(text.match(/Last Updated: (\w+ \d+,? \d+:\d\d [ap]m MT)/i)?.[1], mountain, now),
   };
 }
@@ -377,14 +442,19 @@ function loveland(html: string): Reading {
   return {
     runs: ratio(text, '', ' Trails'), lifts: ratio(text, '', ' Lifts'),
     baseDepthCm: inches(text.match(/(\d+(?:\.\d+)?)\s*" MID-MTN/i)?.[1]),
+    ...snowTotals(text, 'in', /(?:^|\s)(\d+(?:\.\d+)?)\s*" 24 HOUR\b/i,
+      /(?:^|\s)(\d+(?:\.\d+)?)\s*" 48 HOUR\b/i),
     ...localTime(date ? `${date[2]} ${date[1]}` : undefined, mountain),
   };
 }
 
 function monarch(html: string): Reading {
   const text = visible(html);
+  const snow = text.match(/(?:^|\s)\d+" ([\d.]+)" ([\d.]+)" \d+" \d+" \d+" Overnight 24 hours 48 hours 7 days Base Season total/i);
   return {
     runs: ratio(text, 'Trails Open: '), lifts: ratio(text, 'Lifts Open: '),
+    snow24hCm: snowAmount(snow?.[1], 'in'),
+    snow48hCm: snowAmount(snow?.[2], 'in'),
     baseDepthCm: inches(text.match(/(\d+)" \d+" Overnight 24 hours 48 hours 7 days Base Season total/i)?.[1]),
     ...localTime(text.match(/Last Updated: (\w+ \d+, \d{4} - \d+:\d\d [ap]m)/i)?.[1], mountain),
   };
@@ -402,6 +472,8 @@ function tamarack(html: string): Reading {
     runs: table(/id="sr-panel-downhill"[^>]*>\s*<table\b[^>]*>([\s\S]*?)<\/table>/i),
     lifts: table(/<table\b[^>]*\bsr-table--lifts\b[^>]*\bsr-table--cols-2\b[^>]*>([\s\S]*?)<\/table>/i),
     baseDepthCm: inches(text.match(/(\d+)" Mid Base Depth/i)?.[1]),
+    ...snowTotals(text, 'in', /(?:^|\s)(\d+(?:\.\d+)?)\s*" 24 HRS Summit\b/i,
+      /(?:^|\s)(\d+(?:\.\d+)?)\s*" 48 HRS Summit\b/i),
     ...localTime(text.match(/Trails Status Last update: (\d{4}\/\d\d\/\d\d \d\d:\d\d)/i)?.[1], mountain),
   };
 }
@@ -410,9 +482,12 @@ function snowbowl(html: string): Reading {
   // The summary shows percentages only. The inventory has one status class per item.
   const trails = [...html.matchAll(/<li class="m-filter-target m-filter-value-([\w-]+)\b[^"]*"/gi)];
   const lifts = [...html.matchAll(/<li class="m-lift-status-([\w-]+)"/gi)];
+  const text = visible(html);
   return {
     runs: inventory(trails.map(m => m[1])), lifts: inventory(lifts.map(m => m[1])),
-    baseDepthCm: inches(visible(html).match(/(\d+)\s*" Base Depth/i)?.[1]),
+    baseDepthCm: inches(text.match(/(\d+)\s*" Base Depth/i)?.[1]),
+    ...snowTotals(text, 'in', /(?:^|\s)(\d+(?:\.\d+)?)\s*" 24 Hr\b/i,
+      /(?:^|\s)(\d+(?:\.\d+)?)\s*" 48 Hr\b/i),
   };
 }
 
@@ -426,7 +501,10 @@ function smugglersNotch(html: string): Reading {
 
 function sunPeaks(html: string): Reading {
   const text = visible(html);
-  return { runs: ratio(text, 'Trails Open '), lifts: ratio(text, 'Lifts Open ') };
+  return {
+    runs: ratio(text, 'Trails Open '), lifts: ratio(text, 'Lifts Open '),
+    ...snowTotals(text, 'cm', /\b24 Hr Snow (\d+(?:\.\d+)?)\s*cm/i, /\b48 Hr Snow (\d+(?:\.\d+)?)\s*cm/i),
+  };
 }
 
 function panorama(html: string): Reading {
@@ -435,6 +513,8 @@ function panorama(html: string): Reading {
   return {
     runs: ratio(text, '', ' Trails Open'), lifts: ratio(text, '', ' Lifts Open'),
     baseDepthCm: numeric(text.match(/Snow Depth (\d+) cm Village/i)?.[1]),
+    ...snowTotals(text, 'cm', /(?:^|\s)(\d+(?:\.\d+)?)\s*cm 24 Hours\b/i,
+      /(?:^|\s)(\d+(?:\.\d+)?)\s*cm 48 Hours\b/i),
     ...localTime(date ? `${date[2]} ${date[1]}` : undefined, mountain),
   };
 }

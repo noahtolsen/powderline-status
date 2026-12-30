@@ -1,6 +1,7 @@
+import { dualSnow, snowAmount } from '../../src/data/status/snowfall';
 import type { ResortOperatingState } from '../../src/types/sources';
 import type { CollectorContext, ProviderId, ProviderResult, StatusProvider } from '../types';
-import { normalizePair, sanitizeStatus } from '../validate';
+import { isStale, normalizePair, normalizeSnowfallCm, sanitizeStatus } from '../validate';
 
 type Fields = Record<string, unknown>;
 type Pair = ReturnType<typeof normalizePair>;
@@ -9,6 +10,8 @@ type Observation = {
   lifts: Pair;
   observedAt: number | null;
   baseDepthCm: number | null;
+  snow24hCm?: number | null;
+  snow48hCm?: number | null;
   operatingState?: ResortOperatingState;
   lastUpdatedLabel?: string | null;
 };
@@ -138,6 +141,8 @@ export const aspenProvider: StatusProvider = {
       observedAt: aspenTime(label),
       lastUpdatedLabel: label,
       baseDepthCm: depth(base.centimeters) ?? depth(base.inches, 2.54),
+      snow24hCm: dualSnow(data.snow24Hours, 'in'),
+      snow48hCm: dualSnow(data.snow48Hours, 'in'),
       operatingState: operatingState(data.operatingState ?? data.status),
     };
   }),
@@ -171,6 +176,31 @@ function rangeBase(value: unknown) {
   return low != null && high != null && low <= high ? low : null;
 }
 
+// A 48-hour total only accompanies the 24-hour reading from the same station.
+function stationSnow(stations: Fields[], read: (station: Fields, hours: 24 | 48) => number | null) {
+  const readings = stations.map(station => ({
+    snow24hCm: normalizeSnowfallCm(read(station, 24), 24),
+    snow48hCm: normalizeSnowfallCm(read(station, 48), 48),
+  }));
+  const selected = readings.find(r => r.snow24hCm != null) ?? readings.find(r => r.snow48hCm != null);
+  // ReportPal sometimes publishes zero for the longer window despite new snow today.
+  if (selected?.snow24hCm != null && selected.snow48hCm != null && selected.snow48hCm < selected.snow24hCm) {
+    selected.snow48hCm = null;
+  }
+  return selected;
+}
+
+function mtnPowderSnow(report: Fields, metric: boolean) {
+  const stations = [report.SummitArea, report.MidMountainArea, report.BaseArea].map(fields);
+  return stationSnow(stations, (station, hours) => {
+    const key = `Last${hours}Hours`;
+    const primary = station[key + (metric ? 'Cm' : 'In')];
+    // A dash in the native field sometimes comes with a synthetic zero in the converted field.
+    if (primary != null) return snowAmount(primary, metric ? 'cm' : 'in');
+    return snowAmount(station[key + (metric ? 'In' : 'Cm')], metric ? 'in' : 'cm');
+  });
+}
+
 export const mtnPowderProvider: StatusProvider = {
   id: 'mtnpowder', label: 'MtnPowder', priority: 95,
   collect(ctx) {
@@ -185,6 +215,7 @@ export const mtnPowderProvider: StatusProvider = {
         lifts: normalizePair(report.TotalOpenLifts, report.TotalLifts),
         observedAt: timestamp(report.LastUpdate),
         baseDepthCm: depth(fields(report.BaseArea).BaseCm) ?? rangeBase(report.SnowBaseRangeCM),
+        ...mtnPowderSnow(report, name === 'Tremblant'),
         operatingState: operatingState(resort.OperatingStatus),
       };
     });
@@ -202,8 +233,7 @@ const reportPalResorts = new Map<string, [string, string]>([
   ['snoqualmie', ['summitatsnoqualmie.com', 'ss']],
 ]);
 
-function reportPalDepth(conditions: Fields) {
-  const locations = rows(fields(conditions.resortLocations).location);
+function reportPalDepth(locations: Fields[]) {
   const base = locations.find(row => typeof row.name === 'string' && /\bbase\b/i.test(row.name));
   // Do not replace a reported zero at the base with deeper summit snow.
   const location = base ?? locations[0] ?? {};
@@ -217,12 +247,16 @@ export const reportPalProvider: StatusProvider = {
     const conditions = fields(data.currentConditions);
     const wide = fields(conditions.resortwide);
     const runs = normalizePair(wide.numTrailsOpen, wide.numTrailsTotal);
+    const locations = rows(fields(conditions.resortLocations).location);
+    const alpine = locations.filter(row => !/nordic|cross.country/i.test(String(row.name)));
+    const unit = data.units === 'Metric' || code === 'cy' ? 'cm' : 'in';
     return {
       runs,
       lifts: normalizePair(wide.numLiftsOpen, wide.numLiftsTotal),
       observedAt: timestamp(runs.total ? data.trailsUpdated : data.liftsUpdated) ?? timestamp(data.updated),
       operatingState: operatingState(fields(data.operations).resortStatus),
-      baseDepthCm: reportPalDepth(conditions),
+      baseDepthCm: reportPalDepth(locations),
+      ...stationSnow([wide, ...alpine], (station, hours) => dualSnow(station[`snow${hours}Hours`], unit)),
     };
   }),
 };
@@ -289,6 +323,29 @@ function vailData(html: string) {
   return { terrain, snow };
 }
 
+async function vailSnow(ctx: CollectorContext, url: string, html: string, embedded: Fields) {
+  if (embedded.TwentyFourHourSnowfall != null || embedded.FortyEightHourSnowfall != null) return embedded;
+  // Some terrain pages link their FR.snowReportData separately. Only follow a known
+  // report path on this resort's own origin. A missing report must leave terrain intact.
+  const path = html.match(/\bhref=["'](\/the-mountain\/mountain-conditions\/(?:snow-and-weather|weather|snow)-report\.aspx)["']/i)?.[1];
+  if (path) {
+    try {
+      const { status, text } = await ctx.fetchText(new URL(path, url).href);
+      if (status === 200 && text.length <= 4_000_000) return vailData(text).snow;
+    } catch {
+      // The weather service can be down independently of the lift feed.
+    }
+  }
+  return embedded;
+}
+
+function vailSnowTime(value: unknown) {
+  const date = typeof value === 'string' && value.match(
+    /^Updated ([A-Za-z]+ \d{1,2}, \d{4}) at (\d{1,2}:\d\d [AP]M [PEMC][SD]T)$/i,
+  );
+  return date ? Date.parse(date[1] + ' ' + date[2]) : null;
+}
+
 function summaryCounts(html: string) {
   const summary: { runs?: Pair; lifts?: Pair } = {};
   // Limit each search to its own summary tab. Weather templates and unrelated copy
@@ -335,14 +392,25 @@ export const vailProvider: StatusProvider = {
     const { status, text } = await ctx.fetchText(url);
     checkHttp(status);
     if (text.length > 4_000_000) throw new Error('Terrain page too large');
-    const { terrain, snow } = vailData(text);
+    const { terrain, snow: embedded } = vailData(text);
+    const snow = await vailSnow(ctx, url, text, embedded);
+    const snowTime = vailSnowTime(snow.LastUpdatedText);
+    const current = snowTime == null || (snowTime <= ctx.now && !isStale(snowTime, ctx.now, ctx.now));
+    const unit = url.includes('whistlerblackcomb.com') ? 'cm' : 'in';
+    const snow24hCm = current ? dualSnow(snow.TwentyFourHourSnowfall, unit) : null;
+    const snow48hCm = current ? dualSnow(snow.FortyEightHourSnowfall, unit) : null;
+    const hasSnow = snow24hCm != null || snow48hCm != null;
+    const terrainTime = timestamp(terrain.Date);
     const summary = summaryCounts(text);
     const areas = rows(terrain.GroomingAreas);
     return {
       runs: summary.runs ?? distinctCounts(areas.flatMap(area => rows(area.Trails)), 'trail'),
       lifts: summary.lifts ?? distinctCounts(rows(terrain.Lifts), 'lift'),
-      observedAt: timestamp(terrain.Date),
-      baseDepthCm: depth(fields(snow.BaseDepth).Centimeters),
+      // A later lift update must not make an earlier snow report appear newer.
+      observedAt: hasSnow && snowTime != null ? Math.min(terrainTime ?? snowTime, snowTime) : terrainTime,
+      baseDepthCm: depth(fields(embedded.BaseDepth).Centimeters) ?? (current ? depth(fields(snow.BaseDepth).Centimeters) : null),
+      snow24hCm, snow48hCm,
+      lastUpdatedLabel: hasSnow && typeof snow.LastUpdatedText === 'string' ? snow.LastUpdatedText : null,
     };
   }),
 };
