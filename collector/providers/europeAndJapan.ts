@@ -385,10 +385,16 @@ const shiga = page('https://www.shigakogen-ski.or.jp/lift/index-en.php', html =>
     ['Open'], ['Closed', 'Standby']),
 }));
 
-const asahidake = page('https://asahidake.hokkaido.jp/en/', html => ({
-  lifts: tally(matches(html, /<p class=["']statusTxt["']>([^<]*)<\/p>/gi),
-    ['Currently in service'], ['Service suspended', 'Currently suspended', 'Closed', 'Out of service']),
-}));
+const asahidake = page('https://asahidake.hokkaido.jp/en/', html => {
+  // The single ropeway's status can include a weather disclaimer on line two.
+  const notices = matches(html, /<p class=["']statusTxt["']>([\s\S]*?)<\/p>/gi);
+  if (notices.length !== 1) return {};
+  const state = notices[0]!.replace(/\s*<br\s*\/?>\s*※Service is subject to change due to the weather\.$/i, '');
+  return {
+    lifts: tally([state], ['Currently in service'],
+      ['Service suspended', 'Currently suspended', 'Closed', 'Out of service']),
+  };
+});
 
 const madarao = page('https://www.madarao.jp/ski', (_, text, now) => ({
   lifts: captured(text, /リフト運行\s+(\d+)\s*\/\s*(\d+)(?=\s|$)/),
@@ -396,7 +402,7 @@ const madarao = page('https://www.madarao.jp/ski', (_, text, now) => ({
   observedAt: shortDate(now, text.match(/(\d\d?)\/(\d\d?)\s+(\d\d?:\d\d)\s*観測/)),
 }));
 
-const myoko = page('https://www.princehotels.co.jp/ski/myoko/winter/', (_, text, now) => {
+const myokoCounters = page('https://www.princehotels.co.jp/ski/myoko/winter/', (_, text, now) => {
   const start = text.match(/営業開始予定\s*(20\d\d)年(\d\d?)月(\d\d?)日/);
   const openingDate = start && [start[1], start[2]!.padStart(2, '0'), start[3]!.padStart(2, '0')].join('-');
   if (openingDate && Date.parse(openingDate + 'T00:00:00+09:00') > now) {
@@ -408,6 +414,50 @@ const myoko = page('https://www.princehotels.co.jp/ski/myoko/winter/', (_, text,
     baseDepthCm: depth(text.match(/山麓\s*(\d+)\s*cm/)?.[1]),
   };
 });
+
+// The operator's trail table at www.princehotels.com/en/ski/myoko_kogen/
+// lists 16 numbered runs plus an unnumbered terrain park. The local tourism
+// office publishes the same course IDs in its dated Suginohara bulletin.
+const suginoharaRuns = new Set([
+  'A1', 'A2', 'A3', 'A4', 'A5', 'B1', 'B2', 'C1', 'D1', 'D2', 'D3', 'D4', 'D5', 'E1', 'E2', 'E3',
+]);
+
+const myokoBulletin = page('https://snow.myokotourism.jp/', (html, _, now) => {
+  const cards = html.split(/<h3\b[^>]*\bresort-title\b[^>]*>/i)
+    .filter(card => /^妙高杉ノ原スキー場<\/h3>/i.test(card));
+  if (cards.length !== 1) return {};
+  const card = cards[0]!;
+  const update = plain(card).match(/更新:\s*(\d+)月(\d+)日\s*(\d{1,2}):(\d\d)\s*([AP]M)/i);
+  const news = card.match(/<p\b[^>]*\bnews\b[^>]*>([\s\S]*?)<\/p>/i)?.[1];
+  const date = news?.match(/^\s*(20\d\d)年(\d+)月(\d+)日/);
+  if (!date || !update || Number(date[2]) !== Number(update[1]) || Number(date[3]) !== Number(update[2])) return {};
+  const clockHour = Number(update[3]);
+  if (clockHour < 1 || clockHour > 12) return {};
+  const hour = clockHour % 12 + (update[5]!.toUpperCase() === 'PM' ? 12 : 0);
+  const observedAt = japanTime(now, date[1]!, date[2]!, date[3]!, hour + ':' + update[4]);
+  // Require a complete numbered operating list ending at the notes or
+  // next heading. Do not count closure notes, lift hours or summit depth.
+  const list = news?.match(/【営業コース】([\s\S]+?)(?=※|【)/)?.[1];
+  if (!observedAt || !list) return {};
+  const lines = list.split(/<br\s*\/?>/i).map(plain).filter(Boolean);
+  const codes = new Set<string>();
+  for (const [i, line] of lines.entries()) {
+    const entry = line.normalize('NFKC').match(/^\((\d+)\)\s*([A-E]\d)\s+.+$/);
+    const code = entry?.[2];
+    if (!code || Number(entry?.[1]) !== i + 1 || !suginoharaRuns.has(code) ||
+        codes.has(code) || /閉鎖|クローズ|予定/.test(line)) return {};
+    codes.add(code);
+  }
+  return codes.size ? {
+    sourceLabel: 'Myoko Tourism', observedAt, runs: pair(codes.size, suginoharaRuns.size),
+  } : {};
+});
+
+async function myoko(ctx: CollectorContext): Promise<Reading> {
+  const current = await myokoCounters(ctx);
+  if (current.operatingState || current.runs?.total || current.lifts?.total) return current;
+  return myokoBulletin(ctx);
+}
 
 // The public pre-rendered page can be several days old. Require the lift panel's own timestamp.
 const arai = page('https://www.lottehotel.com/prerendered/arai-resort/en/snow-season/index.html', (html, text, now) => {

@@ -1,184 +1,11 @@
-import type { ResortStatus } from '../../src/types/sources';
-import type { CollectorContext, ProviderId, ProviderResult, StatusProvider } from '../types';
-import { normalizePair, sanitizeStatus } from '../validate';
-
-type Pair = ReturnType<typeof normalizePair>;
-type Reading = Partial<Pick<ResortStatus,
-  'observedAt' | 'lastUpdatedLabel' | 'operatingState' | 'openingDateLabel' | 'baseDepthCm'
->> & {
-  source?: ProviderId;
-  runs?: Pair;
-  lifts?: Pair;
-  issue?: string;
-};
-
-interface Feed {
-  ids: string[];
-  read(ctx: CollectorContext): Promise<Record<string, Reading>>;
-}
-
-function errorText(error: unknown) {
-  return error instanceof Error ? error.message : String(error);
-}
-
-async function fetchText(ctx: CollectorContext, url: string) {
-  const response = await ctx.fetchText(url);
-  if (response.status !== 200) throw new Error(`HTTP ${response.status}`);
-  return response.text;
-}
-
-async function fetchJson<T>(ctx: CollectorContext, url: string) {
-  const response = await ctx.fetchJson<T>(url);
-  if (response.status !== 200) throw new Error(`HTTP ${response.status}`);
-  return response.data;
-}
-
-function single(id: string, read: (ctx: CollectorContext) => Promise<Reading>): Feed {
-  return { ids: [id], read: async ctx => ({ [id]: await read(ctx) }) };
-}
-
-function page(id: string, url: string, parse: (body: string, now: number) => Reading) {
-  return single(id, async ctx => parse(await fetchText(ctx, url), ctx.now));
-}
-
-// A feed may serve many resorts. Count attempts per requested resort, but fetch each feed once.
-function provider(id: ProviderId, label: string, priority: number, feeds: Feed[]):
-  StatusProvider & { readonly resortIds: readonly string[] } {
-  return {
-    id, label, priority, resortIds: feeds.flatMap(feed => feed.ids),
-    async collect(ctx) {
-      const start = Date.now();
-      const records: ProviderResult['records'] = {};
-      const errors: string[] = [];
-      const requested = new Set(ctx.resorts.map(resort => resort.id));
-      const jobs = feeds.map(feed => ({
-        feed, ids: feed.ids.filter(key => requested.has(key)),
-      })).filter(job => job.ids.length);
-      const attempted = jobs.reduce((n, job) => n + job.ids.length, 0);
-
-      // Bound fan-out, especially for the individual pages on skiutah.com.
-      for (let i = 0; i < jobs.length; i += 4) {
-        await Promise.all(jobs.slice(i, i + 4).map(async ({ feed, ids }) => {
-          try {
-            const reports = await feed.read(ctx);
-            for (const resortId of ids) {
-              const reading = reports[resortId];
-              if (!reading) {
-                errors.push(`${resortId}: no report`);
-                continue;
-              }
-              const { runs, lifts, source, issue, ...fields } = reading;
-              if (issue) errors.push(`${resortId}: ${issue}`);
-              const status = sanitizeStatus({
-                ...fields, resortId, source: source ?? id, fetchedAt: ctx.now,
-                runsOpen: runs?.open, runsTotal: runs?.total,
-                liftsOpen: lifts?.open, liftsTotal: lifts?.total,
-              }, ctx.now);
-              if (status.operatingState !== 'unreported') records[resortId] = status;
-              else if (!issue) errors.push(`${resortId}: no valid counts or state`);
-            }
-          } catch (error) {
-            errors.push(`${ids.join(', ')}: ${errorText(error)}`);
-          }
-        }));
-      }
-      const matched = Object.keys(records).length;
-      return {
-        records, stats: { attempted, matched, failed: attempted - matched, durationMs: Date.now() - start, errors },
-      };
-    },
-  };
-}
-
-function numeric(value: unknown): number | null {
-  if (typeof value === 'string' && /^\d+(?:\.\d+)?$/.test(value.trim())) value = Number(value);
-  return typeof value === 'number' && Number.isFinite(value) ? value : null;
-}
-
-function inches(value: unknown) {
-  const depth = numeric(value);
-  return depth == null || depth < 0 ? null : Math.round(depth * 2.54);
-}
-
-function pair(open?: unknown, total?: unknown) {
-  return normalizePair(numeric(open), numeric(total));
-}
-
-function sumPairs(parts: Pair[]) {
-  let open = 0;
-  let total = 0;
-  for (const part of parts) {
-    if (part.open == null || part.total == null) return pair();
-    open += part.open;
-    total += part.total;
-  }
-  return normalizePair(open, total);
-}
-
-function inventory(statuses: unknown[]) {
-  let open = 0;
-  for (const status of statuses) {
-    const state = typeof status === 'string' ? status.trim().toLowerCase() : '';
-    if (state === 'open') open++;
-    else if (!/^(closed|expected|scheduled|delayed|hold|on[ _-]hold|standby)$/.test(state)) return pair();
-  }
-  return normalizePair(open, statuses.length);
-}
-
-function decode(text: string) {
-  return text.replace(/&(?:nbsp|#160);/gi, ' ').replace(/&(?:quot|rdquo|#34|#8221|#8243);|[”″]/gi, '"')
-    .replace(/&(?:apos|#39|#x27);/gi, "'").replace(/&amp;/gi, '&');
-}
-
-function visible(html: string) {
-  return decode(html.replace(/<!--[\s\S]*?-->/g, ' ')
-    .replace(/<(script|style|svg|noscript)\b[^>]*>[\s\S]*?<\/\1>/gi, ' ')
-    .replace(/<[^>]*>/g, ' ')).replace(/\s+/g, ' ').trim();
-}
-
-function attr(tag: string | undefined, name: string) {
-  return tag?.match(new RegExp(`\\s${name}\\s*=\\s*(["'])([\\s\\S]*?)\\1`, 'i'))?.[2]?.trim();
-}
-
-// Keep the label adjacent to both integers so dates, parks and grooming counts cannot supply a pair.
-const fraction = '(\\d{1,4})\\s*(?:/\\s*(?:of\\s+)?|(?:out\\s+)?of\\s+)(\\d{1,4})';
-function ratio(text: string, before: string, after = '') {
-  const match = text.match(new RegExp(`(?:^|\\s)${before}${fraction}${after}(?=\\s|$)`, 'i'));
-  return pair(match?.[1], match?.[2]);
-}
-
-function isoTime(value: unknown) {
-  if (typeof value !== 'string' || !/(?:Z|[+-]\d\d:?\d\d)$/i.test(value)) return {};
-  const observedAt = Date.parse(value.replace(' ', 'T'));
-  return Number.isFinite(observedAt) ? { observedAt, lastUpdatedLabel: value } : {};
-}
-
-const mountain = 'America/Denver';
-const eastern = 'America/New_York';
-
-// Interpret unzoned report times at the resort, independently of the collector host's timezone.
-function localTime(label: string | undefined, timeZone: string, now?: number) {
-  if (!label) return {};
-  const date = label.replace(/\s+(?:at|\||-)\s+/i, ' ').replace(/(\d)(am|pm)\b/i, '$1 $2')
-    .replace(/(\d)h(\d)/, '$1:$2').replace(/\s+M[SD]?T$/i, '');
-  let wall = Date.parse(`${date} UTC`);
-  if (now != null && !/\b\d{4}\b/.test(date)) {
-    const year = new Date(now).getUTCFullYear();
-    wall = [year - 1, year, year + 1].map(y => Date.parse(`${date} ${y} UTC`))
-      .sort((a, b) => Math.abs(a - now) - Math.abs(b - now))[0]!;
-  }
-  if (!Number.isFinite(wall)) return {};
-  const format = new Intl.DateTimeFormat('en-US', { timeZone, timeZoneName: 'longOffset' });
-  const stamp = new Date(wall).toISOString().slice(0, -1);
-  let observedAt = wall;
-  // The first estimate can cross a daylight-saving boundary.
-  for (let i = 0; i < 2; i++) {
-    const zone = format.formatToParts(observedAt).find(part => part.type === 'timeZoneName')?.value;
-    if (!zone?.startsWith('GMT')) return {};
-    observedAt = Date.parse(stamp + zone.slice(3));
-  }
-  return { observedAt, lastUpdatedLabel: label };
-}
+import type { CollectorContext, StatusProvider } from '../types';
+import { normalizePair } from '../validate';
+import { mountainReports } from './northAmericaReports';
+import {
+  type Reading, type Feed, type Pair, attr, decode, eastern, errorText, fetchJson, fetchText,
+  inches, inventory, isoTime, localTime, mountain, numeric, page, pair, provider, ratio, single,
+  sumPairs, visible,
+} from './regionalFeeds';
 
 // SkiBig3
 function sunshine(xml: string): Reading {
@@ -627,7 +454,7 @@ function marmotBasin(html: string): Reading {
 
 // POWDR publishes Markdown tables. A note can wrap onto another line, and the
 // trails table also lists Nordic, summer, uphill, and terrain park inventories.
-function powdrTable(markdown: string, kind: 'trails' | 'lifts') {
+function powdrTable(markdown: string, kind: 'trails' | 'lifts', sectors?: ReadonlySet<string>) {
   const rows = markdown.split(/\r?\n/);
   const start = rows.findIndex(line => /^\|\s*Name\s*\|\s*Sector\s*\|\s*Status\s*\|/i.test(line));
   if (start < 0 || !/^\|\s*:?-+/.test(rows[start + 1] ?? '')) return pair();
@@ -636,6 +463,7 @@ function powdrTable(markdown: string, kind: 'trails' | 'lifts') {
     if (!row.startsWith('|')) continue;
     const [, name, sector, status] = row.split('|', 5).map(cell => cell.trim());
     if (!name || !sector) return pair();
+    if (sectors && !sectors.has(sector.toUpperCase())) continue;
     if (kind === 'trails' && (/^(?:Mountain Biking|Hiking|Uphill(?: Trails)?|Cross Country Skiing|Nordic|Woodward Mountain Park)$/i.test(sector)
       || name === 'Rocky Mountain Coaster')) continue;
     statuses.push(status);
@@ -643,11 +471,11 @@ function powdrTable(markdown: string, kind: 'trails' | 'lifts') {
   return inventory(statuses);
 }
 
-function powdr(id: string, domain: string) {
+function powdr(id: string, domain: string, sectors?: ReadonlySet<string>) {
   return single(id, async ctx => {
     const base = `https://api.${domain}.com/api/v1/dor/agent-friendly`;
     const results = await Promise.allSettled((['trails', 'lifts'] as const).map(async kind => {
-      const result = powdrTable(await fetchText(ctx, `${base}/${kind}`), kind);
+      const result = powdrTable(await fetchText(ctx, `${base}/${kind}`), kind, sectors);
       if (result.total == null) throw new Error(`invalid ${kind} table`);
       return result;
     }));
@@ -682,6 +510,9 @@ export const naIndependentsProvider = provider('independent', 'Resort report', 7
   powdr('snowbird', 'snowbird'),
   powdr('copper-mountain', 'coppercolorado'),
   powdr('eldora', 'eldora'),
+  // Bachelor includes summer lifts and bike trails in both winter inventories.
+  powdr('mt-bachelor', 'mtbachelor', new Set(['FRONTSIDE', 'EASTSIDE', 'WESTSIDE', 'SUMMIT'])),
+  ...mountainReports,
 ]);
 
 export const northAmericaRegionalProviders: StatusProvider[] = [

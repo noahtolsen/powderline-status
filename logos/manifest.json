@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": 1798307128,
+  "generatedAt": 1798603760,
   "size": 192,
   "logos": {
     "alta": {
@@ -26,6 +26,12 @@
       "backing": "dark",
       "pad": false,
       "v": "f7cbebeb"
+    },
+    "park-city": {
+      "ext": "png",
+      "backing": "dark",
+      "pad": false,
+      "v": "5e854a15"
     },
     "deer-valley": {
       "ext": "png",
@@ -207,6 +213,12 @@
       "pad": false,
       "v": "1edabed5"
     },
+    "bridger-bowl": {
+      "ext": "png",
+      "backing": "dark",
+      "pad": false,
+      "v": "b3e0c4ca"
+    },
     "whitefish": {
       "ext": "png",
       "backing": "light",
@@ -224,6 +236,12 @@
       "backing": "dark",
       "pad": false,
       "v": "4c6d9c75"
+    },
+    "montana-snowbowl": {
+      "ext": "png",
+      "backing": "dark",
+      "pad": false,
+      "v": "1c331ef4"
     },
     "sun-valley": {
       "ext": "png",
@@ -278,6 +296,12 @@
       "backing": "light",
       "pad": false,
       "v": "1aa48983"
+    },
+    "northstar": {
+      "ext": "png",
+      "backing": "dark",
+      "pad": false,
+      "v": "a73c23e5"
     },
     "kirkwood": {
       "ext": "png",
@@ -459,6 +483,12 @@
       "pad": false,
       "v": "51eff4bc"
     },
+    "smugglers-notch": {
+      "ext": "png",
+      "backing": "light",
+      "pad": false,
+      "v": "1a292437"
+    },
     "mount-snow": {
       "ext": "png",
       "backing": "light",
@@ -482,6 +512,12 @@
       "backing": "dark",
       "pad": false,
       "v": "727d9862"
+    },
+    "wildcat": {
+      "ext": "png",
+      "backing": "dark",
+      "pad": false,
+      "v": "88871885"
     },
     "bretton-woods": {
       "ext": "png",
@@ -519,6 +555,12 @@
       "pad": false,
       "v": "49f53bdc"
     },
+    "gore": {
+      "ext": "png",
+      "backing": "light",
+      "pad": false,
+      "v": "a8cbe508"
+    },
     "holiday-valley": {
       "ext": "png",
       "backing": "light",
@@ -554,6 +596,12 @@
       "backing": "light",
       "pad": false,
       "v": "28e6f3dd"
+    },
+    "revelstoke": {
+      "ext": "png",
+      "backing": "light",
+      "pad": false,
+      "v": "65847aa6"
     },
     "red-mountain": {
       "ext": "png",
@@ -975,6 +1023,12 @@
       "pad": false,
       "v": "fcbd26a3"
     },
+    "niseko-united": {
+      "ext": "png",
+      "backing": "dark",
+      "pad": false,
+      "v": "dbf3aad5"
+    },
     "rusutsu": {
       "ext": "png",
       "backing": "full",
@@ -983,9 +1037,9 @@
     },
     "furano": {
       "ext": "png",
-      "backing": "light",
+      "backing": "full",
       "pad": false,
-      "v": "745b9223"
+      "v": "87897ac4"
     },
     "kiroro": {
       "ext": "png",
@@ -1033,7 +1087,13 @@
       "ext": "png",
       "backing": "light",
       "pad": false,
-      "v": "70c9d8a7"
+      "v": "2959a2a8"
+    },
+    "arai": {
+      "ext": "png",
+      "backing": "dark",
+      "pad": false,
+      "v": "3b5c68e9"
     },
     "zao-onsen": {
       "ext": "png",

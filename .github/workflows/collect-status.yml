@@ -36,6 +36,7 @@ jobs:
           cp collector/deploy/index.html public/index.html
           cp -r logos public/logos
           cp -r terrain public/terrain
+          cp -r webcams public/webcams
       - name: Validate snapshot
         run: |
           node <<'NODE'
