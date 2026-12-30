@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": 1798647373,
+  "generatedAt": 1798669450,
   "resorts": {
     "alta": [
       {
@@ -38,20 +38,36 @@
         "attribution": "Angel Fire Resort"
       },
       {
-        "id": "chile",
-        "name": "Chile Express base area",
-        "imageUrl": "https://player.brownrice.com/snapshot/afbasearea",
-        "kind": "base",
+        "id": "chile-unload",
+        "name": "Chile Express unloading area",
+        "imageUrl": "https://player.brownrice.com/snapshot/afchileunload",
+        "kind": "summit",
+        "pageUrl": "https://www.angelfireresort.com/trail-and-lift-status/",
+        "attribution": "Angel Fire Resort"
+      },
+      {
+        "id": "liberation-park",
+        "name": "Liberation Park",
+        "imageUrl": "https://player.brownrice.com/snapshot/afpark",
+        "kind": "mid",
         "pageUrl": "https://www.angelfireresort.com/trail-and-lift-status/",
         "attribution": "Angel Fire Resort"
       }
     ],
     "arapahoe-basin": [
       {
-        "id": "plaza",
-        "name": "Mountain Goat Plaza",
-        "imageUrl": "https://dirigo-resorts-f4e2bde5azc2cne6.z02.azurefd.net/arapahoe/images/medium/webcams/abasincam1001m.jpg",
-        "kind": "base",
+        "id": "snow",
+        "name": "Snow stake",
+        "imageUrl": "https://watch.hdrelay.io/api/public/poster/cam_arapahoe_basin_snow_stake_camera_1790623452872",
+        "kind": "stake",
+        "pageUrl": "https://www.arapahoebasin.com/mountain-cams/",
+        "attribution": "Arapahoe Basin"
+      },
+      {
+        "id": "patrol",
+        "name": "Patrol Headquarters",
+        "imageUrl": "https://watch.hdrelay.io/api/public/poster/cam_arapahoe_basin_patrol_headquarters_1790624063379",
+        "kind": "summit",
         "pageUrl": "https://www.arapahoebasin.com/mountain-cams/",
         "attribution": "Arapahoe Basin"
       },
@@ -76,20 +92,53 @@
     ],
     "bogus-basin": [
       {
+        "id": "snow",
+        "name": "Bogus Creek snow marker",
+        "imageUrl": "https://i.ytimg.com/vi/g714uvR8Rjg/maxresdefault_live.jpg",
+        "elevationM": 1899,
+        "kind": "stake",
+        "pageUrl": "https://bogusbasin.org/your-mountain/conditions-webcams/",
+        "attribution": "Bogus Basin"
+      },
+      {
         "id": "summit",
         "name": "Summit",
         "imageUrl": "https://storage.googleapis.com/prism-cam-00091/1080-watermark.jpg",
         "kind": "summit",
         "pageUrl": "https://bogusbasin.org/your-mountain/conditions-webcams/",
         "attribution": "Bogus Basin"
+      },
+      {
+        "id": "simplot",
+        "name": "J.R. Simplot base area",
+        "imageUrl": "https://i.ytimg.com/vi/_wkw4iZ5x1c/maxresdefault_live.jpg",
+        "kind": "base",
+        "pageUrl": "https://bogusbasin.org/your-mountain/conditions-webcams/",
+        "attribution": "Bogus Basin"
       }
     ],
     "brundage": [
       {
-        "id": "snow",
-        "name": "Snow stake",
-        "imageUrl": "https://brundage.com/webcam/snowcam.jpg",
-        "kind": "stake",
+        "id": "top-bird",
+        "name": "Top Bird",
+        "imageUrl": "https://brundage.com/webcam/bmrsummit.jpg",
+        "kind": "summit",
+        "pageUrl": "https://brundage.com/live-cams/",
+        "attribution": "Brundage Mountain"
+      },
+      {
+        "id": "centennial",
+        "name": "Centennial Express",
+        "imageUrl": "https://brundage.com/webcam/centennialexpresscam.jpg",
+        "kind": "mid",
+        "pageUrl": "https://brundage.com/live-cams/",
+        "attribution": "Brundage Mountain"
+      },
+      {
+        "id": "bear",
+        "name": "Bear lift",
+        "imageUrl": "https://brundage.com/webcam/bmrbear.jpg",
+        "kind": "base",
         "pageUrl": "https://brundage.com/live-cams/",
         "attribution": "Brundage Mountain"
       }
@@ -104,18 +153,19 @@
         "attribution": "Copper Mountain"
       },
       {
-        "id": "center-village",
-        "name": "Center Village",
-        "imageUrl": "https://watch.hdrelay.io/api/public/poster/cam_copper_mountain___center_village_1791904709663",
-        "kind": "base",
+        "id": "union-peak",
+        "name": "Union Peak",
+        "imageUrl": "https://watch.hdrelay.io/api/public/poster/cam_copper_mountain___union_1790871057199",
+        "kind": "summit",
         "pageUrl": "https://www.coppercolorado.com/the-mountain/webcams/",
         "attribution": "Copper Mountain"
       },
       {
-        "id": "excelerator",
-        "name": "Excelerator",
-        "imageUrl": "https://watch.hdrelay.io/api/public/poster/cam_copper_mountain___excelerator_1791911614707",
-        "kind": "mid",
+        "id": "aerie",
+        "name": "Aerie",
+        "imageUrl": "https://img.hdrelay.com/frames/671bcfb507697ecebbaffc13/default/last.jpg",
+        "elevationM": 3414,
+        "kind": "panoramic",
         "pageUrl": "https://www.coppercolorado.com/the-mountain/webcams/",
         "attribution": "Copper Mountain"
       }
@@ -125,6 +175,22 @@
         "id": "ptarmigan",
         "name": "Top of Ptarmigan",
         "imageUrl": "https://eaglecams.ci.juneau.ak.us/eagle-ptarm-top-cam-2.jpeg",
+        "kind": "summit",
+        "pageUrl": "https://skieaglecrest.com/conditions/",
+        "attribution": "Eaglecrest Ski Area · City and Borough of Juneau"
+      },
+      {
+        "id": "ptarmigan-ridge",
+        "name": "Ptarmigan lift line",
+        "imageUrl": "https://eaglecams.ci.juneau.ak.us/eagle-ptarm-top-cam-1.jpeg",
+        "kind": "summit",
+        "pageUrl": "https://skieaglecrest.com/conditions/",
+        "attribution": "Eaglecrest Ski Area · City and Borough of Juneau"
+      },
+      {
+        "id": "ptarmigan-unload",
+        "name": "Ptarmigan unloading area",
+        "imageUrl": "https://eaglecams.ci.juneau.ak.us/eagle-ptarm-top-cam-3.jpeg",
         "kind": "summit",
         "pageUrl": "https://skieaglecrest.com/conditions/",
         "attribution": "Eaglecrest Ski Area · City and Borough of Juneau"
@@ -140,39 +206,24 @@
         "attribution": "Hoodoo Ski Area · Santiam Pass Ski Patrol"
       },
       {
-        "id": "manzanita",
-        "name": "Top of Manzanita",
-        "imageUrl": "https://santiampsp.org/wx/weather3.jpg",
-        "kind": "mid",
+        "id": "ed",
+        "name": "Top of Ed Thurston",
+        "imageUrl": "https://santiampsp.org/wx/weather2.jpg",
+        "elevationM": 1646,
+        "kind": "summit",
         "pageUrl": "https://hoodoo.com/the-mountain/webcams/",
         "attribution": "Hoodoo Ski Area · Santiam Pass Ski Patrol"
       },
       {
-        "id": "base",
-        "name": "Base area",
-        "imageUrl": "https://santiampsp.org/wx/weather16.jpg",
-        "kind": "base",
-        "pageUrl": "https://hoodoo.com/the-mountain/webcams/",
-        "attribution": "Hoodoo Ski Area · Santiam Pass Ski Patrol"
+        "id": "south-summit",
+        "name": "Summit looking south-southeast",
+        "imageUrl": "https://snowgrabber.com/resize.php?src=hoodoo-top-south-southwest.jpg&w=716&h=403&c=center",
+        "kind": "summit",
+        "pageUrl": "https://snowgrabber.com/ski-resort-cams.php?resort=hoodoo&ski-cam-location=OR",
+        "attribution": "Hoodoo Ski Area · SnowGrabber"
       }
     ],
     "killington": [
-      {
-        "id": "north-ridge",
-        "name": "North Ridge",
-        "imageUrl": "https://b15.hdrelay.com/camera/61e3ce02-faaa-4499-a547-6574ef6fa4f6/snapshot",
-        "kind": "mid",
-        "pageUrl": "https://killington.com/webcams",
-        "attribution": "Killington Resort"
-      },
-      {
-        "id": "superstar",
-        "name": "Superstar",
-        "imageUrl": "https://b15.hdrelay.com/camera/a0de9878-d7b7-4906-9e83-536fde35c8a9/snapshot",
-        "kind": "mid",
-        "pageUrl": "https://killington.com/webcams",
-        "attribution": "Killington Resort"
-      },
       {
         "id": "mountain",
         "name": "Mountain view",
@@ -180,22 +231,46 @@
         "kind": "panoramic",
         "pageUrl": "https://killington.com/webcams",
         "attribution": "Killington Resort"
+      },
+      {
+        "id": "panorama",
+        "name": "Killington panorama",
+        "imageUrl": "https://backend.roundshot.com/cams/2017/medium",
+        "kind": "panoramic",
+        "pageUrl": "https://killington.com/webcams",
+        "attribution": "Killington Resort"
+      },
+      {
+        "id": "north-ridge",
+        "name": "North Ridge",
+        "imageUrl": "https://b15.hdrelay.com/camera/61e3ce02-faaa-4499-a547-6574ef6fa4f6/snapshot",
+        "kind": "mid",
+        "pageUrl": "https://killington.com/webcams",
+        "attribution": "Killington Resort"
       }
     ],
     "monarch": [
       {
-        "id": "garfield",
-        "name": "Garfield Ridge",
-        "imageUrl": "https://player.brownrice.com/snapshot/skimonarchgarfield",
-        "kind": "mid",
+        "id": "powder",
+        "name": "Powder Cam",
+        "imageUrl": "https://webcam.io/webcams/z7Arw9/latest_hd.jpg",
+        "kind": "stake",
         "pageUrl": "https://skimonarch.com/conditions/cams/",
         "attribution": "Monarch Mountain"
       },
       {
-        "id": "sundeck",
-        "name": "Sundeck",
-        "imageUrl": "https://player.brownrice.com/snapshot/skimonarchsundeck",
-        "kind": "base",
+        "id": "storm",
+        "name": "Storm Cam · 18-inch butterfly",
+        "imageUrl": "https://webcam.io/webcams/9RmqeM/latest_hd.jpg",
+        "kind": "stake",
+        "pageUrl": "https://skimonarch.com/conditions/cams/",
+        "attribution": "Monarch Mountain"
+      },
+      {
+        "id": "mountain",
+        "name": "Mountain view",
+        "imageUrl": "https://webcam.io/webcams/MwKk2M/latest_hd.jpg",
+        "kind": "panoramic",
         "pageUrl": "https://skimonarch.com/conditions/cams/",
         "attribution": "Monarch Mountain"
       }
@@ -210,17 +285,17 @@
         "attribution": "Mt. Bachelor"
       },
       {
-        "id": "mid",
-        "name": "Mid-mountain",
-        "imageUrl": "https://api.mtbachelor.com/api/v1/cams/mtn/12",
-        "kind": "mid",
+        "id": "cloudchaser",
+        "name": "Top of Cloudchaser",
+        "imageUrl": "https://i.ytimg.com/vi/gAftCYziGW4/maxresdefault_live.jpg",
+        "kind": "summit",
         "pageUrl": "https://www.mtbachelor.com/the-mountain/webcams/",
         "attribution": "Mt. Bachelor"
       },
       {
-        "id": "pine-marten",
-        "name": "Pine Marten Lodge",
-        "imageUrl": "https://api.mtbachelor.com/api/v1/cams/mtn/9",
+        "id": "mid",
+        "name": "Mid-mountain",
+        "imageUrl": "https://api.mtbachelor.com/api/v1/cams/mtn/12",
         "kind": "mid",
         "pageUrl": "https://www.mtbachelor.com/the-mountain/webcams/",
         "attribution": "Mt. Bachelor"
@@ -244,11 +319,11 @@
         "attribution": "Mt. Hood Meadows"
       },
       {
-        "id": "base",
-        "name": "Base area",
-        "imageUrl": "https://api.wetmet.net/widgets/image/frame.php?uid=d7a6360b9dff90024f21fe07423232b5&type=image&format=image.jpg",
-        "kind": "base",
-        "pageUrl": "https://www.skihood.com/mountain-report",
+        "id": "blue",
+        "name": "Top of Blue",
+        "imageUrl": "https://api.wetmet.net/widgets/image/frame.php?uid=333155ae61a4d64093374b5330e94425&type=image&format=image.jpg",
+        "kind": "summit",
+        "pageUrl": "https://www.skihood.com/mountain-report/mountain-cams",
         "attribution": "Mt. Hood Meadows"
       }
     ],
@@ -268,6 +343,14 @@
         "kind": "panoramic",
         "pageUrl": "https://powdermountain.com/conditions",
         "attribution": "Powder Mountain"
+      },
+      {
+        "id": "paradise",
+        "name": "Paradise",
+        "imageUrl": "https://storage.googleapis.com/prism-cam-00112/360.jpg",
+        "kind": "mid",
+        "pageUrl": "https://powdermountain.com/conditions",
+        "attribution": "Powder Mountain"
       }
     ],
     "purgatory": [
@@ -276,6 +359,15 @@
         "name": "Snow stake",
         "imageUrl": "https://player.brownrice.com/snapshot/purgatorysnowstake1",
         "kind": "stake",
+        "pageUrl": "https://www.purgatory.ski/mountain/weather-conditions-webcams/webcams/",
+        "attribution": "Purgatory Resort"
+      },
+      {
+        "id": "legends",
+        "name": "Legends summit",
+        "imageUrl": "https://player.brownrice.com/snapshot/purgatoryraysridge",
+        "elevationM": 3292,
+        "kind": "summit",
         "pageUrl": "https://www.purgatory.ski/mountain/weather-conditions-webcams/webcams/",
         "attribution": "Purgatory Resort"
       },
@@ -296,6 +388,22 @@
         "kind": "summit",
         "pageUrl": "https://sierraattahoe.com/live-cams/",
         "attribution": "Sierra-at-Tahoe"
+      },
+      {
+        "id": "grandview",
+        "name": "Grandview Express",
+        "imageUrl": "https://i.ytimg.com/vi/adxDs4z-y34/maxresdefault_live.jpg",
+        "kind": "mid",
+        "pageUrl": "https://sierraattahoe.com/live-cams/",
+        "attribution": "Sierra-at-Tahoe"
+      },
+      {
+        "id": "west-bowl",
+        "name": "West Bowl",
+        "imageUrl": "https://i.ytimg.com/vi/4Ue3Ph-kJAc/maxresdefault_live.jpg",
+        "kind": "mid",
+        "pageUrl": "https://sierraattahoe.com/live-cams/",
+        "attribution": "Sierra-at-Tahoe"
       }
     ],
     "ski-santa-fe": [
@@ -308,18 +416,18 @@
         "attribution": "Ski Santa Fe"
       },
       {
-        "id": "base",
-        "name": "Base lodge",
-        "imageUrl": "https://player.brownrice.com/snapshot/santafe",
-        "kind": "base",
-        "pageUrl": "https://www.skisantafe.com/conditions/webcams",
-        "attribution": "Ski Santa Fe"
-      },
-      {
         "id": "millennium",
         "name": "Millennium lift",
         "imageUrl": "https://player.brownrice.com/snapshot/santafechair5",
         "kind": "mid",
+        "pageUrl": "https://www.skisantafe.com/conditions/webcams",
+        "attribution": "Ski Santa Fe"
+      },
+      {
+        "id": "base",
+        "name": "Base lodge",
+        "imageUrl": "https://player.brownrice.com/snapshot/santafe",
+        "kind": "base",
         "pageUrl": "https://www.skisantafe.com/conditions/webcams",
         "attribution": "Ski Santa Fe"
       }
@@ -334,18 +442,18 @@
         "attribution": "Snowbird"
       },
       {
-        "id": "mineral",
-        "name": "Mineral Basin",
-        "imageUrl": "https://manage.hdrelay.com/snapshot/5780754f-8da1-4223-ab8a-6755d84cbc10",
-        "kind": "mid",
+        "id": "hidden-peak",
+        "name": "Hidden Peak",
+        "imageUrl": "https://backend.roundshot.com/cams/44cfff4ff2a218a1178dbb105d95846a/medium",
+        "kind": "summit",
         "pageUrl": "https://www.snowbird.com/the-mountain/webcams/view-all-webcams/",
         "attribution": "Snowbird"
       },
       {
-        "id": "peruvian",
-        "name": "Peruvian Gulch",
-        "imageUrl": "https://b15.hdrelay.com/camera/544432bd-3910-4888-aa9f-14b6f51a7eb5/snapshot",
-        "kind": "mid",
+        "id": "hidden-peak-360",
+        "name": "Hidden Peak 360°",
+        "imageUrl": "https://backend.roundshot.com/cams/09123258cc29cd6e86d3af9a3836c150/optional",
+        "kind": "panoramic",
         "pageUrl": "https://www.snowbird.com/the-mountain/webcams/view-all-webcams/",
         "attribution": "Snowbird"
       }
@@ -356,6 +464,22 @@
         "name": "Poco snow stake",
         "imageUrl": "https://tsvweather.brownrice.com/img/poco.jpg",
         "kind": "stake",
+        "pageUrl": "https://www.skitaos.com/weather",
+        "attribution": "Taos Ski Valley"
+      },
+      {
+        "id": "highline",
+        "name": "Highline Ridge",
+        "imageUrl": "https://player.brownrice.com/snapshot/tsvridge",
+        "kind": "summit",
+        "pageUrl": "https://www.skitaos.com/weather",
+        "attribution": "Taos Ski Valley"
+      },
+      {
+        "id": "kachina",
+        "name": "Kachina Basin",
+        "imageUrl": "https://player.brownrice.com/snapshot/tsvbav",
+        "kind": "mid",
         "pageUrl": "https://www.skitaos.com/weather",
         "attribution": "Taos Ski Valley"
       }
@@ -378,10 +502,10 @@
         "attribution": "Timberline Lodge"
       },
       {
-        "id": "summit-pass",
-        "name": "Summit Pass",
-        "imageUrl": "https://timberlinelodge.com/snowcameras/summit.jpg",
-        "kind": "base",
+        "id": "pucci",
+        "name": "Pucci",
+        "imageUrl": "https://timberlinelodge.com/snowcameras/pucci.jpg",
+        "kind": "mid",
         "pageUrl": "https://timberlinelodge.com/webcams/",
         "attribution": "Timberline Lodge"
       }
@@ -414,6 +538,22 @@
     ],
     "whitefish": [
       {
+        "id": "stumpy",
+        "name": "Summit snow stake",
+        "imageUrl": "https://skiwhitefish.com/inbound/cams/2425_StumpyCam.jpg",
+        "kind": "stake",
+        "pageUrl": "https://skiwhitefish.com/webcams/",
+        "attribution": "Whitefish Mountain Resort"
+      },
+      {
+        "id": "summit",
+        "name": "Summit panorama",
+        "imageUrl": "https://backend.roundshot.com/cams/19bbc62d60b23cf8e9fbdbddb275e7e8/optional",
+        "kind": "panoramic",
+        "pageUrl": "https://skiwhitefish.com/webcams/",
+        "attribution": "Whitefish Mountain Resort"
+      },
+      {
         "id": "plaza",
         "name": "Lift Plaza",
         "imageUrl": "https://skiwhitefish.com/inbound/cams/hellroaring_chalet.jpg",
@@ -424,10 +564,26 @@
     ],
     "wolf-creek": [
       {
+        "id": "summit",
+        "name": "Treasure Stoke summit",
+        "imageUrl": "https://player.brownrice.com/snapshot/wolfcreeksummit",
+        "kind": "summit",
+        "pageUrl": "https://wolfcreekski.com/wcs-snow-report/",
+        "attribution": "Wolf Creek Ski Area"
+      },
+      {
         "id": "treasure",
         "name": "Treasure",
         "imageUrl": "https://player.brownrice.com/snapshot/wolfcreektreasure",
         "kind": "mid",
+        "pageUrl": "https://wolfcreekski.com/wcs-snow-report/",
+        "attribution": "Wolf Creek Ski Area"
+      },
+      {
+        "id": "treasure-line",
+        "name": "Treasure Stoke lift line",
+        "imageUrl": "https://player.brownrice.com/snapshot/wolfcreektresurlift",
+        "kind": "base",
         "pageUrl": "https://wolfcreekski.com/wcs-snow-report/",
         "attribution": "Wolf Creek Ski Area"
       }
@@ -442,18 +598,20 @@
         "attribution": "Big White Ski Resort"
       },
       {
-        "id": "cliff",
-        "name": "The Cliff",
-        "imageUrl": "https://www.bigwhite.com/sites/default/files/cliff_792.jpg",
-        "kind": "mid",
+        "id": "gem-lake-top",
+        "name": "Gem Lake Express summit",
+        "imageUrl": "https://www.bigwhite.com/images/webcams/desktop/gemlake.jpg",
+        "elevationM": 2222,
+        "kind": "summit",
         "pageUrl": "https://www.bigwhite.com/mountain-conditions/webcams",
         "attribution": "Big White Ski Resort"
       },
       {
-        "id": "village",
-        "name": "The Village",
-        "imageUrl": "https://www.bigwhite.com/sites/default/files/village_794.jpg",
-        "kind": "base",
+        "id": "bullet",
+        "name": "Bullet Express",
+        "imageUrl": "https://www.bigwhite.com/images/webcams/desktop/bullet.jpg",
+        "elevationM": 2195,
+        "kind": "summit",
         "pageUrl": "https://www.bigwhite.com/mountain-conditions/webcams",
         "attribution": "Big White Ski Resort"
       }
@@ -502,10 +660,10 @@
         "attribution": "Kicking Horse Mountain Resort"
       },
       {
-        "id": "base",
-        "name": "Base area",
-        "imageUrl": "https://secure.skircr.com/cams/khcam2/basecam.jpg",
-        "kind": "base",
+        "id": "stairway",
+        "name": "Stairway to Heaven",
+        "imageUrl": "https://secure.skircr.com/cams/khcam5/stairway.jpg",
+        "kind": "summit",
         "pageUrl": "https://kickinghorseresort.com/conditions/mountain-cam/",
         "attribution": "Kicking Horse Mountain Resort"
       }
@@ -546,21 +704,20 @@
         "attribution": "Lake Louise Ski Resort"
       },
       {
-        "id": "whitehorn",
-        "name": "Whitehorn Bistro patio",
-        "imageUrl": "https://cams.skilouise.com/cam7.jpg",
-        "elevationM": 2042,
-        "kind": "mid",
+        "id": "ptarmigan-panorama",
+        "name": "Ptarmigan 360° panorama",
+        "imageUrl": "https://backend.roundshot.com/cams/7a0b7f7cb7398f6f9a55fd5340e453b0/thumbnail",
+        "kind": "panoramic",
         "pageUrl": "https://www.skilouise.com/mountain-cam/",
-        "attribution": "Lake Louise Ski Resort"
+        "attribution": "Lake Louise Ski Resort · Roundshot"
       },
       {
-        "id": "base",
-        "name": "Base area",
-        "imageUrl": "https://cams.skilouise.com/cam2.jpg",
-        "kind": "base",
+        "id": "pipestone",
+        "name": "Pipestone summit",
+        "imageUrl": "https://player.brownrice.com/snapshot/lakelouisepipestonetop",
+        "kind": "summit",
         "pageUrl": "https://www.skilouise.com/mountain-cam/",
-        "attribution": "Lake Louise Ski Resort"
+        "attribution": "Lake Louise Ski Resort · Brownrice"
       }
     ],
     "mont-sainte-anne": [
@@ -581,12 +738,22 @@
         "attribution": "Mont-Sainte-Anne"
       },
       {
-        "id": "base",
-        "name": "Base versant sud",
-        "imageUrl": "https://secure.skircr.com/cams/msacam2/image.jpg",
-        "kind": "base",
-        "pageUrl": "https://mont-sainte-anne.com/",
+        "id": "expert",
+        "name": "Secteur expert",
+        "imageUrl": "https://secure.skircr.com/cams/msacam5/image.jpg",
+        "kind": "mid",
+        "pageUrl": "https://mont-sainte-anne.com/webcams-ski-alpin/",
         "attribution": "Mont-Sainte-Anne"
+      }
+    ],
+    "mt-norquay": [
+      {
+        "id": "norquay",
+        "name": "Mount Norquay panorama",
+        "imageUrl": "https://api.skaping.com/smLPA-pXIuF-y7Tnn-2kFGW/media/latest/large.jpg",
+        "kind": "panoramic",
+        "pageUrl": "https://www.skaping.com/banff/mount-norquay",
+        "attribution": "Mt. Norquay · Skaping"
       }
     ],
     "red-mountain": [
@@ -607,10 +774,10 @@
         "attribution": "RED Mountain Resort"
       },
       {
-        "id": "base",
-        "name": "Base lodge",
-        "imageUrl": "https://weather-redresort-com.b-cdn.net/cams/redbasecam700.jpg",
-        "kind": "base",
+        "id": "buffalo-ridge",
+        "name": "Buffalo Ridge and Grey Mountain",
+        "imageUrl": "https://weather-redresort-com.b-cdn.net/cams/greycam.jpg",
+        "kind": "panoramic",
         "pageUrl": "https://www.redresort.com/report/?cams",
         "attribution": "RED Mountain Resort"
       }
@@ -625,11 +792,19 @@
         "attribution": "SilverStar Mountain Resort"
       },
       {
-        "id": "village",
-        "name": "Village",
-        "imageUrl": "https://s3-us-west-2.amazonaws.com/skisilverstar.webcams/webcams/webcam.jpg",
-        "kind": "base",
-        "pageUrl": "https://www.skisilverstar.com/the-mountain/webcams/",
+        "id": "summit-panorama",
+        "name": "Summit panorama",
+        "imageUrl": "https://silverstar.panocloud.webcam/panorama1.jpg",
+        "kind": "panoramic",
+        "pageUrl": "https://www.skicam.app/resort-cameras/silverstar/",
+        "attribution": "SilverStar Mountain Resort"
+      },
+      {
+        "id": "silver-woods",
+        "name": "Top of Silver Woods",
+        "imageUrl": "https://s3-us-west-2.amazonaws.com/skisilverstar.webcams/webcams/silverwoods.jpg",
+        "kind": "summit",
+        "pageUrl": "https://www.skicam.app/resort-cameras/silverstar/",
         "attribution": "SilverStar Mountain Resort"
       }
     ],
@@ -643,11 +818,19 @@
         "attribution": "Station touristique Stoneham"
       },
       {
-        "id": "base",
-        "name": "Secteur de la base",
-        "imageUrl": "https://secure.skircr.com/cams/stocam1/image.jpg",
-        "kind": "base",
-        "pageUrl": "https://ski-stoneham.com/",
+        "id": "montagne-1",
+        "name": "Sommet montagne 1",
+        "imageUrl": "https://secure.skircr.com/cams/stocam2/image.jpg",
+        "kind": "summit",
+        "pageUrl": "https://ski-stoneham.com/webcams/",
+        "attribution": "Station touristique Stoneham"
+      },
+      {
+        "id": "montagne-4",
+        "name": "Sommet montagne 4",
+        "imageUrl": "https://secure.skircr.com/cams/stocam4/image.jpg",
+        "kind": "summit",
+        "pageUrl": "https://ski-stoneham.com/webcams/",
         "attribution": "Station touristique Stoneham"
       }
     ],
@@ -669,10 +852,10 @@
         "attribution": "Whitewater Mountain Resort"
       },
       {
-        "id": "lodge",
-        "name": "Lodge",
-        "imageUrl": "https://webcams.skiwhitewater.com/webcams/lodge/current.jpg",
-        "kind": "base",
+        "id": "glory",
+        "name": "Glory Ridge",
+        "imageUrl": "https://webcams.skiwhitewater.com/webcams/glory/current.jpg",
+        "kind": "mid",
         "pageUrl": "https://whitewatermountainresort.com/webcams/",
         "attribution": "Whitewater Mountain Resort"
       }
@@ -697,13 +880,13 @@
         "attribution": "Alta Badia"
       },
       {
-        "id": "janin",
-        "name": "Colfosco · Janin",
-        "imageUrl": "https://wtvhspt.feratel.com/hotspot/35/6329/0.jpeg",
-        "elevationM": 1655,
-        "kind": "base",
+        "id": "piz-la-ila",
+        "name": "La Villa · Piz La Ila",
+        "imageUrl": "https://wtvhspt.feratel.com/hotspot/35/6323/0.jpeg",
+        "elevationM": 2077,
+        "kind": "summit",
         "pageUrl": "https://www.altabadia.org/it/webcam-alta-badia-live",
-        "attribution": "Alta Badia"
+        "attribution": "Alta Badia · Feratel"
       }
     ],
     "cervinia": [
@@ -716,32 +899,25 @@
         "attribution": "Cervino Ski Paradise"
       },
       {
-        "id": "plan-maison",
-        "name": "Plan Maison",
-        "imageUrl": "https://cervinia-api.devtherocks.it/api/webcam/CEWC_AREA_PLANMAISON.jpg",
-        "kind": "mid",
-        "pageUrl": "https://www.cervinia.it/webcam/",
-        "attribution": "Cervino Ski Paradise"
+        "id": "bec-carre",
+        "name": "Bec Carré",
+        "imageUrl": "https://live-image.panomax.com/cams/1256/recent_reduced.jpg",
+        "elevationM": 2896,
+        "kind": "summit",
+        "pageUrl": "https://www.matterhornparadise.ch/en/information/webcams",
+        "attribution": "Cervino Ski Paradise · Panomax"
       },
       {
-        "id": "cretaz",
-        "name": "Cretaz",
-        "imageUrl": "https://cervinia-api.devtherocks.it/api/webcam/CEWC_AREA_CRETAZ.jpg",
-        "kind": "base",
-        "pageUrl": "https://www.cervinia.it/webcam/",
-        "attribution": "Cervino Ski Paradise"
+        "id": "plateau-rosa-pano",
+        "name": "Plateau Rosà panorama",
+        "imageUrl": "https://live-image.panomax.com/cams/931/recent_reduced.jpg",
+        "elevationM": 3480,
+        "kind": "panoramic",
+        "pageUrl": "https://www.matterhornparadise.ch/en/information/webcams",
+        "attribution": "Cervino Ski Paradise · Panomax"
       }
     ],
     "courmayeur": [
-      {
-        "id": "checrouit",
-        "name": "Col Chécrouit",
-        "imageUrl": "https://wtvpict.feratel.com/picture/38/6359.jpeg",
-        "elevationM": 2255,
-        "kind": "mid",
-        "pageUrl": "https://www.courmayeur-montblanc.com/meteo-cam/",
-        "attribution": "Courmayeur Mont Blanc"
-      },
       {
         "id": "val-veny",
         "name": "Val Veny",
@@ -750,6 +926,24 @@
         "kind": "panoramic",
         "pageUrl": "https://www.courmayeur-montblanc.com/meteo-cam/",
         "attribution": "Courmayeur Mont Blanc"
+      },
+      {
+        "id": "helbronner",
+        "name": "Punta Helbronner",
+        "imageUrl": "https://live-image.panomax.com/cams/1437/recent_reduced.jpg",
+        "elevationM": 3462,
+        "kind": "summit",
+        "pageUrl": "https://www.courmayeur-montblanc.com/meteo-cam/",
+        "attribution": "Courmayeur Mont Blanc · Panomax"
+      },
+      {
+        "id": "youla",
+        "name": "Youla",
+        "imageUrl": "https://live-image.panomax.com/cams/1104/recent_reduced.jpg",
+        "elevationM": 2624,
+        "kind": "summit",
+        "pageUrl": "https://www.courmayeur-montblanc.com/meteo-cam/",
+        "attribution": "Courmayeur Mont Blanc · Panomax"
       }
     ],
     "ischgl": [
@@ -763,11 +957,20 @@
         "attribution": "Ischgl · Silvretta Arena"
       },
       {
-        "id": "dorf",
-        "name": "Ischgl Dorf",
-        "imageUrl": "https://www.ischgl.com/var/webcams/124696581-thumbnail-1920x570.jpg",
-        "elevationM": 1400,
-        "kind": "base",
+        "id": "greitspitz",
+        "name": "Greitspitz",
+        "imageUrl": "https://www.ischgl.com/var/webcams/100000136.jpg",
+        "elevationM": 2872,
+        "kind": "summit",
+        "pageUrl": "https://www.ischgl.com/en/plan-your-trip/webcams",
+        "attribution": "Ischgl · Silvretta Arena"
+      },
+      {
+        "id": "piz-val-gronda",
+        "name": "Piz Val Gronda",
+        "imageUrl": "https://www.ischgl.com/var/webcams/100163839-thumbnail-1920x570.jpg",
+        "elevationM": 2812,
+        "kind": "summit",
         "pageUrl": "https://www.ischgl.com/en/plan-your-trip/webcams",
         "attribution": "Ischgl · Silvretta Arena"
       }
@@ -814,6 +1017,14 @@
         "kind": "panoramic",
         "pageUrl": "https://www.la-plagne.com/decouvrir-la-plagne/domaine-skiable/webcams",
         "attribution": "La Plagne"
+      },
+      {
+        "id": "grande-rochette",
+        "name": "Grande Rochette",
+        "imageUrl": "https://app.webcam-hd.com/tnm/ibox/ftpcam/small_la-plagne_la-grande-rochette.jpg",
+        "kind": "summit",
+        "pageUrl": "https://www.la-plagne.com/decouvrir-la-plagne/domaine-skiable/webcams",
+        "attribution": "La Plagne · Webcam HD"
       }
     ],
     "lech-zurs": [
@@ -834,6 +1045,15 @@
         "kind": "panoramic",
         "pageUrl": "https://www.skiarlberg.at/en/lech-zuers/live-info/webcams",
         "attribution": "Ski Arlberg · Lech Zürs"
+      },
+      {
+        "id": "trittkopf",
+        "name": "Zürs · Trittkopf",
+        "imageUrl": "https://wtvpict.feratel.com/picture/35/5811.jpeg",
+        "elevationM": 2423,
+        "kind": "summit",
+        "pageUrl": "https://www.skiarlberg.at/en/lech-zuers/live-info/webcams",
+        "attribution": "Ski Arlberg · Feratel"
       }
     ],
     "madonna-di-campiglio": [
@@ -844,6 +1064,24 @@
         "kind": "panoramic",
         "pageUrl": "https://www.campigliodolomiti.it/en/live-info/webcam",
         "attribution": "Funivie Madonna di Campiglio"
+      },
+      {
+        "id": "groste",
+        "name": "Grostè",
+        "imageUrl": "https://live-image.panomax.com/cams/1267/recent_reduced.jpg",
+        "elevationM": 2460,
+        "kind": "summit",
+        "pageUrl": "https://www.skiresort.com/en/ski-resort/madonna-di-campiglio-pinzolo-folgarida-marilleva/webcams/",
+        "attribution": "Madonna di Campiglio · Panomax"
+      },
+      {
+        "id": "pradalago",
+        "name": "Pradalago",
+        "imageUrl": "https://live-image.panomax.com/cams/1023/recent_reduced.jpg",
+        "elevationM": 2110,
+        "kind": "panoramic",
+        "pageUrl": "https://www.skiresort.com/en/ski-resort/madonna-di-campiglio-pinzolo-folgarida-marilleva/webcams/",
+        "attribution": "Madonna di Campiglio · Panomax"
       }
     ],
     "obertauern": [
@@ -857,24 +1095,79 @@
         "attribution": "Obertauern"
       },
       {
-        "id": "seekar",
-        "name": "Seekar",
-        "imageUrl": "https://www.ski-obertauern.at/fileadmin/Webcam/obertauern1.jpg",
-        "elevationM": 1900,
-        "kind": "mid",
+        "id": "hundskogel",
+        "name": "Hundskogel",
+        "imageUrl": "https://live-image.panomax.com/cams/5798/recent_reduced.jpg",
+        "elevationM": 2135,
+        "kind": "summit",
         "pageUrl": "https://www.obertauern.com/winter/service-info/webcams.html",
-        "attribution": "Obertauern"
+        "attribution": "Obertauern · Panomax"
+      },
+      {
+        "id": "gamsleiten-panorama",
+        "name": "Gamsleiten 1",
+        "imageUrl": "https://live-image.panomax.com/cams/5789/recent_reduced.jpg",
+        "elevationM": 1970,
+        "kind": "panoramic",
+        "pageUrl": "https://www.obertauern.com/winter/service-info/webcams.html",
+        "attribution": "Obertauern · Panomax"
+      }
+    ],
+    "saalbach": [
+      {
+        "id": "schattberg",
+        "name": "Schattberg Ost",
+        "imageUrl": "https://live-image.panomax.com/cams/1306/recent_reduced.jpg",
+        "elevationM": 2020,
+        "kind": "summit",
+        "pageUrl": "https://www.saalbach.com/en/live-info/livecams",
+        "attribution": "Skicircus Saalbach Hinterglemm Leogang Fieberbrunn · Panomax"
+      },
+      {
+        "id": "zwoelferkogel",
+        "name": "Hinterglemm · Zwölferkogel",
+        "imageUrl": "https://live-image.panomax.com/cams/1304/recent_reduced.jpg",
+        "elevationM": 1984,
+        "kind": "summit",
+        "pageUrl": "https://www.saalbach.com/en/live-info/livecams",
+        "attribution": "Skicircus Saalbach Hinterglemm Leogang Fieberbrunn · Panomax"
+      },
+      {
+        "id": "asitz",
+        "name": "Leogang · Großer Asitz",
+        "imageUrl": "https://live-image.panomax.com/cams/3884/recent_reduced.jpg",
+        "kind": "summit",
+        "pageUrl": "https://www.saalbach.com/en/live-info/livecams",
+        "attribution": "Skicircus Saalbach Hinterglemm Leogang Fieberbrunn · Panomax"
       }
     ],
     "solden": [
       {
-        "id": "rettenbach",
-        "name": "Rettenbach glacier",
-        "imageUrl": "https://panodata.panomax.com/cams/196/recent_default.jpg",
-        "elevationM": 2680,
+        "id": "tiefenbach",
+        "name": "Tiefenbach glacier summit",
+        "imageUrl": "https://panodata.panomax.com/cams/6660/recent_default.jpg",
+        "elevationM": 3250,
+        "kind": "summit",
+        "pageUrl": "https://www.soelden.com/de/live-infos/livecams",
+        "attribution": "Sölden · Ötztal Tourismus"
+      },
+      {
+        "id": "schwarze-schneid",
+        "name": "Schwarze Schneid midstation",
+        "imageUrl": "https://panodata.panomax.com/cams/216/recent_default.jpg",
+        "elevationM": 3000,
         "kind": "panoramic",
         "pageUrl": "https://www.soelden.com/de/live-infos/livecams",
         "attribution": "Sölden · Ötztal Tourismus"
+      },
+      {
+        "id": "gaislachkogl",
+        "name": "Gaislachkogl",
+        "imageUrl": "https://wtvpict.feratel.com/picture/35/5761.jpeg",
+        "elevationM": 3048,
+        "kind": "summit",
+        "pageUrl": "https://www.soelden.com/de/live-infos/livecams",
+        "attribution": "Sölden · Feratel"
       }
     ],
     "st-moritz": [
@@ -893,6 +1186,15 @@
         "kind": "panoramic",
         "pageUrl": "https://www.engadin.ch/en/reports/webcams",
         "attribution": "Engadin Tourismus · St. Moritz"
+      },
+      {
+        "id": "piz-nair",
+        "name": "Piz Nair",
+        "imageUrl": "https://wtvpict.feratel.com/picture/35/4000.jpeg",
+        "elevationM": 3057,
+        "kind": "summit",
+        "pageUrl": "https://www.engadin.ch/en/reports/webcams",
+        "attribution": "Engadin Tourismus · St. Moritz"
       }
     ],
     "val-gardena": [
@@ -905,20 +1207,20 @@
         "attribution": "Val Gardena"
       },
       {
-        "id": "col-raiser",
-        "name": "Col Raiser",
-        "imageUrl": "https://wtvpict.feratel.com/picture/37/6345.jpeg",
-        "kind": "mid",
-        "pageUrl": "https://www.valgardena.it/de/webcams-groeden/",
-        "attribution": "Val Gardena"
-      },
-      {
         "id": "piz-sella",
         "name": "Piz Sella",
         "imageUrl": "https://wtvpano.feratel.com/pano/10/6342.jpeg",
         "kind": "panoramic",
         "pageUrl": "https://www.valgardena.it/de/webcams-groeden/",
         "attribution": "Val Gardena"
+      },
+      {
+        "id": "seceda",
+        "name": "Seceda",
+        "imageUrl": "https://wtvpict.feratel.com/picture/35/6344.jpeg",
+        "kind": "summit",
+        "pageUrl": "https://www.valgardena.it/de/webcams-groeden/",
+        "attribution": "Val Gardena · Feratel"
       }
     ],
     "asahidake": [
@@ -931,7 +1233,34 @@
         "attribution": "Asahidake Ropeway"
       }
     ],
+    "kamui-ski-links": [
+      {
+        "id": "snowfall",
+        "name": "Kamui snow gauge",
+        "imageUrl": "https://skiday.app/kZqeo91wlEjhcbAFKn7Y/869223040360529/images/latest",
+        "elevationM": 148,
+        "kind": "stake",
+        "pageUrl": "https://taisetsu-kamui.jp/features/37574",
+        "attribution": "Kamui Ski Links · Hokkaido Tourism · SKIDAY"
+      },
+      {
+        "id": "summit",
+        "name": "Summit chairlift",
+        "imageUrl": "https://www.kamui-skilinks.com/api/live-camera/",
+        "kind": "summit",
+        "pageUrl": "https://www.kamui-skilinks.com/today/",
+        "attribution": "Kamui Ski Links"
+      }
+    ],
     "kiroro": [
+      {
+        "id": "snow",
+        "name": "24-hour snow gauge",
+        "imageUrl": "https://i.ytimg.com/vi/Y3bXHw8TA2o/maxresdefault_live.jpg",
+        "kind": "stake",
+        "pageUrl": "https://www.kiroro.co.jp/livecamera/",
+        "attribution": "Kiroro Resort"
+      },
       {
         "id": "asari",
         "name": "Asari Peak",
@@ -947,17 +1276,18 @@
         "kind": "mid",
         "pageUrl": "https://www.kiroro.co.jp/livecamera/",
         "attribution": "Kiroro Resort"
-      },
-      {
-        "id": "center",
-        "name": "Mountain Center",
-        "imageUrl": "https://www.kiroro.co.jp/wp-content/themes/kiroro_new_v2/_template/getlivecameraimage3.php",
-        "kind": "base",
-        "pageUrl": "https://www.kiroro.co.jp/livecamera/",
-        "attribution": "Kiroro Resort"
       }
     ],
     "madarao": [
+      {
+        "id": "snow",
+        "name": "Madarao base area snow gauge",
+        "imageUrl": "https://skiday.app/hBTENOfbwkNxaLoxrXAH/869223040349118/images/latest",
+        "elevationM": 992,
+        "kind": "stake",
+        "pageUrl": "https://www.madarao.jp/ski/live-camera",
+        "attribution": "Madarao Mountain Resort · SKIDAY"
+      },
       {
         "id": "center",
         "name": "Information Center",
@@ -985,11 +1315,12 @@
         "attribution": "Nozawa Onsen Snow Resort"
       },
       {
-        "id": "hikage",
-        "name": "Hikage",
-        "imageUrl": "https://nozawaski.sakura.ne.jp/livecam/hikage.jpg",
-        "kind": "base",
-        "pageUrl": "https://en.nozawaski.com/the-mountain/moutain-info/livecams/",
+        "id": "paradise",
+        "name": "Paradise slope",
+        "imageUrl": "https://nozawaski.sakura.ne.jp/livecam/paradise.jpg",
+        "elevationM": 1230,
+        "kind": "mid",
+        "pageUrl": "https://nozawaski.com/winter/course/livecam_map/",
         "attribution": "Nozawa Onsen Snow Resort"
       }
     ],
@@ -1001,6 +1332,14 @@
         "kind": "stake",
         "pageUrl": "https://rusutsu.com/en/live-mountain-cams/",
         "attribution": "Rusutsu Resort"
+      },
+      {
+        "id": "west-mountain",
+        "name": "West Mountain",
+        "imageUrl": "https://snowgrabber.com/resize.php?src=rusutsu-west-mountain.jpg&w=1476",
+        "kind": "panoramic",
+        "pageUrl": "https://snowgrabber.com/ski-resort-cams-single.php?resort=rusutsu&ski-cam-location=JPN&ski-webcam=rusutsu-west-mountain",
+        "attribution": "Rusutsu Resort · SnowGrabber"
       }
     ],
     "brighton": [
@@ -1013,17 +1352,17 @@
         "attribution": "Brighton Resort"
       },
       {
+        "id": "milly",
+        "name": "Milly Express",
+        "imageUrl": "https://snowgrabber.com/resize.php?src=brighton-milly-express.jpg&w=716&h=403&c=center",
+        "kind": "mid",
+        "pageUrl": "https://snowgrabber.com/ski-resort-cams.php?resort=brighton-mountain-resort&ski-cam-location=UT",
+        "attribution": "Brighton Resort · SnowGrabber"
+      },
+      {
         "id": "majestic",
         "name": "Bottom of Majestic",
         "imageUrl": "https://i.ytimg.com/vi/Y4jUF38n3gM/maxresdefault_live.jpg",
-        "kind": "base",
-        "pageUrl": "https://www.brightonresort.com/conditions",
-        "attribution": "Brighton Resort"
-      },
-      {
-        "id": "molly",
-        "name": "Molly Green’s",
-        "imageUrl": "https://i.ytimg.com/vi/uZ24vqOWEkQ/maxresdefault_live.jpg",
         "kind": "base",
         "pageUrl": "https://www.brightonresort.com/conditions",
         "attribution": "Brighton Resort"
@@ -1039,17 +1378,17 @@
         "attribution": "Solitude · Ski Utah"
       },
       {
+        "id": "powderhorn",
+        "name": "Top of Powderhorn",
+        "imageUrl": "https://i.ytimg.com/vi/xNER0JHrqLg/maxresdefault_live.jpg",
+        "kind": "summit",
+        "pageUrl": "https://www.solitudemountain.com/mountain-and-village/webcams",
+        "attribution": "Solitude Mountain Resort"
+      },
+      {
         "id": "sunshine",
         "name": "Sunshine Bowl",
         "imageUrl": "https://www.skiutah.com/files/blob/webcam/1100553518",
-        "kind": "mid",
-        "pageUrl": "https://www.skiutah.com/view-mountain-cams/",
-        "attribution": "Solitude · Ski Utah"
-      },
-      {
-        "id": "summit",
-        "name": "Summit Express lift line",
-        "imageUrl": "https://www.skiutah.com/files/blob/webcam/1952754824",
         "kind": "mid",
         "pageUrl": "https://www.skiutah.com/view-mountain-cams/",
         "attribution": "Solitude · Ski Utah"
@@ -1073,10 +1412,10 @@
         "attribution": "Park City Mountain"
       },
       {
-        "id": "lookout",
-        "name": "Lookout Cabin",
-        "imageUrl": "https://player.brownrice.com/snapshot/parkcitylookoutcabin",
-        "kind": "mid",
+        "id": "orange-bubble",
+        "name": "Top of Orange Bubble Express",
+        "imageUrl": "https://player.brownrice.com/snapshot/parkcitytopobx",
+        "kind": "summit",
         "pageUrl": "https://www.parkcitymountain.com/the-mountain/mountain-conditions/mountain-cams.aspx",
         "attribution": "Park City Mountain"
       }
@@ -1129,15 +1468,32 @@
         "attribution": "Snowbasin Resort"
       },
       {
-        "id": "middle-bowl",
-        "name": "Middle Bowl base",
-        "imageUrl": "https://b15.hdrelay.com/camera/62101a0b8db58d080b9eac83/snapshot",
-        "kind": "mid",
+        "id": "ogden",
+        "name": "Mount Ogden",
+        "imageUrl": "https://app.prismcam.com/public/helpers/realtime_preview.php?c=54&s=720",
+        "elevationM": 2379,
+        "kind": "panoramic",
         "pageUrl": "https://www.snowbasin.com/the-mountain/web-cams/",
         "attribution": "Snowbasin Resort"
       }
     ],
     "sundance": [
+      {
+        "id": "mandan",
+        "name": "Mandan summit",
+        "imageUrl": "https://watch.hdrelay.io/api/public/poster/cam_sundance_mountain___mandan_summit_1781718266360",
+        "kind": "summit",
+        "pageUrl": "https://www.sundanceresort.com/webcams/",
+        "attribution": "Sundance Mountain Resort"
+      },
+      {
+        "id": "bearclaw",
+        "name": "Bearclaw summit",
+        "imageUrl": "https://app.prismcam.com/public/helpers/realtime_preview.php?c=74&s=720",
+        "kind": "summit",
+        "pageUrl": "https://www.sundanceresort.com/webcams/",
+        "attribution": "Sundance Mountain Resort"
+      },
       {
         "id": "base",
         "name": "Sundance base",
@@ -1273,6 +1629,14 @@
         "kind": "panoramic",
         "pageUrl": "https://www.aspensnowmass.com/four-mountains/mountain-cams",
         "attribution": "Aspen Snowmass"
+      },
+      {
+        "id": "highland-bowl",
+        "name": "Highland Bowl",
+        "imageUrl": "https://backend.roundshot.com/cams/3d9af2719f79f6c4447593172a4f5c6a/medium",
+        "kind": "panoramic",
+        "pageUrl": "https://www.aspensnowmass.com/four-mountains/aspen-highlands/mountain-cams",
+        "attribution": "Aspen Snowmass"
       }
     ],
     "aspen-mountain": [
@@ -1292,6 +1656,14 @@
         "kind": "panoramic",
         "pageUrl": "https://www.aspensnowmass.com/four-mountains/mountain-cams",
         "attribution": "Aspen Snowmass"
+      },
+      {
+        "id": "ajax",
+        "name": "Aspen Mountain from town",
+        "imageUrl": "https://www.coloradowebcam.net/webcam/aspenmtn/current.jpg",
+        "kind": "panoramic",
+        "pageUrl": "https://www.coloradowebcam.net/index.php/webcamlocations/aspen-snowmass-webcams",
+        "attribution": "Aspen Mountain · Colorado Webcam"
       }
     ],
     "buttermilk": [
@@ -1324,20 +1696,20 @@
         "attribution": "Breckenridge Ski Resort"
       },
       {
-        "id": "peak-7",
-        "name": "Peak 7",
-        "imageUrl": "https://player.brownrice.com/snapshot/breckenridge7",
-        "kind": "mid",
-        "pageUrl": "https://www.breckenridge.com/the-mountain/mountain-conditions/mountain-cams.aspx",
-        "attribution": "Breckenridge Ski Resort"
-      },
-      {
         "id": "peak-8",
         "name": "Peak 8 from Peak 9",
         "imageUrl": "https://player.brownrice.com/snapshot/breckenridge9",
         "kind": "panoramic",
         "pageUrl": "https://www.breckenridge.com/the-mountain/mountain-conditions/mountain-cams.aspx",
         "attribution": "Breckenridge Ski Resort"
+      },
+      {
+        "id": "mountain-view",
+        "name": "Ski area from Breckenridge",
+        "imageUrl": "https://i.ytimg.com/vi/mHTTPNYltZo/maxresdefault_live.jpg",
+        "kind": "panoramic",
+        "pageUrl": "https://www.peakcam.io/resorts/breckenridge/webcams",
+        "attribution": "Breckenridge Associates"
       }
     ],
     "keystone": [
@@ -1382,6 +1754,15 @@
         "id": "red-buffalo",
         "name": "Red Buffalo",
         "imageUrl": "https://player.brownrice.com/snapshot/bcredbuffalo",
+        "kind": "mid",
+        "pageUrl": "https://www.beavercreek.com/the-mountain/mountain-conditions/mountain-cams.aspx",
+        "attribution": "Beaver Creek Resort"
+      },
+      {
+        "id": "mccoy-park",
+        "name": "McCoy Park",
+        "imageUrl": "https://player.brownrice.com/snapshot/bcmccoy",
+        "elevationM": 3139,
         "kind": "mid",
         "pageUrl": "https://www.beavercreek.com/the-mountain/mountain-conditions/mountain-cams.aspx",
         "attribution": "Beaver Creek Resort"
@@ -1432,10 +1813,10 @@
         "attribution": "Telluride Ski Resort"
       },
       {
-        "id": "bon-vivant",
-        "name": "Bon Vivant",
-        "imageUrl": "https://g1.ipcamlive.com/player/snapshot.php?alias=bonvivant",
-        "kind": "mid",
+        "id": "revelation-bowl",
+        "name": "Revelation Bowl",
+        "imageUrl": "https://backend.roundshot.com/cams/983/medium",
+        "kind": "panoramic",
         "pageUrl": "https://tellurideskiresort.com/webcams/",
         "attribution": "Telluride Ski Resort"
       }
@@ -1458,12 +1839,13 @@
         "attribution": "Crested Butte Mountain Resort"
       },
       {
-        "id": "ten-peaks",
-        "name": "Ten Peaks umbrella bar",
-        "imageUrl": "https://player.brownrice.com/snapshot/Crestedbuttebar",
-        "kind": "mid",
-        "pageUrl": "https://www.skicb.com/the-mountain/mountain-conditions/mountain-cams.aspx",
-        "attribution": "Crested Butte Mountain Resort"
+        "id": "town-stake",
+        "name": "Town Hall snow stake",
+        "imageUrl": "https://snowgrabber.com/resize.php?src=crested-butte-town-snow-stake.jpg&w=716&h=403&c=center",
+        "elevationM": 2713,
+        "kind": "stake",
+        "pageUrl": "https://snowgrabber.com/ski-resort-cams.php?resort=crestedbutte&ski-cam-location=CO",
+        "attribution": "Crested Butte · SnowGrabber"
       }
     ],
     "winter-park": [
@@ -1476,18 +1858,18 @@
         "attribution": "Winter Park Resort"
       },
       {
-        "id": "snoasis",
-        "name": "Snoasis",
-        "imageUrl": "https://i.ytimg.com/vi/Dt_WhmxV0yE/maxresdefault_live.jpg",
-        "kind": "mid",
+        "id": "town",
+        "name": "Town of Winter Park",
+        "imageUrl": "https://cams.winterparkresort.com/best-western-cam.jpg",
+        "kind": "panoramic",
         "pageUrl": "https://www.winterparkresort.com/the-mountain/mountain-cams",
         "attribution": "Winter Park Resort"
       },
       {
-        "id": "base",
-        "name": "Winter Park base",
-        "imageUrl": "https://i.ytimg.com/vi/vyWAzJAWv4w/maxresdefault_live.jpg",
-        "kind": "base",
+        "id": "snoasis",
+        "name": "Snoasis",
+        "imageUrl": "https://i.ytimg.com/vi/Dt_WhmxV0yE/maxresdefault_live.jpg",
+        "kind": "mid",
         "pageUrl": "https://www.winterparkresort.com/the-mountain/mountain-cams",
         "attribution": "Winter Park Resort"
       }
@@ -1510,10 +1892,10 @@
         "attribution": "Loveland Ski Area"
       },
       {
-        "id": "ptarmigan",
-        "name": "Ptarmigan Roost",
-        "imageUrl": "https://cams.skiloveland.com/lsacams/ptarmroost/ptarmroost.jpg",
-        "kind": "mid",
+        "id": "chets-dream",
+        "name": "Top of Chet’s Dream",
+        "imageUrl": "https://cams.skiloveland.com/lsacams/chetstop/chetstop.jpg",
+        "kind": "summit",
         "pageUrl": "https://skiloveland.com/webcams/",
         "attribution": "Loveland Ski Area"
       }
@@ -1617,18 +1999,18 @@
         "attribution": "Snow King Mountain · SeeJH"
       },
       {
-        "id": "mid",
-        "name": "Mid-mountain",
-        "imageUrl": "https://cams.seejh.ai/still/snowkingmidmtn.jpg",
-        "kind": "mid",
+        "id": "brewery",
+        "name": "Snow King from Snake River Brewing",
+        "imageUrl": "https://cams.seejh.ai/still/srb.jpg",
+        "kind": "panoramic",
         "pageUrl": "https://snowkingmountain.com/mountain/webcams/",
         "attribution": "Snow King Mountain · SeeJH"
       },
       {
-        "id": "base",
-        "name": "Base area",
-        "imageUrl": "https://cams.seejh.ai/still/snowkingbase.jpg",
-        "kind": "base",
+        "id": "mid",
+        "name": "Mid-mountain",
+        "imageUrl": "https://cams.seejh.ai/still/snowkingmidmtn.jpg",
+        "kind": "mid",
         "pageUrl": "https://snowkingmountain.com/mountain/webcams/",
         "attribution": "Snow King Mountain · SeeJH"
       }
@@ -1651,10 +2033,11 @@
         "attribution": "Big Sky Resort"
       },
       {
-        "id": "tram",
-        "name": "Lone Peak Tram",
-        "imageUrl": "https://i.ytimg.com/vi/6iW7bdSavUo/maxresdefault_live.jpg",
-        "kind": "mid",
+        "id": "cascade",
+        "name": "Cascade",
+        "imageUrl": "https://app.prismcam.com/public/helpers/realtime_preview.php?c=92&s=720",
+        "elevationM": 2271,
+        "kind": "panoramic",
         "pageUrl": "https://www.bigskyresort.com/current-conditions/webcams",
         "attribution": "Big Sky Resort"
       }
@@ -1674,6 +2057,14 @@
         "imageUrl": "https://i.ytimg.com/vi/u44mZvwngcY/maxresdefault_live.jpg",
         "kind": "panoramic",
         "pageUrl": "https://bridgerbowl.com/weather/webcams",
+        "attribution": "Bridger Bowl"
+      },
+      {
+        "id": "ridge-east",
+        "name": "Ridge east",
+        "imageUrl": "https://webcam-images.s3-us-west-1.amazonaws.com/RidgeEast.jpg",
+        "kind": "summit",
+        "pageUrl": "https://www.peakcam.io/resorts/bridger-bowl/webcams",
         "attribution": "Bridger Bowl"
       }
     ],
@@ -1743,11 +2134,10 @@
         "attribution": "Sun Valley Resort"
       },
       {
-        "id": "river-run",
-        "name": "River Run",
-        "imageUrl": "https://img.hdrelay.com/frames/4c82abd4-5ef5-4b16-870f-548c2885d3f0/default/last.jpg",
-        "elevationM": 1754,
-        "kind": "base",
+        "id": "white-clouds",
+        "name": "White Clouds",
+        "imageUrl": "https://app.prismcam.com/public/helpers/realtime_preview.php?c=52&s=720",
+        "kind": "panoramic",
         "pageUrl": "https://www.sunvalley.com/the-mountain/web-cams",
         "attribution": "Sun Valley Resort"
       }
@@ -1771,10 +2161,10 @@
         "attribution": "Tamarack Resort"
       },
       {
-        "id": "lodge",
-        "name": "Mid-mountain lodge",
-        "imageUrl": "https://i.ytimg.com/vi/t-kCPs2Epms/maxresdefault_live.jpg",
-        "kind": "mid",
+        "id": "osprey-meadows",
+        "name": "Osprey Meadows",
+        "imageUrl": "https://i.ytimg.com/vi/4tV07tNZ9Jg/maxresdefault_live.jpg",
+        "kind": "panoramic",
         "pageUrl": "https://tamarackidaho.com/about/webcams",
         "attribution": "Tamarack Resort"
       }
@@ -1789,18 +2179,18 @@
         "attribution": "Schweitzer"
       },
       {
-        "id": "basin",
-        "name": "Top of Basin Express",
-        "imageUrl": "https://i.ytimg.com/vi/7INfYvwClC0/maxresdefault_live.jpg",
-        "kind": "mid",
+        "id": "summit-360",
+        "name": "Summit panorama",
+        "imageUrl": "https://backend.roundshot.com/cams/792/medium",
+        "kind": "panoramic",
         "pageUrl": "https://www.schweitzer.com/mountain-info/webcam",
         "attribution": "Schweitzer"
       },
       {
-        "id": "village",
-        "name": "The Village",
-        "imageUrl": "https://i.ytimg.com/vi/aanmce5KMZI/maxresdefault_live.jpg",
-        "kind": "base",
+        "id": "basin",
+        "name": "Top of Basin Express",
+        "imageUrl": "https://i.ytimg.com/vi/7INfYvwClC0/maxresdefault_live.jpg",
+        "kind": "mid",
         "pageUrl": "https://www.schweitzer.com/mountain-info/webcam",
         "attribution": "Schweitzer"
       }
@@ -1815,37 +2205,44 @@
         "attribution": "Silver Mountain Resort"
       },
       {
-        "id": "mountain-house",
-        "name": "Mountain House toward Kellogg Peak",
-        "imageUrl": "https://pub-7925c8bdc8ac4f9ab378e230f5700977.r2.dev/flags.jpg",
-        "elevationM": 1737,
-        "kind": "mid",
+        "id": "kellogg-peak",
+        "name": "Kellogg Peak lift",
+        "imageUrl": "https://pub-7925c8bdc8ac4f9ab378e230f5700977.r2.dev/kellogg_peak.jpg",
+        "kind": "summit",
         "pageUrl": "https://silvermt.com/webcams/",
         "attribution": "Silver Mountain Resort"
+      },
+      {
+        "id": "krem",
+        "name": "KREM 2 mountain view",
+        "imageUrl": "https://snowgrabber.com/resize.php?src=silver-mountain-krem-2.jpg&w=716&h=403&c=center",
+        "kind": "panoramic",
+        "pageUrl": "https://snowgrabber.com/ski-resort-cams.php?resort=silver-mountain&ski-cam-location=ID",
+        "attribution": "Silver Mountain · KREM 2 / SnowGrabber"
       }
     ],
     "palisades-tahoe": [
+      {
+        "id": "siberia",
+        "name": "Top of Siberia",
+        "imageUrl": "https://snowgrabber.com/resize.php?src=palisades-top-of-siberia.jpg&w=716&h=403&c=center",
+        "kind": "summit",
+        "pageUrl": "https://snowgrabber.com/ski-resort-cams.php?resort=squaw-valley&ski-cam-location=CA",
+        "attribution": "Palisades Tahoe · SnowGrabber"
+      },
+      {
+        "id": "alpine-peak",
+        "name": "Alpine Meadows panorama",
+        "imageUrl": "https://backend.roundshot.com/cams/250/medium",
+        "kind": "panoramic",
+        "pageUrl": "https://palisadestahoe.roundshot.com/alpine/",
+        "attribution": "Palisades Tahoe · Roundshot"
+      },
       {
         "id": "high-camp",
         "name": "High Camp upper deck",
         "imageUrl": "https://snowgrabber.com/resize.php?src=squaw-high-camp-upper-deck.jpg&w=716&h=403&c=center",
         "kind": "mid",
-        "pageUrl": "https://snowgrabber.com/ski-resort-cams.php?resort=squaw-valley&ski-cam-location=CA",
-        "attribution": "Palisades Tahoe · SnowGrabber"
-      },
-      {
-        "id": "far-east",
-        "name": "Top of Far East Express",
-        "imageUrl": "https://snowgrabber.com/resize.php?src=palisades-top-of-far-east-express.jpg&w=716&h=403&c=center",
-        "kind": "mid",
-        "pageUrl": "https://snowgrabber.com/ski-resort-cams.php?resort=squaw-valley&ski-cam-location=CA",
-        "attribution": "Palisades Tahoe · SnowGrabber"
-      },
-      {
-        "id": "village",
-        "name": "Olympic Valley base",
-        "imageUrl": "https://snowgrabber.com/resize.php?src=squaw-base.jpg&w=1076&h=605&c=",
-        "kind": "base",
         "pageUrl": "https://snowgrabber.com/ski-resort-cams.php?resort=squaw-valley&ski-cam-location=CA",
         "attribution": "Palisades Tahoe · SnowGrabber"
       }
@@ -1861,25 +2258,39 @@
         "attribution": "Mammoth Mountain"
       },
       {
-        "id": "canyon",
-        "name": "Canyon Lodge",
-        "imageUrl": "https://i.ytimg.com/vi/9--ZgYEZBhk/maxresdefault_live.jpg",
-        "elevationM": 2543,
-        "kind": "base",
-        "pageUrl": "https://www.mammothmountain.com/on-the-mountain/mammoth-webcam/canyon-lodge",
+        "id": "mccoy",
+        "name": "McCoy Station",
+        "imageUrl": "https://i.ytimg.com/vi/jFK8bVYad0M/maxresdefault_live.jpg",
+        "kind": "mid",
+        "pageUrl": "https://www.mammothmountain.com/on-the-mountain/mammoth-webcam",
         "attribution": "Mammoth Mountain"
       },
       {
-        "id": "main",
-        "name": "Main Lodge",
-        "imageUrl": "https://i.ytimg.com/vi/Q1mIJCvtx-8/maxresdefault_live.jpg",
-        "elevationM": 2715,
-        "kind": "base",
+        "id": "outpost",
+        "name": "Chair 14 Outpost",
+        "imageUrl": "https://i.ytimg.com/vi/xaf6OzA-i6M/maxresdefault_live.jpg",
+        "kind": "mid",
         "pageUrl": "https://www.mammothmountain.com/on-the-mountain/mammoth-webcam",
         "attribution": "Mammoth Mountain"
       }
     ],
     "heavenly": [
+      {
+        "id": "dipper",
+        "name": "Top of Dipper",
+        "imageUrl": "https://player.brownrice.com/snapshot/heavenlydipper",
+        "kind": "summit",
+        "pageUrl": "https://www.skiheavenly.com/the-mountain/mountain-conditions/mountain-cams.aspx",
+        "attribution": "Heavenly Mountain Resort"
+      },
+      {
+        "id": "tram",
+        "name": "Top of the tram",
+        "imageUrl": "https://player.brownrice.com/snapshot/heavenlytram",
+        "kind": "summit",
+        "pageUrl": "https://www.skiheavenly.com/the-mountain/mountain-conditions/mountain-cams.aspx",
+        "attribution": "Heavenly Mountain Resort"
+      },
       {
         "id": "east-peak",
         "name": "East Peak",
@@ -1887,14 +2298,6 @@
         "kind": "mid",
         "pageUrl": "https://www.skiheavenly.com/the-mountain/mountain-conditions/mountain-cams.aspx",
         "attribution": "Heavenly Mountain Resort"
-      },
-      {
-        "id": "gondola",
-        "name": "Heavenly Village gondola base",
-        "imageUrl": "https://snowgrabber.com/resize.php?src=heavenly-village-gondola-base.jpg&w=716&h=403&c=center",
-        "kind": "base",
-        "pageUrl": "https://snowgrabber.com/ski-resort-cams.php?resort=heavenly&ski-cam-location=CA",
-        "attribution": "Heavenly Mountain Resort · SnowGrabber"
       }
     ],
     "northstar": [
@@ -1907,18 +2310,18 @@
         "attribution": "Northstar California"
       },
       {
-        "id": "mid",
-        "name": "Mid-mountain",
-        "imageUrl": "https://player.brownrice.com/snapshot/northstarmidmountain",
-        "kind": "mid",
+        "id": "pluto",
+        "name": "Mount Pluto summit",
+        "imageUrl": "https://player.brownrice.com/snapshot/northstarspluto",
+        "kind": "summit",
         "pageUrl": "https://www.northstarcalifornia.com/the-mountain/mountain-conditions/mountain-cams.aspx",
         "attribution": "Northstar California"
       },
       {
-        "id": "village",
-        "name": "Northstar Village",
-        "imageUrl": "https://player.brownrice.com/snapshot/northstarvillage",
-        "kind": "base",
+        "id": "mid",
+        "name": "Mid-mountain",
+        "imageUrl": "https://player.brownrice.com/snapshot/northstarmidmountain",
+        "kind": "mid",
         "pageUrl": "https://www.northstarcalifornia.com/the-mountain/mountain-conditions/mountain-cams.aspx",
         "attribution": "Northstar California"
       }
@@ -1961,6 +2364,14 @@
     ],
     "june-mountain": [
       {
+        "id": "patrol",
+        "name": "June Patrol",
+        "imageUrl": "https://i.ytimg.com/vi/-U--7tKsSQU/maxresdefault_live.jpg",
+        "kind": "summit",
+        "pageUrl": "https://www.junemountain.com/mountain-information/live-cams",
+        "attribution": "June Mountain"
+      },
+      {
         "id": "chalet",
         "name": "June Chalet",
         "imageUrl": "https://i.ytimg.com/vi/N_LHs73UJjs/maxresdefault_live.jpg",
@@ -1990,24 +2401,31 @@
         "attribution": "Big Bear Mountain Resort"
       },
       {
-        "id": "midway",
-        "name": "Midway Chair 5",
-        "imageUrl": "https://i.ytimg.com/vi/Y5CWe7XUszQ/maxresdefault_live.jpg",
-        "kind": "mid",
-        "pageUrl": "https://www.bigbearmountainresort.com/webcams/bear-mountain",
-        "attribution": "Big Bear Mountain Resort"
+        "id": "north",
+        "name": "Bear Mountain north",
+        "imageUrl": "https://snowgrabber.com/resize.php?src=bear-mtn-alert-north.jpg&w=716&h=403&c=center",
+        "kind": "panoramic",
+        "pageUrl": "https://snowgrabber.com/ski-resort-cams.php?resort=bear-mountain&ski-cam-location=CA",
+        "attribution": "Big Bear Mountain Resort · SnowGrabber"
       },
       {
-        "id": "base",
-        "name": "Bear Mountain base",
-        "imageUrl": "https://i.ytimg.com/vi/f_OUEF4csuo/maxresdefault_live.jpg",
-        "elevationM": 2176,
-        "kind": "base",
-        "pageUrl": "https://www.bigbearmountainresort.com/webcams/bear-mountain",
-        "attribution": "Big Bear Mountain Resort"
+        "id": "south",
+        "name": "Bear Mountain south",
+        "imageUrl": "https://snowgrabber.com/resize.php?src=bear-mtn-alert-south.jpg&w=716&h=403&c=center",
+        "kind": "panoramic",
+        "pageUrl": "https://snowgrabber.com/ski-resort-cams.php?resort=bear-mountain&ski-cam-location=CA",
+        "attribution": "Big Bear Mountain Resort · SnowGrabber"
       }
     ],
     "snow-summit": [
+      {
+        "id": "south",
+        "name": "Snow Summit south",
+        "imageUrl": "https://snowgrabber.com/resize.php?src=snow-summit-alert-south.jpg&w=716&h=403&c=center",
+        "kind": "panoramic",
+        "pageUrl": "https://snowgrabber.com/ski-resort-cams.php?resort=snow-summit&ski-cam-location=CA",
+        "attribution": "Big Bear Mountain Resort · SnowGrabber"
+      },
       {
         "id": "mile",
         "name": "Miracle Mile",
@@ -2017,20 +2435,10 @@
         "attribution": "Big Bear Mountain Resort"
       },
       {
-        "id": "beginner",
-        "name": "Beginner area",
-        "imageUrl": "https://i.ytimg.com/vi/Kn4IAs67hNo/maxresdefault_live.jpg",
-        "elevationM": 2134,
-        "kind": "base",
-        "pageUrl": "https://www.bigbearmountainresort.com/webcams/snow-summit",
-        "attribution": "Big Bear Mountain Resort"
-      },
-      {
-        "id": "slopeside",
-        "name": "Slopeside",
-        "imageUrl": "https://i.ytimg.com/vi/SOo3NBmvJQI/maxresdefault_live.jpg",
-        "elevationM": 2134,
-        "kind": "base",
+        "id": "westridge",
+        "name": "Westridge",
+        "imageUrl": "https://i.ytimg.com/vi/n7dShsYFfQ8/maxresdefault_live.jpg",
+        "kind": "mid",
         "pageUrl": "https://www.bigbearmountainresort.com/webcams/snow-summit",
         "attribution": "Big Bear Mountain Resort"
       }
@@ -2055,20 +2463,21 @@
         "attribution": "Crystal Mountain · SnowGrabber"
       },
       {
-        "id": "midway",
-        "name": "Midway",
-        "imageUrl": "https://snowgrabber.com/resize.php?src=crystal-mountain-midway.jpg&w=716&h=403&c=center",
-        "kind": "mid",
-        "pageUrl": "https://snowgrabber.com/ski-resort-cams.php?resort=crystal-mountain&ski-cam-location=WA",
-        "attribution": "Crystal Mountain · SnowGrabber"
-      },
-      {
         "id": "rainier",
         "name": "Mount Rainier",
         "imageUrl": "https://snowgrabber.com/resize.php?src=crystal-mountain-mt-rainier.jpg&w=716&h=403&c=center",
         "kind": "panoramic",
         "pageUrl": "https://snowgrabber.com/ski-resort-cams.php?resort=crystal-mountain&ski-cam-location=WA",
         "attribution": "Crystal Mountain · SnowGrabber"
+      },
+      {
+        "id": "summit",
+        "name": "Summit panorama",
+        "imageUrl": "https://backend.roundshot.com/cams/1011/medium",
+        "elevationM": 2095,
+        "kind": "panoramic",
+        "pageUrl": "https://crystalmountainresort.roundshot.com/summit/",
+        "attribution": "Crystal Mountain · Roundshot"
       }
     ],
     "stevens-pass": [
@@ -2081,18 +2490,18 @@
         "attribution": "Stevens Pass"
       },
       {
-        "id": "courtyard",
-        "name": "Courtyard",
-        "imageUrl": "https://player.brownrice.com/snapshot/stevenspasscourtyard",
-        "kind": "base",
+        "id": "jupiter",
+        "name": "Jupiter",
+        "imageUrl": "https://player.brownrice.com/snapshot/stevenspassjupiter",
+        "kind": "mid",
         "pageUrl": "https://www.stevenspass.com/the-mountain/mountain-conditions/mountain-cams.aspx",
         "attribution": "Stevens Pass"
       },
       {
-        "id": "school",
-        "name": "Ski and Snowboard School",
-        "imageUrl": "https://player.brownrice.com/snapshot/stevenspassschool",
-        "kind": "base",
+        "id": "skyline",
+        "name": "Skyline",
+        "imageUrl": "https://player.brownrice.com/snapshot/stevenspassskyline",
+        "kind": "mid",
         "pageUrl": "https://www.stevenspass.com/the-mountain/mountain-conditions/mountain-cams.aspx",
         "attribution": "Stevens Pass"
       }
@@ -2107,12 +2516,22 @@
         "attribution": "The Summit at Snoqualmie"
       },
       {
-        "id": "central",
-        "name": "Summit Central base area",
-        "imageUrl": "https://i.ytimg.com/vi/fXXy6_HGi0c/maxresdefault_live.jpg",
-        "kind": "base",
-        "pageUrl": "https://www.summitatsnoqualmie.com/webcams",
-        "attribution": "The Summit at Snoqualmie"
+        "id": "hyak-sw",
+        "name": "Southwest from Hyak",
+        "imageUrl": "https://images.wsdot.wa.gov/airports/hyaksw.jpg",
+        "elevationM": 792,
+        "kind": "panoramic",
+        "pageUrl": "https://apps.wsdot.wa.gov/travel/aviation/airports-list/hyak-snoqualmie-pass-web-camera",
+        "attribution": "Snoqualmie Pass · WSDOT Aviation"
+      },
+      {
+        "id": "hyak-west",
+        "name": "West from Hyak",
+        "imageUrl": "https://images.wsdot.wa.gov/airports/hyakwest.jpg",
+        "elevationM": 792,
+        "kind": "panoramic",
+        "pageUrl": "https://apps.wsdot.wa.gov/travel/aviation/airports-list/hyak-snoqualmie-pass-web-camera",
+        "attribution": "Snoqualmie Pass · WSDOT Aviation"
       }
     ],
     "alyeska": [
@@ -2124,6 +2543,24 @@
         "kind": "panoramic",
         "pageUrl": "https://alyeskaresort.roundshot.co/glacierbowl/",
         "attribution": "Alyeska Resort · Roundshot"
+      },
+      {
+        "id": "glacier-express",
+        "name": "Top of Glacier Bowl Express",
+        "imageUrl": "https://snowgrabber.com/resize.php?src=alyeska-top-chair-6.jpg&w=716&h=403&c=center",
+        "elevationM": 808,
+        "kind": "summit",
+        "pageUrl": "https://snowgrabber.com/ski-resort-cams.php?resort=alyeska&ski-cam-location=AK",
+        "attribution": "Alyeska Resort · SnowGrabber"
+      },
+      {
+        "id": "upper-tram",
+        "name": "Upper tram",
+        "imageUrl": "https://snowgrabber.com/resize.php?src=alyeska-upper-tram.jpg&w=716&h=403&c=center",
+        "elevationM": 711,
+        "kind": "summit",
+        "pageUrl": "https://snowgrabber.com/ski-resort-cams.php?resort=alyeska&ski-cam-location=AK",
+        "attribution": "Alyeska Resort · SnowGrabber"
       }
     ],
     "arizona-snowbowl": [
@@ -2165,23 +2602,31 @@
         "attribution": "Stowe Mountain Resort"
       },
       {
+        "id": "spruce-peak",
+        "name": "Spruce Peak",
+        "imageUrl": "https://player.brownrice.com/snapshot/stowevillage2",
+        "kind": "panoramic",
+        "pageUrl": "https://www.stowe.com/the-mountain/mountain-conditions/mountain-cams.aspx",
+        "attribution": "Stowe Mountain Resort"
+      },
+      {
         "id": "gondola",
         "name": "Midway gondola base",
         "imageUrl": "https://player.brownrice.com/snapshot/stowemidwaybasestation",
         "kind": "base",
         "pageUrl": "https://www.stowe.com/the-mountain/mountain-conditions/mountain-cams.aspx",
         "attribution": "Stowe Mountain Resort"
-      },
-      {
-        "id": "village",
-        "name": "Spruce Peak Village",
-        "imageUrl": "https://player.brownrice.com/snapshot/stowevillage",
-        "kind": "base",
-        "pageUrl": "https://www.stowe.com/the-mountain/mountain-conditions/mountain-cams.aspx",
-        "attribution": "Stowe Mountain Resort"
       }
     ],
     "jay-peak": [
+      {
+        "id": "summit",
+        "name": "Jay Peak summit view",
+        "imageUrl": "https://storage.googleapis.com/prism-cam-00058/1080-watermark.jpg",
+        "kind": "panoramic",
+        "pageUrl": "https://www.peakcam.io/resorts/jay-peak/webcams",
+        "attribution": "Jay Peak Resort"
+      },
       {
         "id": "tramside",
         "name": "Tramside",
@@ -2219,11 +2664,11 @@
         "attribution": "Sugarbush Resort"
       },
       {
-        "id": "bravo",
-        "name": "Super Bravo lift",
-        "imageUrl": "https://i.ytimg.com/vi/2QRI0htNYP0/maxresdefault_live.jpg",
-        "elevationM": 498,
-        "kind": "base",
+        "id": "heavens-gate-summit",
+        "name": "Top of Heaven’s Gate",
+        "imageUrl": "https://i.ytimg.com/vi/F5m1Ac9ZvKc/maxresdefault_live.jpg",
+        "elevationM": 1212,
+        "kind": "summit",
         "pageUrl": "https://www.sugarbush.com/mountain/webcams",
         "attribution": "Sugarbush Resort"
       }
@@ -2238,37 +2683,45 @@
         "attribution": "Mad River Glen"
       },
       {
-        "id": "single-base",
-        "name": "Single Chair base",
-        "imageUrl": "https://i.ytimg.com/vi/wVOqgmbvCrY/maxresdefault_live.jpg",
-        "kind": "base",
-        "pageUrl": "https://www.madriverglen.com/live-web-cam/",
-        "attribution": "Mad River Glen"
-      },
-      {
         "id": "birdcage",
         "name": "Birdcage",
         "imageUrl": "https://i.ytimg.com/vi/JViQ_cai7aQ/maxresdefault_live.jpg",
         "kind": "mid",
         "pageUrl": "https://www.madriverglen.com/live-web-cam/",
         "attribution": "Mad River Glen"
+      },
+      {
+        "id": "single-base",
+        "name": "Single Chair base",
+        "imageUrl": "https://i.ytimg.com/vi/wVOqgmbvCrY/maxresdefault_live.jpg",
+        "kind": "base",
+        "pageUrl": "https://www.madriverglen.com/live-web-cam/",
+        "attribution": "Mad River Glen"
       }
     ],
     "stratton": [
-      {
-        "id": "base",
-        "name": "Base area",
-        "imageUrl": "https://i.ytimg.com/vi/H-_sGi4Sbtk/maxresdefault_live.jpg",
-        "kind": "base",
-        "pageUrl": "https://www.youtube.com/watch?v=H-_sGi4Sbtk",
-        "attribution": "Stratton Mountain Resort"
-      },
       {
         "id": "summit",
         "name": "Summit",
         "imageUrl": "https://i.ytimg.com/vi/9E00W9R_Cnc/maxresdefault_live.jpg",
         "kind": "summit",
         "pageUrl": "https://www.youtube.com/watch?v=9E00W9R_Cnc",
+        "attribution": "Stratton Mountain Resort"
+      },
+      {
+        "id": "mountain-view",
+        "name": "Mountain from the golf course",
+        "imageUrl": "https://i.ytimg.com/vi/SqWPtm63rJc/maxresdefault_live.jpg",
+        "kind": "panoramic",
+        "pageUrl": "https://www.peakcam.io/resorts/stratton/webcams",
+        "attribution": "Stratton Mountain Resort"
+      },
+      {
+        "id": "mid-mountain",
+        "name": "Mid-mountain",
+        "imageUrl": "https://i.ytimg.com/vi/AhcH03HwuH0/maxresdefault_live.jpg",
+        "kind": "mid",
+        "pageUrl": "https://www.peakcam.io/resorts/stratton/webcams",
         "attribution": "Stratton Mountain Resort"
       }
     ],
@@ -2326,36 +2779,36 @@
         "attribution": "Mount Snow"
       },
       {
-        "id": "carinthia",
-        "name": "Carinthia",
-        "imageUrl": "https://player.brownrice.com/snapshot/mountsnowcarinthia",
-        "kind": "base",
+        "id": "summit",
+        "name": "Summit",
+        "imageUrl": "https://player.brownrice.com/snapshot/mountsnowsummit",
+        "kind": "summit",
         "pageUrl": "https://www.mountsnow.com/the-mountain/mountain-conditions/mountain-cams.aspx",
         "attribution": "Mount Snow"
       },
       {
-        "id": "main",
-        "name": "Main base area",
-        "imageUrl": "https://player.brownrice.com/snapshot/mountsnowbase",
-        "kind": "base",
+        "id": "somerset",
+        "name": "Somerset",
+        "imageUrl": "https://player.brownrice.com/snapshot/mountsnowsomerset",
+        "kind": "mid",
         "pageUrl": "https://www.mountsnow.com/the-mountain/mountain-conditions/mountain-cams.aspx",
         "attribution": "Mount Snow"
       }
     ],
     "bolton-valley": [
       {
-        "id": "base",
-        "name": "Main base area",
-        "imageUrl": "https://i.ytimg.com/vi/VX9ANOUYO1k/maxresdefault_live.jpg",
-        "kind": "base",
-        "pageUrl": "https://www.boltonvalley.com/the-resort/live-webcams/",
-        "attribution": "Bolton Valley"
-      },
-      {
         "id": "vista",
         "name": "Vista Peak",
         "imageUrl": "https://i.ytimg.com/vi/xWdZHDUHjv8/maxresdefault_live.jpg",
         "kind": "summit",
+        "pageUrl": "https://www.boltonvalley.com/the-resort/live-webcams/",
+        "attribution": "Bolton Valley"
+      },
+      {
+        "id": "base",
+        "name": "Main base area",
+        "imageUrl": "https://i.ytimg.com/vi/VX9ANOUYO1k/maxresdefault_live.jpg",
+        "kind": "base",
         "pageUrl": "https://www.boltonvalley.com/the-resort/live-webcams/",
         "attribution": "Bolton Valley"
       }
@@ -2404,9 +2857,25 @@
         "kind": "panoramic",
         "pageUrl": "https://mountwashington.org/weather-cams/view-from-bretton-woods/",
         "attribution": "Bretton Woods · Mount Washington Observatory"
+      },
+      {
+        "id": "west-mountain",
+        "name": "West Mountain from Bear Cabin",
+        "imageUrl": "https://static-cdn.jtvnw.net/previews-ttv/live_user_brettonwoodsvacations-1280x720.jpg",
+        "kind": "panoramic",
+        "pageUrl": "https://www.brettonwoodsvacations.com/webcam/",
+        "attribution": "Bretton Woods Vacations"
       }
     ],
     "sugarloaf": [
+      {
+        "id": "skyline",
+        "name": "Top of Skyline",
+        "imageUrl": "https://i.ytimg.com/vi/4yNO6-W-n2A/maxresdefault_live.jpg",
+        "kind": "summit",
+        "pageUrl": "https://www.sugarloaf.com/mountain-report",
+        "attribution": "Sugarloaf"
+      },
       {
         "id": "bullwinkles",
         "name": "Bullwinkle’s Lodge",
@@ -2416,28 +2885,36 @@
         "attribution": "Sugarloaf"
       },
       {
-        "id": "beach",
-        "name": "The Beach",
-        "imageUrl": "https://i.ytimg.com/vi/j8VVBhJdyqY/maxresdefault_live.jpg",
-        "kind": "base",
+        "id": "narrow-gauge",
+        "name": "Narrow Gauge",
+        "imageUrl": "https://i.ytimg.com/vi/3INg_0i89WU/maxresdefault_live.jpg",
+        "kind": "mid",
         "pageUrl": "https://www.sugarloaf.com/mountain-report",
         "attribution": "Sugarloaf"
       }
     ],
     "sunday-river": [
       {
-        "id": "peak",
-        "name": "Peak Lodge",
-        "imageUrl": "https://i.ytimg.com/vi/J98tW5YX4Z8/maxresdefault_live.jpg",
-        "kind": "mid",
+        "id": "golf-course",
+        "name": "Sunday River Golf Club",
+        "imageUrl": "https://i.ytimg.com/vi/Hstis9bupws/maxresdefault_live.jpg",
+        "kind": "panoramic",
         "pageUrl": "https://www.sundayriver.com/mountain-report",
         "attribution": "Sunday River"
       },
       {
-        "id": "barker",
-        "name": "Barker 6",
-        "imageUrl": "https://i.ytimg.com/vi/tgBnokdBRmQ/maxresdefault_live.jpg",
-        "kind": "base",
+        "id": "skiesta",
+        "name": "Skiesta",
+        "imageUrl": "https://app.prismcam.com/public/helpers/realtime_preview.php?c=101&s=720",
+        "kind": "panoramic",
+        "pageUrl": "https://www.sundayriver.com/mountain-report",
+        "attribution": "Sunday River"
+      },
+      {
+        "id": "peak",
+        "name": "Peak Lodge",
+        "imageUrl": "https://i.ytimg.com/vi/J98tW5YX4Z8/maxresdefault_live.jpg",
+        "kind": "mid",
         "pageUrl": "https://www.sundayriver.com/mountain-report",
         "attribution": "Sunday River"
       }
@@ -2515,10 +2992,10 @@
         "attribution": "Holiday Valley"
       },
       {
-        "id": "main",
-        "name": "Main Lodge",
-        "imageUrl": "https://b15.hdrelay.com/camera/691f45852fc3303fedc919bf/snapshot",
-        "kind": "base",
+        "id": "cindys",
+        "name": "Top of Cindy’s",
+        "imageUrl": "https://b15.hdrelay.com/camera/896d837c-d4b2-4d29-a555-0e5fcd81a8ea/snapshot",
+        "kind": "summit",
         "pageUrl": "https://www.holidayvalley.com/webcams/",
         "attribution": "Holiday Valley"
       }
@@ -2541,28 +3018,20 @@
         "attribution": "Hunter Mountain"
       },
       {
-        "id": "base",
-        "name": "Base area",
-        "imageUrl": "https://player.brownrice.com/snapshot/hunter1",
-        "kind": "base",
+        "id": "midstation",
+        "name": "Midstation",
+        "imageUrl": "https://player.brownrice.com/snapshot/huntermidstation",
+        "kind": "mid",
         "pageUrl": "https://www.huntermtn.com/the-mountain/mountain-conditions/mountain-cams.aspx",
         "attribution": "Hunter Mountain"
       }
     ],
     "boyne-mountain": [
       {
-        "id": "victor",
-        "name": "Victor Glacier",
-        "imageUrl": "https://i.ytimg.com/vi/XWyDmTPBN6g/maxresdefault_live.jpg",
-        "kind": "base",
-        "pageUrl": "https://www.boynemountain.com/mountain-report",
-        "attribution": "Boyne Mountain Resort"
-      },
-      {
-        "id": "express",
-        "name": "Mountain Express",
-        "imageUrl": "https://i.ytimg.com/vi/RODEbIPGspQ/maxresdefault_live.jpg",
-        "kind": "mid",
+        "id": "snow",
+        "name": "Snow stake",
+        "imageUrl": "https://i.ytimg.com/vi/dNNJ0xXBkgA/maxresdefault_live.jpg",
+        "kind": "stake",
         "pageUrl": "https://www.boynemountain.com/mountain-report",
         "attribution": "Boyne Mountain Resort"
       },
@@ -2570,6 +3039,14 @@
         "id": "hemlock",
         "name": "Hemlock",
         "imageUrl": "https://i.ytimg.com/vi/4kzVkq8YLko/maxresdefault_live.jpg",
+        "kind": "panoramic",
+        "pageUrl": "https://www.boynemountain.com/mountain-report",
+        "attribution": "Boyne Mountain Resort"
+      },
+      {
+        "id": "disciples",
+        "name": "Disciples Overlook",
+        "imageUrl": "https://i.ytimg.com/vi/hqUTCpjQVPE/maxresdefault_live.jpg",
         "kind": "panoramic",
         "pageUrl": "https://www.boynemountain.com/mountain-report",
         "attribution": "Boyne Mountain Resort"
@@ -2613,12 +3090,11 @@
         "attribution": "Whistler Blackcomb · Brownrice"
       },
       {
-        "id": "roundhouse",
-        "name": "Roundhouse Lodge",
-        "imageUrl": "https://player.brownrice.com/snapshot/whistlerroundhouse",
-        "elevationM": 1850,
-        "kind": "mid",
-        "pageUrl": "https://www.whistlerblackcomb.com/the-mountain/mountain-conditions/mountain-cams",
+        "id": "whistler-peak",
+        "name": "Whistler Peak",
+        "imageUrl": "https://player.brownrice.com/snapshot/whistlerpeak",
+        "kind": "summit",
+        "pageUrl": "https://www.skicam.app/resort-cameras/whistler-blackcomb/",
         "attribution": "Whistler Blackcomb · Brownrice"
       }
     ],
@@ -2641,12 +3117,11 @@
         "attribution": "Revelstoke Mountain Resort · Ozolio"
       },
       {
-        "id": "gondola",
-        "name": "Top of Upper Gondola",
-        "imageUrl": "https://relay.ozolio.com/pub.api?cmd=poster&oid=EMB_NDZZ000010B5",
-        "elevationM": 1694,
-        "kind": "mid",
-        "pageUrl": "https://www.revelstokemountainresort.com/mountain/conditions/webcams/",
+        "id": "ripper",
+        "name": "Ripper Chair",
+        "imageUrl": "https://relay.ozolio.com/pub.api?cmd=poster&oid=CID_YZXU00001A4C",
+        "kind": "panoramic",
+        "pageUrl": "https://www.ozolio.com/explore/YZXU00001A4C",
         "attribution": "Revelstoke Mountain Resort · Ozolio"
       }
     ],
@@ -2658,9 +3133,33 @@
         "kind": "summit",
         "pageUrl": "https://www.mountainwatch.com/canada/sun-peaks/snow-cams/",
         "attribution": "Sun Peaks Resort · Mountainwatch"
+      },
+      {
+        "id": "mt-tod",
+        "name": "Mount Tod from Mount Morrisey",
+        "imageUrl": "https://cams.snow-online.de/images/ecu/content/c_webcam/mt-tod_n8411-4978-0_l.jpg",
+        "kind": "panoramic",
+        "pageUrl": "https://www.snow-online.com/webcams/ski-resort/sun-peaks-resort.html",
+        "attribution": "Sun Peaks Resort · Snow-Online"
+      },
+      {
+        "id": "grand-hotel",
+        "name": "Village slopes from Sun Peaks Grand",
+        "imageUrl": "https://cams.snow-online.de/images/ecu/content/c_webcam/sun-peaks-grand-hotel_n8418-4801-0_l.jpg",
+        "kind": "panoramic",
+        "pageUrl": "https://www.snow-online.com/webcams/ski-resort/sun-peaks-resort.html",
+        "attribution": "Sun Peaks Resort · Snow-Online"
       }
     ],
     "cypress-mountain": [
+      {
+        "id": "base-snow",
+        "name": "Base area snow stake",
+        "imageUrl": "https://i.ytimg.com/vi/Vk7lEg9VW9U/sddefault_live.jpg",
+        "kind": "stake",
+        "pageUrl": "https://www.cypressmountain.com/webcams",
+        "attribution": "Cypress Mountain"
+      },
       {
         "id": "eagle",
         "name": "Eagle Chair",
@@ -2688,20 +3187,20 @@
         "attribution": "Grouse Mountain"
       },
       {
-        "id": "chalet",
-        "name": "Chalet skating pond",
-        "imageUrl": "https://relay.ozolio.com/pub.api?cmd=poster&oid=EMB_KCRL0000012E",
-        "kind": "mid",
-        "pageUrl": "https://www.grousemountain.com/web-cams",
-        "attribution": "Grouse Mountain"
-      },
-      {
         "id": "zips",
         "name": "Blue Grouse Lake ziplines",
         "imageUrl": "https://skapingcan.quanteec.com/contents/encodings/live/02964f66-3354-4e3c-746c-7561-6665-64-847f-6f575613c132d/thumbnail.jpg",
         "kind": "panoramic",
         "pageUrl": "https://www.grousemountain.com/web-cams",
         "attribution": "Grouse Mountain"
+      },
+      {
+        "id": "peak",
+        "name": "Grouse Mountain peak panorama",
+        "imageUrl": "https://api.skaping.com/IN5Tk-NCTOB-TyMmp-x3kfU/media/latest/large.jpg",
+        "kind": "panoramic",
+        "pageUrl": "https://www.grousemountain.com/web-cams",
+        "attribution": "Grouse Mountain · Skaping"
       }
     ],
     "apex-mountain": [
@@ -2712,6 +3211,22 @@
         "kind": "summit",
         "pageUrl": "https://visitpenticton.com/weather-web-cams/",
         "attribution": "Apex Mountain Resort · Visit Penticton"
+      },
+      {
+        "id": "okanagan",
+        "name": "Okanagan Run from Old Mill Shack",
+        "imageUrl": "https://ipcamlive.com/player/snapshot.php?alias=612e49da1bfc2",
+        "kind": "mid",
+        "pageUrl": "https://apexresort.com/weather/",
+        "attribution": "Apex Mountain Resort · IPCamLive"
+      },
+      {
+        "id": "easy-rider",
+        "name": "Easy Rider",
+        "imageUrl": "https://ipcamlive.com/player/snapshot.php?alias=615b9d87abd51",
+        "kind": "base",
+        "pageUrl": "https://apexresort.com/weather/",
+        "attribution": "Apex Mountain Resort · IPCamLive"
       }
     ],
     "panorama": [
@@ -2725,32 +3240,33 @@
         "attribution": "Panorama Mountain Resort"
       },
       {
-        "id": "champagne",
-        "name": "Champagne Express",
-        "imageUrl": "https://www.panoramaresort.com/webcam-api/latest/13/1280/720",
-        "elevationM": 2160,
-        "kind": "mid",
+        "id": "goldie-east",
+        "name": "Goldie Plateau east",
+        "imageUrl": "https://www.panoramaresort.com/webcam-api/latest/17/1280/720",
+        "elevationM": 2450,
+        "kind": "panoramic",
         "pageUrl": "https://www.panoramaresort.com/panorama-today/mountain-webcams",
         "attribution": "Panorama Mountain Resort"
       },
       {
-        "id": "village",
-        "name": "Village",
-        "imageUrl": "https://www.panoramaresort.com/webcam-api/latest/20/1280/720",
-        "elevationM": 1180,
-        "kind": "base",
+        "id": "goldie-south",
+        "name": "Goldie Plateau south",
+        "imageUrl": "https://www.panoramaresort.com/webcam-api/latest/19/1280/720",
+        "elevationM": 2450,
+        "kind": "panoramic",
         "pageUrl": "https://www.panoramaresort.com/panorama-today/mountain-webcams",
         "attribution": "Panorama Mountain Resort"
       }
     ],
     "banff-sunshine": [
       {
-        "id": "standish",
-        "name": "Trappers and Standish",
-        "imageUrl": "https://www.mountainwatch.com/Resort/BanffSunshine4/LiveStill.jpg",
-        "kind": "mid",
-        "pageUrl": "https://www.mountainwatch.com/canada/sunshine/snow-cams/",
-        "attribution": "Banff Sunshine Village · Mountainwatch"
+        "id": "storm-board",
+        "name": "Storm Board snow gauge",
+        "imageUrl": "https://cams.snow-online.de/images/ecu/content/c_webcam/settled-base-sunshine-village_n80165-34644-0_l.jpg",
+        "elevationM": 2100,
+        "kind": "stake",
+        "pageUrl": "https://www.snow-online.com/webcams/ski-resort/sunshine-village-ski-and-snowboard-resort-banff.html",
+        "attribution": "Banff Sunshine Village · Snow-Online"
       },
       {
         "id": "village",
@@ -2761,12 +3277,13 @@
         "attribution": "Banff Sunshine Village · Mountainwatch"
       },
       {
-        "id": "goats-eye",
-        "name": "Goat’s Eye gondola and lift",
-        "imageUrl": "https://www.mountainwatch.com/Resort/BanffSunshine8/LiveStill.jpg",
-        "kind": "mid",
-        "pageUrl": "https://www.mountainwatch.com/canada/sunshine/snow-cams/",
-        "attribution": "Banff Sunshine Village · Mountainwatch"
+        "id": "standish-deck",
+        "name": "Standish viewing deck toward Rock Isle Lake",
+        "imageUrl": "https://cams.snow-online.de/images/ecu/content/c_webcam/rock-isle-lake_n8336-5449-0_l.jpg",
+        "elevationM": 2370,
+        "kind": "panoramic",
+        "pageUrl": "https://www.snow-online.com/webcams/ski-resort/sunshine-village-ski-and-snowboard-resort-banff.html",
+        "attribution": "Banff Sunshine Village · Snow-Online"
       }
     ],
     "marmot-basin": [
@@ -2805,17 +3322,17 @@
         "attribution": "Castle Mountain Resort"
       },
       {
-        "id": "tamarack",
-        "name": "Tamarack Chair",
-        "imageUrl": "https://www.skicastle.ca/images/7084/video.jpg",
-        "kind": "mid",
+        "id": "north-road",
+        "name": "North Road",
+        "imageUrl": "https://www.skicastle.ca/images/7082/webcamimage.jpg",
+        "kind": "panoramic",
         "pageUrl": "https://www.skicastle.ca/webcams/",
         "attribution": "Castle Mountain Resort"
       },
       {
-        "id": "north-road",
-        "name": "North Road",
-        "imageUrl": "https://www.skicastle.ca/images/7082/webcamimage.jpg",
+        "id": "tamarack-slope",
+        "name": "Slopes below Tamarack Chair",
+        "imageUrl": "https://skicastle.ca/images/7083/video.jpg",
         "kind": "panoramic",
         "pageUrl": "https://www.skicastle.ca/webcams/",
         "attribution": "Castle Mountain Resort"
@@ -2887,6 +3404,15 @@
     ],
     "niseko-united": [
       {
+        "id": "village-snow",
+        "name": "Niseko Village snow gauge",
+        "imageUrl": "https://skiday.app/4T8Pe8KJnFg2Wbgxq8mu/869223047443302/images/latest",
+        "elevationM": 1100,
+        "kind": "stake",
+        "pageUrl": "https://skiday.app/livecam/nisekovillage",
+        "attribution": "Niseko Village · SKIDAY"
+      },
+      {
         "id": "ace-hill",
         "name": "Mt. Annupuri from Ace Hill",
         "imageUrl": "https://i.ytimg.com/vi/rohRIUyUQHU/maxresdefault_live.jpg",
@@ -2895,20 +3421,12 @@
         "attribution": "Niseko United"
       },
       {
-        "id": "annupuri",
-        "name": "Annupuri ski area",
-        "imageUrl": "https://i.ytimg.com/vi/z4xJYd7931A/maxresdefault_live.jpg",
-        "kind": "base",
-        "pageUrl": "https://www.niseko.ne.jp/en/livecamera/",
-        "attribution": "Niseko United"
-      },
-      {
-        "id": "hirafu",
-        "name": "Grand Hirafu Mountain Center",
-        "imageUrl": "https://i.ytimg.com/vi/taDZzy8yMTw/maxresdefault_live.jpg",
-        "kind": "base",
-        "pageUrl": "https://www.niseko.ne.jp/en/livecamera/",
-        "attribution": "Niseko United"
+        "id": "ace-hill-yotei",
+        "name": "Ace Hill toward Mount Yōtei",
+        "imageUrl": "https://i.ytimg.com/vi/0zEQmoW6x8E/maxresdefault_live.jpg",
+        "kind": "panoramic",
+        "pageUrl": "https://www.skiresort.com/en/ski-resort/niseko-united-annupuri-grand-hirafu-hanazono-niseko-village/webcams/",
+        "attribution": "Niseko United · Skiresort.com"
       }
     ],
     "furano": [
@@ -2948,22 +3466,22 @@
         "attribution": "Hakuba Happo-One"
       },
       {
-        "id": "usagidaira",
-        "name": "Usagidaira",
-        "imageUrl": "https://i.ytimg.com/vi/9ej1bDX8Kd8/maxresdefault_live.jpg",
-        "elevationM": 1391,
-        "kind": "mid",
-        "pageUrl": "https://www.happo-one.jp/en/gelande/livecamera/",
-        "attribution": "Hakuba Happo-One"
+        "id": "cortina-snow",
+        "name": "Cortina snow gauge",
+        "imageUrl": "https://skiday.app/emHjDgWUUgt0bg1H7v0z/860728064125474/images/latest",
+        "elevationM": 1360,
+        "kind": "stake",
+        "pageUrl": "https://skiday.app/livecam/cortina",
+        "attribution": "Hakuba Cortina · SKIDAY"
       },
       {
-        "id": "panorama",
-        "name": "Panorama slope",
-        "imageUrl": "https://i.ytimg.com/vi/8xqRaPJX_N4/maxresdefault_live.jpg",
-        "elevationM": 1198,
-        "kind": "mid",
-        "pageUrl": "https://www.happo-one.jp/en/gelande/livecamera/",
-        "attribution": "Hakuba Happo-One"
+        "id": "tsugaike-snow",
+        "name": "Tsugaike gondola summit snow gauge",
+        "imageUrl": "https://skiday.app/Y2oE7beX4q7UrkXyQIx9/865036042041226/images/latest",
+        "elevationM": 1580,
+        "kind": "stake",
+        "pageUrl": "https://www.tsugaike.gr.jp/snow/livecamera/",
+        "attribution": "Tsugaike Mountain Resort · SKIDAY"
       }
     ],
     "shiga-kogen": [
@@ -2976,12 +3494,22 @@
         "attribution": "Shiga Kogen Yakebitaiyama · SKIDAY"
       },
       {
-        "id": "south",
-        "name": "E1 South Trail",
-        "imageUrl": "https://skiday.app/efKoWaBJLUt0iB2XXUio/860728064757482/images/latest",
-        "kind": "mid",
-        "pageUrl": "https://www.princehotels.co.jp/ski/shiga/livecamera/",
-        "attribution": "Shiga Kogen Yakebitaiyama · SKIDAY"
+        "id": "kumanoyu-snow",
+        "name": "Kumanoyu snow gauge",
+        "imageUrl": "https://skiday.app/6dgTTRzl1uk4h5sq0XNi/869223046912968/images/latest",
+        "elevationM": 1666,
+        "kind": "stake",
+        "pageUrl": "https://skiday.app/livecam/shigakogen-kumanoyu",
+        "attribution": "Kumanoyu · SKIDAY"
+      },
+      {
+        "id": "okushiga-snow",
+        "name": "Okushiga Kogen snow gauge",
+        "imageUrl": "https://skiday.app/g2ediOpbApIZB1TAqiFn/865036040848317/images/latest",
+        "elevationM": 1495,
+        "kind": "stake",
+        "pageUrl": "https://skiday.app/livecam/shigakogen-okushigakogen",
+        "attribution": "Okushiga Kogen · SKIDAY"
       }
     ],
     "myoko-kogen": [
@@ -2993,6 +3521,23 @@
         "kind": "summit",
         "pageUrl": "https://www.princehotels.co.jp/ski/myoko/livecamera/",
         "attribution": "Myoko Suginohara · SKIDAY"
+      },
+      {
+        "id": "akakura",
+        "name": "Akakura Kanko, top of Sky Cable",
+        "imageUrl": "https://skiday.app/6vI7BEo6SU4xin7VmWA6/865036045473095/images/latest",
+        "elevationM": 1200,
+        "kind": "panoramic",
+        "pageUrl": "https://akr-ski.com/",
+        "attribution": "Akakura Kanko Resort · SKIDAY"
+      },
+      {
+        "id": "imori-pond",
+        "name": "Ikenotaira from Imori Pond",
+        "imageUrl": "https://media.jcv.co.jp/onesrc/livecam/myoko/68kLNWdhp5TCQ.jpg",
+        "kind": "panoramic",
+        "pageUrl": "https://www.city.myoko.niigata.jp/live-camera/index.html",
+        "attribution": "Myoko City · JCV"
       }
     ],
     "arai": [
@@ -3023,10 +3568,26 @@
     ],
     "zao-onsen": [
       {
-        "id": "uwanodai",
-        "name": "Uwanodai base parking",
-        "imageUrl": "https://i.ytimg.com/vi/DnrgCsF1nAM/maxresdefault_live.jpg",
-        "kind": "base",
+        "id": "jupeer",
+        "name": "JUPEER (Uwanodai) slope",
+        "imageUrl": "https://i.ytimg.com/vi/D4YiBKIsZVA/maxresdefault_live.jpg",
+        "kind": "mid",
+        "pageUrl": "https://zaomountainresort.com/live-camera/",
+        "attribution": "Zao Onsen Ski Resort"
+      },
+      {
+        "id": "yokokura",
+        "name": "Yokokura slope",
+        "imageUrl": "https://i.ytimg.com/vi/RHfXwQ-rF24/maxresdefault_live.jpg",
+        "kind": "mid",
+        "pageUrl": "https://zaomountainresort.com/live-camera/",
+        "attribution": "Zao Onsen Ski Resort"
+      },
+      {
+        "id": "central",
+        "name": "Chuo central slope",
+        "imageUrl": "https://i.ytimg.com/vi/416KwGEjTK4/sddefault_live.jpg",
+        "kind": "mid",
         "pageUrl": "https://zaomountainresort.com/live-camera/",
         "attribution": "Zao Onsen Ski Resort"
       }
@@ -3047,6 +3608,14 @@
         "kind": "base",
         "pageUrl": "https://www.appi.co.jp/snow-mountain-resort/info/",
         "attribution": "Appi Kogen · SKIDAY"
+      },
+      {
+        "id": "resort-center",
+        "name": "Appi Resort Center",
+        "imageUrl": "https://i.ytimg.com/vi/o81xxFZGpo0/maxresdefault_live.jpg",
+        "kind": "base",
+        "pageUrl": "https://www.appi.co.jp/snow-mountain-resort/info/",
+        "attribution": "Appi Kogen"
       }
     ],
     "treble-cone": [
@@ -3088,12 +3657,20 @@
         "attribution": "NZSki · Queenstown.com"
       },
       {
-        "id": "learners",
-        "name": "Learners’ area",
-        "imageUrl": "https://www.queenstown.com/cams/remarkables-base-learners.jpg",
-        "kind": "base",
-        "pageUrl": "https://www.queenstown.com/webcams",
-        "attribution": "NZSki · Queenstown.com"
+        "id": "curvey-valley",
+        "name": "Valley from Curvey Basin summit",
+        "imageUrl": "https://www.mountainwatch.com/Resort/The-Remarkables-CurveyTopCamera-Angle-1/LiveStill.jpg",
+        "kind": "panoramic",
+        "pageUrl": "https://www.mountainwatch.com/new-zealand/the-remarkables/snow-cams/",
+        "attribution": "The Remarkables · Mountainwatch"
+      },
+      {
+        "id": "curvey-basin",
+        "name": "Curvey Basin from the top station",
+        "imageUrl": "https://www.mountainwatch.com/Resort/The-Remarkables-CurveyTopCamera-Angle-2/LiveStill.jpg",
+        "kind": "summit",
+        "pageUrl": "https://www.mountainwatch.com/new-zealand/the-remarkables/snow-cams/",
+        "attribution": "The Remarkables · Mountainwatch"
       }
     ],
     "coronet-peak": [
@@ -3114,12 +3691,12 @@
         "attribution": "NZSki · Queenstown.com"
       },
       {
-        "id": "meadow",
-        "name": "Meadow base",
-        "imageUrl": "https://www.queenstown.com/cams/coronetpeak-meadow.jpg",
-        "kind": "base",
+        "id": "spike",
+        "name": "Spike panorama",
+        "imageUrl": "https://www.queenstown.com/api/cams/snapshot/coronetpeak-spike",
+        "kind": "panoramic",
         "pageUrl": "https://www.queenstown.com/webcams",
-        "attribution": "NZSki · Queenstown.com"
+        "attribution": "Coronet Peak · Queenstown.com"
       }
     ],
     "cardrona": [
@@ -3131,6 +3708,14 @@
         "kind": "panoramic",
         "pageUrl": "https://www.queenstown.com/webcams",
         "attribution": "Cardrona Alpine Resort · Queenstown.com"
+      },
+      {
+        "id": "soho",
+        "name": "Soho Basin",
+        "imageUrl": "https://snowgrabber.com/resize.php?src=cardrona-soho.jpg&w=1076&h=605&c=",
+        "kind": "panoramic",
+        "pageUrl": "https://snowgrabber.com/ski-resort-cams.php?resort=cardrona&ski-cam-location=NZ",
+        "attribution": "Cardrona Alpine Resort · SnowGrabber"
       },
       {
         "id": "main",
@@ -3158,6 +3743,14 @@
         "kind": "panoramic",
         "pageUrl": "https://www.mountainwatch.com/new-zealand/mount-hutt/snow-cams/",
         "attribution": "Mt Hutt · Mountainwatch"
+      },
+      {
+        "id": "summit-ridge",
+        "name": "Ridgeline from the summit",
+        "imageUrl": "https://www.mountainwatch.com/Resort/Mt-Hutt-SummitCamera-Angle-2/LiveStill.jpg",
+        "kind": "panoramic",
+        "pageUrl": "https://www.mountainwatch.com/new-zealand/mount-hutt/snow-cams/",
+        "attribution": "Mt Hutt · Mountainwatch"
       }
     ],
     "valle-nevado": [
@@ -3165,6 +3758,14 @@
         "id": "puerta-del-sol",
         "name": "Hotel Puerta del Sol",
         "imageUrl": "https://i.ytimg.com/vi/tmS73xQ4zVc/maxresdefault_live.jpg",
+        "kind": "panoramic",
+        "pageUrl": "https://www.vallenevado.com/es/camaras/",
+        "attribution": "Valle Nevado"
+      },
+      {
+        "id": "piscina",
+        "name": "Vista Piscina",
+        "imageUrl": "https://i.ytimg.com/vi/uyt8JsITTac/maxresdefault_live.jpg",
         "kind": "panoramic",
         "pageUrl": "https://www.vallenevado.com/es/camaras/",
         "attribution": "Valle Nevado"
@@ -3196,12 +3797,12 @@
         "attribution": "La Parva"
       },
       {
-        "id": "placa",
-        "name": "Placa comercial",
-        "imageUrl": "https://i.ytimg.com/vi/rV6JR-lvNQk/maxresdefault_live.jpg",
-        "kind": "base",
-        "pageUrl": "https://laparva.cl/es/reporte-de-montana/camaras-web/",
-        "attribution": "La Parva"
+        "id": "mirador-fabres",
+        "name": "Mirador de Fabres",
+        "imageUrl": "https://i.ytimg.com/vi/fiCZYhj2Ymk/maxresdefault_live.jpg",
+        "kind": "panoramic",
+        "pageUrl": "https://skilivecam.com/es-es/resorts/la-parva",
+        "attribution": "La Parva · Ski Live Cam"
       }
     ],
     "portillo": [
@@ -3222,6 +3823,14 @@
         "kind": "panoramic",
         "pageUrl": "https://webcam.corralco.com/",
         "attribution": "Corralco · IPCamLive"
+      },
+      {
+        "id": "zcb",
+        "name": "Vista al volcán Lonquimay, cámara ZCB",
+        "imageUrl": "https://snowgrabber.com/resize.php?src=corralco-zcb.jpg&w=1076&h=605&c=",
+        "kind": "panoramic",
+        "pageUrl": "https://snowgrabber.com/ski-resort-cams.php?resort=corralco&ski-cam-location=CHL",
+        "attribution": "Corralco · SnowGrabber"
       }
     ],
     "cerro-catedral": [
@@ -3231,6 +3840,14 @@
         "imageUrl": "https://varitech.ar/cameras/cam008/latest.jpg",
         "kind": "panoramic",
         "pageUrl": "https://catedralaltapatagonia.com/webcams/",
+        "attribution": "Catedral Alta Patagonia · Varitech"
+      },
+      {
+        "id": "punta-princesa",
+        "name": "Punta Princesa",
+        "imageUrl": "https://varitech.ar/cameras/cam001/latest.jpg",
+        "kind": "panoramic",
+        "pageUrl": "https://varitech.ar/prensa",
         "attribution": "Catedral Alta Patagonia · Varitech"
       },
       {
@@ -3282,22 +3899,20 @@
         "attribution": "Avoriaz 1800 · Skaping"
       },
       {
-        "id": "arare",
-        "name": "Arare",
-        "imageUrl": "https://api.skaping.com/MDiGq-cVRub-tVl2E-kYJlc/media/latest/large.jpg",
-        "elevationM": 1960,
-        "kind": "mid",
-        "pageUrl": "https://www.avoriaz.com/webcam/",
-        "attribution": "Avoriaz 1800 · Skaping"
+        "id": "zore",
+        "name": "Zore",
+        "imageUrl": "https://app.webcam-hd.com/api/webcam-image/panorama/avoriaz_zore/mega_avoriaz_zore.jpg?config=814",
+        "kind": "panoramic",
+        "pageUrl": "https://www.skipass-avoriaz.com/fr/hiver/webcam",
+        "attribution": "Avoriaz 1800 · Webcam HD & Skaping"
       },
       {
-        "id": "station",
-        "name": "Avoriaz centre",
-        "imageUrl": "https://api.skaping.com/AmWlD-tWsDB-hROmx-YGYKa/media/latest/large.jpg",
-        "elevationM": 1818,
-        "kind": "base",
-        "pageUrl": "https://www.avoriaz.com/webcam/",
-        "attribution": "Avoriaz 1800 · Skaping"
+        "id": "tour",
+        "name": "La Tour",
+        "imageUrl": "https://app.webcam-hd.com/api/webcam-image/panorama/avoriaz_tour/mega_avoriaz_tour.jpg?config=254",
+        "kind": "panoramic",
+        "pageUrl": "https://www.skipass-avoriaz.com/fr/hiver/webcam",
+        "attribution": "Avoriaz 1800 · Webcam HD & Skaping"
       }
     ],
     "megeve": [
@@ -3320,11 +3935,11 @@
         "attribution": "Megève · Skaping"
       },
       {
-        "id": "alpette",
-        "name": "Alpette",
-        "imageUrl": "https://api.skaping.com/gn46V-LYfpb-ZPjNx-cFYTz/media/latest/large.jpg",
-        "elevationM": 1856,
-        "kind": "mid",
+        "id": "jaillet",
+        "name": "Le Jaillet · Croix de sur les Prés",
+        "imageUrl": "https://api.skaping.com/JHoT8-YzC9G-vL9cS-tdJYh/media/latest/large.jpg",
+        "elevationM": 1600,
+        "kind": "summit",
         "pageUrl": "https://www.megeve-tourisme.fr/informations-pratiques/infos-live/webcams/",
         "attribution": "Megève · Skaping"
       }
@@ -3340,20 +3955,20 @@
         "attribution": "Les Gets · Webcam HD"
       },
       {
-        "id": "chavannes",
-        "name": "Plateau des Chavannes",
-        "imageUrl": "https://www.trinum.com/ibox/ftpcam/lesgets_plateau-des-chavannes.jpg",
-        "elevationM": 1482,
-        "kind": "mid",
+        "id": "ranfoilly",
+        "name": "Sommet du Ranfoilly",
+        "imageUrl": "https://api.skaping.com/RwG3k-rmnHA-mK6y9-coMkh/media/latest/large.jpg",
+        "elevationM": 1812,
+        "kind": "summit",
         "pageUrl": "https://www.lesgets.com/webcams/",
-        "attribution": "Les Gets · Webcam HD"
+        "attribution": "Les Gets · Skaping"
       },
       {
-        "id": "front-de-neige",
-        "name": "Front de neige",
-        "imageUrl": "https://www.trinum.com/ibox/ftpcam/lesgets_panoramique-front-de-neige.jpg",
-        "elevationM": 1172,
-        "kind": "base",
+        "id": "lac-ecoles",
+        "name": "Lac des Écoles",
+        "imageUrl": "https://app.webcam-hd.com/api/webcam-image/panorama/lesgets_lac/mega_lesgets_lac.jpg?config=8708",
+        "elevationM": 1240,
+        "kind": "panoramic",
         "pageUrl": "https://www.lesgets.com/webcams/",
         "attribution": "Les Gets · Webcam HD"
       }
@@ -3389,12 +4004,31 @@
     ],
     "tignes": [
       {
-        "id": "palafour",
-        "name": "Le Lac and Palafour",
-        "imageUrl": "https://static.seetheworld.com/image_uploader/webcam/original/tignes-lac-webcam.jpg",
-        "kind": "base",
-        "pageUrl": "https://www.seetignes.com/webcams/lac-palafour",
-        "attribution": "SeeTignes · SeeTheWorld"
+        "id": "grande-motte",
+        "name": "Glacier de la Grande Motte",
+        "imageUrl": "https://www.skiresort-service.com/typo3temp/_processed_/_cams_/roundshot_3e3d13f629a0cf7a76bf1ee649452254.jpg",
+        "elevationM": 3100,
+        "kind": "summit",
+        "pageUrl": "https://www.skiresort.com/en/ski-resort/tignes-val-disere/webcams/",
+        "attribution": "Tignes · Skiresort Service"
+      },
+      {
+        "id": "toviere",
+        "name": "Tovière",
+        "imageUrl": "https://www.skiresort-service.com/typo3temp/_processed_/_cams_/roundshot_fd6a318f2ac5f3f899c863f3c295e4c9.jpg",
+        "elevationM": 2704,
+        "kind": "summit",
+        "pageUrl": "https://www.skiresort.com/en/ski-resort/tignes-val-disere/webcams/",
+        "attribution": "Tignes · Skiresort Service"
+      },
+      {
+        "id": "chaudannes",
+        "name": "Chaudannes",
+        "imageUrl": "https://www.skiresort-service.com/typo3temp/_processed_/_cams_/roundshot_ef315acb8a41e1bbd4958460c61c5e8e.jpg",
+        "elevationM": 2438,
+        "kind": "panoramic",
+        "pageUrl": "https://www.skiresort.com/en/ski-resort/tignes-val-disere/webcams/",
+        "attribution": "Tignes · Skiresort Service"
       }
     ],
     "val-thorens": [
@@ -3436,20 +4070,20 @@
         "attribution": "SeeCourchevel · SeeTheWorld"
       },
       {
-        "id": "altiport",
-        "name": "Altiport",
-        "imageUrl": "https://static.seetheworld.com/image_uploader/webcam/original/courchevel-altiport-webcam.jpg",
-        "kind": "mid",
-        "pageUrl": "https://www.seecourchevel.com/webcams/",
-        "attribution": "SeeCourchevel · SeeTheWorld"
+        "id": "saulire-sommet",
+        "name": "Sommet de la Saulire",
+        "imageUrl": "https://api.skaping.com/C9SuH-sr8nl-OLDoV-hO4lk/media/latest/large.jpg",
+        "kind": "summit",
+        "pageUrl": "https://reservation.courchevel.com/webcams-courchevel.html",
+        "attribution": "Courchevel · Skaping"
       },
       {
-        "id": "moriond",
-        "name": "Courchevel 1650 pistes",
-        "imageUrl": "https://static.seetheworld.com/image_uploader/webcam/original/courchevel-1650-pistes-zoomed-webcam.jpg",
-        "kind": "base",
-        "pageUrl": "https://www.seecourchevel.com/webcams/",
-        "attribution": "SeeCourchevel · SeeTheWorld"
+        "id": "chenus",
+        "name": "Les Chenus",
+        "imageUrl": "https://api.skaping.com/SUG72-Cfbw4-pUxuG-q6Kce/media/latest/large.jpg",
+        "kind": "panoramic",
+        "pageUrl": "https://reservation.courchevel.com/webcams-courchevel.html",
+        "attribution": "Courchevel · Skaping"
       }
     ],
     "meribel": [
@@ -3472,13 +4106,13 @@
         "attribution": "Méribel · Webcam HD"
       },
       {
-        "id": "saulire",
-        "name": "Versant Saulire",
-        "imageUrl": "https://www.trinum.com/ibox/ftpcam/meribel_saulire-express.jpg",
-        "elevationM": 2117,
-        "kind": "mid",
+        "id": "mont-vallon",
+        "name": "Sommet du Mont Vallon",
+        "imageUrl": "https://api.skaping.com/THaQs-ronr1-GNIeY-vPML6/media/latest/large.jpg",
+        "elevationM": 2952,
+        "kind": "summit",
         "pageUrl": "https://www.meribel.net/informations-pratiques/webcams/",
-        "attribution": "Méribel · Webcam HD"
+        "attribution": "Méribel · Skaping"
       }
     ],
     "les-arcs": [
@@ -3499,10 +4133,10 @@
         "attribution": "Les Arcs · Webcam HD"
       },
       {
-        "id": "arcabulle",
-        "name": "Arcabulle",
-        "imageUrl": "https://www.trinum.com/ibox/ftpcam/les-arcs_arcabulle.jpg",
-        "kind": "mid",
+        "id": "varet",
+        "name": "Arc 2000 · Varet",
+        "imageUrl": "https://www.trinum.com/ibox/FTPCam/les_arcs_catex.jpg",
+        "kind": "panoramic",
         "pageUrl": "https://www.lesarcs.com/fr/livecams-et-webcams",
         "attribution": "Les Arcs · Webcam HD"
       }
@@ -3518,15 +4152,6 @@
         "attribution": "La Grave · Skaping"
       },
       {
-        "id": "peyrou",
-        "name": "Gare de Peyrou d’Amont",
-        "imageUrl": "https://api.skaping.com/gRFpK-AN8ws-tCxF3-cJiW1/media/latest/large.jpg",
-        "elevationM": 2400,
-        "kind": "mid",
-        "pageUrl": "https://la-grave.com/webcams/",
-        "attribution": "La Grave · Skaping"
-      },
-      {
         "id": "castillan",
         "name": "La Meije from Hôtel Castillan",
         "imageUrl": "https://api.skaping.com/grCeX-uDGpG-Zbj46-ceEvZ/media/latest/large.jpg",
@@ -3534,6 +4159,15 @@
         "kind": "panoramic",
         "pageUrl": "https://la-grave.com/webcams/",
         "attribution": "La Grave · Skaping"
+      },
+      {
+        "id": "villar-arene",
+        "name": "Villar d’Arène · Domaine nordique",
+        "imageUrl": "https://api.skaping.com/MaOwW-9Vyl8-aV1pE-p4FP0/media/latest/large.jpg",
+        "elevationM": 1670,
+        "kind": "panoramic",
+        "pageUrl": "https://www.hautesvallees.com/la-grave/webcam/",
+        "attribution": "Hautes Vallées · Skaping"
       }
     ],
     "serre-chevalier": [
@@ -3556,11 +4190,11 @@
         "attribution": "Serre Chevalier · Skaping"
       },
       {
-        "id": "mea",
-        "name": "Plateau de Méa",
-        "imageUrl": "https://api.skaping.com/5k8bx-hc0Wn-qkBAp-cWvB0/media/latest/large.jpg",
-        "elevationM": 2251,
-        "kind": "mid",
+        "id": "lautaret",
+        "name": "Col du Lautaret",
+        "imageUrl": "https://api.skaping.com/i7ZZy-UaAxw-BETx9-NslVP/media/latest/large.jpg",
+        "elevationM": 2058,
+        "kind": "panoramic",
         "pageUrl": "https://www.serre-chevalier.com/fr/domaine-skiable/webcam-live-serre-chevalier-briancon",
         "attribution": "Serre Chevalier · Skaping"
       }
@@ -3585,12 +4219,12 @@
         "attribution": "Alpe d’Huez · Skaping"
       },
       {
-        "id": "signal",
-        "name": "Le Signal",
-        "imageUrl": "https://api.skaping.com/3yFPT-NKkOT-IjVfX-6sxAO/media/latest/large.jpg",
-        "elevationM": 2114,
-        "kind": "mid",
-        "pageUrl": "https://www.alpedhuez.com/fr/webcams/",
+        "id": "dome-rousses",
+        "name": "Dôme des Rousses",
+        "imageUrl": "https://api.skaping.com/jMhii-Pa8Zd-bEjpy-ZpRQI/media/latest/large.jpg",
+        "elevationM": 2799,
+        "kind": "summit",
+        "pageUrl": "https://www.skipass.com/stations/webcams_l-alpe-d-huez.html",
         "attribution": "Alpe d’Huez · Skaping"
       }
     ],
@@ -3614,11 +4248,11 @@
         "attribution": "Les 2 Alpes · Skaping"
       },
       {
-        "id": "la-fee",
-        "name": "La Fée",
-        "imageUrl": "https://api.skaping.com/omWDs-lAPjF-itNNJ-6JjSq/media/latest/large.jpg",
-        "elevationM": 2650,
-        "kind": "mid",
+        "id": "bellecombe",
+        "name": "Bellecombe",
+        "imageUrl": "https://api.skaping.com/XW3jS-HUmJL-YLxZB-rwTxB/media/latest/large.jpg",
+        "elevationM": 2700,
+        "kind": "panoramic",
         "pageUrl": "https://www.les2alpes.com/hiver/live/webcams/",
         "attribution": "Les 2 Alpes · Skaping"
       }
@@ -3643,11 +4277,11 @@
         "attribution": "Matterhorn Paradise · Zermatt Bergbahnen"
       },
       {
-        "id": "sunnegga",
-        "name": "Matterhorn from Sunnegga",
-        "imageUrl": "https://www.matterhornparadise.ch/webcams/31593/image-thumb__31593__webcam/sunnegga@2x.jpg",
-        "elevationM": 2288,
-        "kind": "mid",
+        "id": "hohtaelli",
+        "name": "Hohtälli",
+        "imageUrl": "https://www.matterhornparadise.ch/webcams/31589/image-thumb__31589__webcam-item-360/hohtaelli.jpg",
+        "elevationM": 3273,
+        "kind": "summit",
         "pageUrl": "https://www.matterhornparadise.ch/en/information/webcams",
         "attribution": "Matterhorn Paradise · Zermatt Bergbahnen"
       }
@@ -3724,6 +4358,14 @@
         "kind": "panoramic",
         "pageUrl": "https://www.crans-montana.ch/fr/webcam",
         "attribution": "Crans-Montana · Skaping"
+      },
+      {
+        "id": "nationale",
+        "name": "La Nationale",
+        "imageUrl": "https://www.skiresort-service.com/typo3temp/_processed_/_cams_/roundshot_085db258f4ccfbd838d953745dd5b6ee.jpg",
+        "kind": "panoramic",
+        "pageUrl": "https://www.skiresort.com/en/ski-resort/crans-montana/webcams/",
+        "attribution": "Crans-Montana · Skiresort Service"
       }
     ],
     "davos": [
@@ -3754,28 +4396,31 @@
     ],
     "laax": [
       {
-        "id": "curnius",
-        "name": "Curnius to Crap Sogn Gion",
-        "imageUrl": "https://weissearena.azurewebsites.net/curniussb4.jpg",
-        "kind": "mid",
-        "pageUrl": "https://www.laax.com/de/webcams",
-        "attribution": "LAAX · Weisse Arena Gruppe"
+        "id": "la-siala",
+        "name": "La Siala",
+        "imageUrl": "https://www.skiresort-service.com/typo3temp/_processed_/_cams_/roundshot_aa695bf55eef32b9570eba1dd8c02c75.jpg",
+        "elevationM": 2810,
+        "kind": "summit",
+        "pageUrl": "https://www.skiresort.com/en/ski-resort/laax-flims-falera/webcams/",
+        "attribution": "LAAX · Skiresort Service"
       },
       {
-        "id": "lavadinas",
-        "name": "Lavadinas",
-        "imageUrl": "https://weissearena.azurewebsites.net/lavadinas.jpg",
-        "kind": "mid",
-        "pageUrl": "https://www.laax.com/de/webcams",
-        "attribution": "LAAX · Weisse Arena Gruppe"
+        "id": "cassons",
+        "name": "Cassons",
+        "imageUrl": "https://www.skiresort-service.com/typo3temp/_processed_/_cams_/roundshot_d9f2c76c7921cb952bfbe7a831a22ad7.jpg",
+        "elevationM": 2510,
+        "kind": "summit",
+        "pageUrl": "https://www.skiresort.com/en/ski-resort/laax-flims-falera/webcams/",
+        "attribution": "LAAX · Skiresort Service"
       },
       {
-        "id": "plaun",
-        "name": "Plaun to Scansinas",
-        "imageUrl": "https://weissearena.azurewebsites.net/plaunsgb8.jpg",
-        "kind": "mid",
-        "pageUrl": "https://www.laax.com/de/webcams",
-        "attribution": "LAAX · Weisse Arena Gruppe"
+        "id": "crap-masegn",
+        "name": "Crap Masegn",
+        "imageUrl": "https://www.skiresort-service.com/typo3temp/_processed_/_cams_/roundshot_9c7ca8cf918c4aeb05e552e1151d660d.jpg",
+        "elevationM": 2471,
+        "kind": "summit",
+        "pageUrl": "https://www.skiresort.com/en/ski-resort/laax-flims-falera/webcams/",
+        "attribution": "LAAX · Skiresort Service"
       }
     ],
     "engelberg": [
@@ -3788,14 +4433,6 @@
         "attribution": "Engelberg-Titlis Tourism"
       },
       {
-        "id": "untertrubsee",
-        "name": "Untertrübsee",
-        "imageUrl": "https://www.engelberg.ch/uploads/tx_fmdwebcams/cam_29.jpg",
-        "kind": "mid",
-        "pageUrl": "https://www.engelberg.ch/en/webcams/",
-        "attribution": "Engelberg-Titlis Tourism"
-      },
-      {
         "id": "brunni",
         "name": "Brunni chairlift",
         "imageUrl": "https://www.engelberg.ch/uploads/tx_fmdwebcams/cam_19.jpg",
@@ -3803,6 +4440,14 @@
         "kind": "panoramic",
         "pageUrl": "https://www.engelberg.ch/en/webcams/",
         "attribution": "Engelberg-Titlis Tourism"
+      },
+      {
+        "id": "titlis",
+        "name": "Titlis summit",
+        "imageUrl": "https://www.skiresort-service.com/typo3temp/_processed_/_cams_/roundshot_2fb33a94da5f8220b441faa00561860a.jpg",
+        "kind": "summit",
+        "pageUrl": "https://www.skiresort.com/en/ski-resort/titlis-engelberg/webcams/",
+        "attribution": "Engelberg-Titlis · Skiresort Service"
       }
     ],
     "andermatt": [
@@ -3815,12 +4460,20 @@
         "attribution": "Andermatt+Sedrun+Disentis"
       },
       {
-        "id": "gurschen",
-        "name": "Gurschen north",
-        "imageUrl": "https://www.sky-cam.ch/skiarena/gurschen_N/gurschen_N.jpg",
-        "kind": "mid",
-        "pageUrl": "https://www.andermatt-sedrun-disentis.ch/de/stories/webcams",
-        "attribution": "Andermatt+Sedrun+Disentis"
+        "id": "gemsstock",
+        "name": "Gemsstock summit",
+        "imageUrl": "https://www.skiresort-service.com/typo3temp/_processed_/_cams_/roundshot_4a3f395ba9454e649d686b03723d70fd.jpg",
+        "kind": "summit",
+        "pageUrl": "https://www.skiresort.com/en/ski-resort/gemsstock-andermatt/webcams/",
+        "attribution": "Andermatt · Skiresort Service"
+      },
+      {
+        "id": "schneehuenerstock",
+        "name": "Schneehüenerstock",
+        "imageUrl": "https://www.skiresort-service.com/typo3temp/_processed_/_cams_/roundshot_fd3c1f2e7ce6532ea68449b15d415146.jpg",
+        "kind": "summit",
+        "pageUrl": "https://www.skiresort.com/en/ski-resort/andermatt-oberalp-sedrun/webcams/",
+        "attribution": "Andermatt-Sedrun · Skiresort Service"
       }
     ],
     "grindelwald": [
@@ -3871,13 +4524,13 @@
         "attribution": "Ski Arlberg · Feratel"
       },
       {
-        "id": "gampen",
-        "name": "Gampen",
-        "imageUrl": "https://wtvpict.feratel.com/picture/35/5692.jpeg",
-        "elevationM": 1860,
-        "kind": "mid",
+        "id": "kapall",
+        "name": "Kapall panorama",
+        "imageUrl": "https://live-image.panomax.com/cams/12804/recent_reduced.jpg",
+        "elevationM": 2298,
+        "kind": "summit",
         "pageUrl": "https://www.skiarlberg.at/en/st-anton/live-info/webcams",
-        "attribution": "Ski Arlberg · Feratel"
+        "attribution": "Ski Arlberg · Panomax"
       }
     ],
     "mayrhofen": [
@@ -3898,12 +4551,13 @@
         "attribution": "Mayrhofen · Feratel"
       },
       {
-        "id": "penkenpark",
-        "name": "PenkenPark",
-        "imageUrl": "https://wtvpict.feratel.com/picture/35/5638.jpeg",
-        "kind": "mid",
-        "pageUrl": "https://www.mayrhofen.at/de/webcams",
-        "attribution": "Mayrhofen · Feratel"
+        "id": "penkenjoch",
+        "name": "Finkenberg · Penkenjoch",
+        "imageUrl": "https://wtvpict.feratel.com/picture/35/5535.jpeg",
+        "elevationM": 2095,
+        "kind": "summit",
+        "pageUrl": "https://www.skiresort.com/en/ski-resort/mayrhofen-penken-ahorn-rastkogel-eggalm-mountopolis/webcams/",
+        "attribution": "Mountopolis · Feratel"
       }
     ],
     "hintertux": [
@@ -3924,12 +4578,13 @@
         "attribution": "Tux-Finkenberg · Feratel"
       },
       {
-        "id": "sommerberg",
-        "name": "Sommerbergalm",
-        "imageUrl": "https://wtvpict.feratel.com/picture/35/5551.jpeg",
-        "kind": "mid",
+        "id": "wanglspitze",
+        "name": "Wanglspitze",
+        "imageUrl": "https://live-image.panomax.com/cams/4477/recent_reduced.jpg",
+        "elevationM": 2400,
+        "kind": "summit",
         "pageUrl": "https://www.tux.at/webcam/",
-        "attribution": "Tux-Finkenberg · Feratel"
+        "attribution": "Tux-Finkenberg · Panomax"
       }
     ],
     "cortina-dampezzo": [
@@ -3974,6 +4629,14 @@
         "kind": "panoramic",
         "pageUrl": "https://www.livigno.eu/webcam",
         "attribution": "Livigno · Feratel"
+      },
+      {
+        "id": "federia",
+        "name": "Carosello 3000 · Versante Federia",
+        "imageUrl": "https://www.carosello3000.com/webcam/cima_vs_federia.jpg",
+        "kind": "summit",
+        "pageUrl": "https://livigno.livignese.it/webcam.php",
+        "attribution": "Carosello 3000"
       }
     ],
     "hemsedal": [
@@ -3986,17 +4649,17 @@
         "attribution": "SkiStar · WebcamCollections"
       },
       {
+        "id": "holdeskaret",
+        "name": "Holdeskaret · Flævasshytta",
+        "imageUrl": "https://www.webkamerahallingdal.no/flaevatn/bilde000M.jpg",
+        "kind": "panoramic",
+        "pageUrl": "https://hemsedal.com/en/langrenn",
+        "attribution": "Hemsedal · Webkamera Hallingdal"
+      },
+      {
         "id": "lodge-express",
         "name": "Lodge Express",
         "imageUrl": "https://webcamcollections.com/kamerabild/67362944890666fe5abf243d/webbkamera-norway-hemsedal-lodge-express.jpg",
-        "kind": "base",
-        "pageUrl": "https://webcamcollections.com/countries/norway/hemsedal",
-        "attribution": "SkiStar · WebcamCollections"
-      },
-      {
-        "id": "base",
-        "name": "Hemsedal base area",
-        "imageUrl": "https://webcamcollections.com/kamerabild/6736235d890666fe5abf2322/webbkamera-norway-hemsedal-base.jpg",
         "kind": "base",
         "pageUrl": "https://webcamcollections.com/countries/norway/hemsedal",
         "attribution": "SkiStar · WebcamCollections"
@@ -4010,6 +4673,22 @@
         "kind": "panoramic",
         "pageUrl": "https://ofotfjorden.no/en/",
         "attribution": "Snorre Jensen / ofotfjorden.no, CC BY 4.0"
+      },
+      {
+        "id": "northwest",
+        "name": "Narvik · Northwest sky",
+        "imageUrl": "https://www.yr.no/webcams/1/2000/narvik/2.jpg",
+        "kind": "panoramic",
+        "pageUrl": "https://xn--vindn-qra.no/webkamera/nordland/narvik/narvikfjellet-live-ea240c",
+        "attribution": "Yr · Vindnå"
+      },
+      {
+        "id": "northeast",
+        "name": "Narvik · Northeast sky",
+        "imageUrl": "https://www.yr.no/webcams/1/2000/narvik/1.jpg",
+        "kind": "panoramic",
+        "pageUrl": "https://xn--vindn-qra.no/webkamera/nordland/narvik/narvikfjellet-live-ea240c",
+        "attribution": "Yr · Vindnå"
       }
     ],
     "hafjell": [
@@ -4030,10 +4709,10 @@
         "attribution": "Hafjell · Alpinco"
       },
       {
-        "id": "mosetertoppen",
-        "name": "Mosetertoppen",
-        "imageUrl": "https://nes.ehz.no/snapshots/hafjell/cam1view2.jpg",
-        "kind": "mid",
+        "id": "hafjelltoppen-1",
+        "name": "Hafjelltoppen · View 1",
+        "imageUrl": "https://nes.ehz.no/snapshots/hafjell/cam3view1.jpg",
+        "kind": "summit",
         "pageUrl": "https://www.alpinco.com/no/hafjell/webkamera",
         "attribution": "Hafjell · Alpinco"
       }
@@ -4056,10 +4735,10 @@
         "attribution": "Kvitfjell · Alpinco"
       },
       {
-        "id": "mellomstasjonen",
-        "name": "Mellomstasjonen",
-        "imageUrl": "https://nes.ehz.no/snapshots/kvitfjell/cam3view1.jpg",
-        "kind": "mid",
+        "id": "toppen-1",
+        "name": "Kvitfjell summit · View 1",
+        "imageUrl": "https://nes.ehz.no/snapshots/kvitfjell/cam1view1.jpg",
+        "kind": "summit",
         "pageUrl": "https://www.alpinco.com/no/kvitfjell/webkamera",
         "attribution": "Kvitfjell · Alpinco"
       }
@@ -4082,10 +4761,10 @@
         "attribution": "SkiStar · WebcamCollections"
       },
       {
-        "id": "hoyfjellssenter",
-        "name": "Trysil Høyfjellssenter",
-        "imageUrl": "https://webcamcollections.com/kamerabild/657f49e61b4ccc29a4739638/webbkamera-norway-trysil-hoyfjellssenter.jpg",
-        "kind": "base",
+        "id": "skihytta-ekspress",
+        "name": "Skihytta Ekspress · Lower station",
+        "imageUrl": "https://webcamcollections.com/kamerabild/657f4f761b4ccc29a4739b72/webbkamera-norway-trysil-skihytta-ekspress-valley.jpg",
+        "kind": "mid",
         "pageUrl": "https://webcamcollections.com/countries/norway/trysil",
         "attribution": "SkiStar · WebcamCollections"
       }
@@ -4100,18 +4779,18 @@
         "attribution": "SkiStar · WebcamCollections"
       },
       {
-        "id": "vm-platan",
-        "name": "VM-platån",
-        "imageUrl": "https://webcamcollections.com/kamerabild/656cfb4de55765caf45ac34d/webbkamera-sweden-are-world-cup-plateau.jpg",
-        "kind": "mid",
-        "pageUrl": "https://webcamcollections.com/countries/sweden/are",
-        "attribution": "SkiStar · WebcamCollections"
-      },
-      {
         "id": "areskutan",
         "name": "Åreskutan panorama",
         "imageUrl": "https://webcamcollections.com/kamerabild/656cfca6e55765caf45ac5b9/webbkamera-sweden-are-areskutan.jpg",
         "kind": "panoramic",
+        "pageUrl": "https://webcamcollections.com/countries/sweden/are",
+        "attribution": "SkiStar · WebcamCollections"
+      },
+      {
+        "id": "sadelexpressen",
+        "name": "Sadelexpressen · Upper station",
+        "imageUrl": "https://webcamcollections.com/kamerabild/656d01d11b4ccc29a473237a/webbkamera-sweden-are-sadelexpressen-mountain-station.jpg",
+        "kind": "summit",
         "pageUrl": "https://webcamcollections.com/countries/sweden/are",
         "attribution": "SkiStar · WebcamCollections"
       }
@@ -4125,6 +4804,52 @@
         "kind": "summit",
         "pageUrl": "https://www.airviro.com/cgi-bin/riksgransen/apub.stncolmap2.cgi?page=ShowOverview&apptag=colorstn&stnkey=RIT",
         "attribution": "Fjällsäkerhetsrådet · Airviro"
+      },
+      {
+        "id": "e10",
+        "name": "E10 · Riksgränsen approach",
+        "imageUrl": "https://api.trafikinfo.trafikverket.se/v2/Images/data/road.infrastructure.camera/TrafficFlowCamera_39636488.jpg?type=fullsize",
+        "kind": "base",
+        "pageUrl": "https://snowlines.com/riksgransen-sweden/cams",
+        "attribution": "Trafikverket · Snowlines"
+      }
+    ],
+    "mt-baker": [
+      {
+        "id": "baker",
+        "name": "Mount Baker panorama",
+        "imageUrl": "https://imgproxy.windy.com/_/full/plain/current/1754508997/original.jpg",
+        "kind": "panoramic",
+        "pageUrl": "https://www.windy.com/webcams/1754508997",
+        "attribution": "Mount Baker · Windy"
+      }
+    ],
+    "loon": [
+      {
+        "id": "north",
+        "name": "Mountain Club north",
+        "imageUrl": "https://portsmouthwebcam.com/mtnclubwebcam/north/north.jpg",
+        "kind": "panoramic",
+        "pageUrl": "https://www.mtnclub.com/web-cam/",
+        "attribution": "The Mountain Club on Loon"
+      },
+      {
+        "id": "south",
+        "name": "Mountain Club south",
+        "imageUrl": "https://portsmouthwebcam.com/mtnclubwebcam/south/south.jpg",
+        "kind": "base",
+        "pageUrl": "https://www.mtnclub.com/web-cam/",
+        "attribution": "The Mountain Club on Loon"
+      }
+    ],
+    "waterville-valley": [
+      {
+        "id": "base",
+        "name": "Base area",
+        "imageUrl": "https://b14.hdrelay.com/camera/e8f5d990-aca1-4d50-9002-8028bcab466c/snapshot",
+        "kind": "base",
+        "pageUrl": "https://www.waterville.com/cams-base",
+        "attribution": "Waterville Valley Resort"
       }
     ]
   }
