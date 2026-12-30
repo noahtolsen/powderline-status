@@ -3,6 +3,7 @@ import { z } from 'zod';
 import type { ResortOperatingState, ResortStatus } from '@/types';
 import { sanitizeStatus } from '../../../collector/validate';
 import { SKI_API_SLUGS } from './slugs';
+import { dualSnow, hasReportedSnow, snowAmount } from './snowfall';
 
 const count = z.int().nonnegative();
 const aspenCounts = z.object({ openCount: count, totalCount: count })
@@ -15,6 +16,8 @@ const aspenReport = z.object({
   lastUpdated: z.string().trim().nullish(),
   status: z.string().trim().toLowerCase().catch(''),
   snowBase: z.object({ centimeters }).nullish(),
+  snow24Hours: z.unknown().optional(),
+  snow48Hours: z.unknown().optional(),
   trails: aspenCounts,
   lifts: aspenCounts,
 });
@@ -22,6 +25,11 @@ const skiApiReport = z.object({
   data: z.object({
     slug: z.string().min(1),
     updatedAt: z.iso.datetime({ offset: true }).catch('').optional(),
+    units: z.enum(['imperial', 'metric']).optional().catch(undefined),
+    conditions: z.object({
+      twentyfour_hours: z.unknown().optional(),
+      fortyeight_hours: z.unknown().optional(),
+    }).optional().catch(undefined),
     lifts: z.object({
       stats: z.object({ open: count, hold: count, scheduled: count, closed: count }),
     }),
@@ -81,8 +89,11 @@ export function parseAspenStatus(
     liftsOpen: lifts.openCount,
     liftsTotal: lifts.totalCount,
     baseDepthCm: snowBase?.centimeters,
+    snow24hCm: dualSnow(report.data.snow24Hours, 'in'),
+    snow48hCm: dualSnow(report.data.snow48Hours, 'in'),
     lastUpdatedLabel: lastUpdated || null,
   }, fetchedAt);
+  if (hasReportedSnow(parsed)) return parsed;
   if (parsed.tier === 'unreported' && parsed.baseDepthCm == null) return null;
   return { ...parsed, stale: false };
 }
@@ -94,7 +105,8 @@ export function parseSkiApiStatus(
 ): ResortStatus | null {
   const report = skiApiReport.safeParse(raw);
   if (!report.success || report.data.data.slug !== SKI_API_SLUGS.get(resortId)) return null;
-  const { lifts, updatedAt } = report.data.data;
+  const { lifts, updatedAt, units, conditions } = report.data.data;
+  const unit = units === 'imperial' ? 'in' : units === 'metric' ? 'cm' : null;
   const { open, hold, scheduled, closed } = lifts.stats;
   // SkiAPI can publish 25% in every category when it has no lift observations.
   const total = open + hold + scheduled + closed;
@@ -107,6 +119,8 @@ export function parseSkiApiStatus(
     source: 'skiapi',
     liftsOpen: open,
     liftsTotal: total,
+    snow24hCm: unit && snowAmount(conditions?.twentyfour_hours, unit),
+    snow48hCm: unit && snowAmount(conditions?.fortyeight_hours, unit),
   }, fetchedAt);
-  return { ...parsed, stale: false };
+  return hasReportedSnow(parsed) ? parsed : { ...parsed, stale: false };
 }
